@@ -92,6 +92,77 @@ test.describe("public pages", () => {
     await expect(catalog).toBeFocused();
   });
 
+  test("showcase browser sandbox runs the core workflow without a backend", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await page.goto("/preview.html");
+    await expect(page.locator("#demo-status-text")).toHaveText(
+      "Sandbox ready. Nothing leaves this page.",
+    );
+
+    await page.getByRole("tab", { name: "Servers", exact: true }).click();
+    await expect(page.getByRole("tab", { name: "Servers", exact: true })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await page.getByRole("button", { name: "Add server", exact: true }).click();
+    await page.getByLabel("Name", { exact: true }).fill("Sentry");
+    await page.getByLabel("Command or URL", { exact: true }).fill("sentry.example/mcp");
+    await page.getByRole("button", { name: "Add server", exact: true }).click();
+    await expect(page.getByRole("alert")).toHaveText(
+      "HTTP servers need an http:// or https:// URL.",
+    );
+    await page.getByLabel("Command or URL", { exact: true }).fill("https://sentry.example/mcp");
+    await page.getByRole("button", { name: "Add server", exact: true }).click();
+    await expect(page.locator("#demo-status-text")).toHaveText(
+      "Sentry added with no tools yet. Run Discover to add sample tools.",
+    );
+    const sentry = page
+      .locator("[data-server-card]")
+      .filter({ has: page.getByRole("heading", { name: "Sentry", exact: true }) });
+    await expect(sentry).toBeVisible();
+    await sentry.getByRole("button", { name: "Discover", exact: true }).click();
+    await expect(page.locator("#demo-status-text")).toHaveText(
+      "Discovered 2 sample tools for Sentry.",
+    );
+    await expect(sentry).toContainText("2 tools");
+
+    await page.getByRole("tab", { name: "Playground", exact: true }).click();
+    const args = page.getByLabel("Tool arguments as JSON");
+    await args.fill("{bad");
+    await page.getByRole("button", { name: "Run tool", exact: true }).click();
+    await expect(page.getByRole("alert")).toHaveText(
+      'Arguments must be valid JSON. Example: {"query": "mcp gateway"}',
+    );
+    await args.fill('{"query": "release notes"}');
+    await page.getByRole("button", { name: "Run tool", exact: true }).click();
+    await expect(page.locator(".sb-result")).toContainText("Found 3 sample repositories for");
+    await expect(page.locator(".sb-result")).toContainText("release notes");
+
+    await page.getByRole("tab", { name: "API keys", exact: true }).click();
+    await page.getByRole("button", { name: "New key", exact: true }).click();
+    await page.getByLabel("Key name", { exact: true }).fill("Release test");
+    await page.getByRole("button", { name: "Create key", exact: true }).click();
+    await expect(page.locator(".sb-secret code")).toHaveText(/^mcport_demo_[0-9a-f]{16}$/);
+    await expect(page.locator("#demo-status-text")).toHaveText(
+      "Created Release test. Copy the secret now; it will not be shown again.",
+    );
+
+    await page.getByRole("button", { name: "Reset demo", exact: true }).click();
+    await expect(page.locator("#demo-status-text")).toHaveText(
+      "Sandbox reset to the starting Acme Labs workspace.",
+    );
+    await expect(page.getByRole("tab", { name: "Dashboard", exact: true })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(page.getByRole("heading", { name: "Sentry", exact: true })).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test("invite page asks signed-out visitors to sign in", async ({ page }) => {
     await page.goto("/invite/demoInviteAcmeNewcomerToken2026");
     await expect(

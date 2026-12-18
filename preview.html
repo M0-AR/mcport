@@ -183,13 +183,10 @@ h1, h2, h3 { letter-spacing: -0.035em; }
 .mcp-callout strong { color: var(--text); }
 
 .demo-section { background: linear-gradient(180deg, transparent, rgba(8,12,11,.78) 18%, rgba(8,12,11,.78) 82%, transparent); border-top: 1px solid rgba(32,40,39,.65); border-bottom: 1px solid rgba(32,40,39,.65); }
-.demo-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
-.origin-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.origin-form label { color: var(--muted); font-size: 12px; }
-.origin-form input { width: 220px; max-width: 100%; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: #080b0b; color: var(--text); padding: 0 11px; font: 12px var(--mono); }
-.origin-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
-.origin-note .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
-.origin-note.ok .dot { background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
+.demo-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.sandbox-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--soft); font-size: 12px; }
+.sandbox-meta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+.sandbox-meta code { padding: 2px 6px; border: 1px solid rgba(52,211,153,.16); border-radius: 5px; background: rgba(52,211,153,.07); color: var(--mint); font: 10.5px var(--mono); }
 .demo-shell { border: 1px solid var(--line-bright); border-radius: 20px; overflow: hidden; background: #080b0b; box-shadow: 0 30px 100px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05); }
 .browser-bar { min-height: 54px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #0c1110; border-bottom: 1px solid var(--line); }
 .browser-dots { display: flex; gap: 6px; flex: 0 0 auto; }
@@ -209,19 +206,177 @@ h1, h2, h3 { letter-spacing: -0.035em; }
 .demo-tab:hover { color: var(--text); background: rgba(255,255,255,.04); }
 .demo-tab[aria-selected="true"] { color: var(--mint); background: rgba(6,78,59,.28); border-color: rgba(52,211,153,.25); }
 .demo-tab svg { width: 14px; height: 14px; }
-.demo-viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 360px; background: #050707; overflow: hidden; }
-.demo-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .35s ease; }
-.demo-poster.is-hidden { opacity: 0; visibility: hidden; }
-.demo-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #09090b; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
-.demo-iframe.is-live { opacity: 1; visibility: visible; }
-.demo-overlay { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, rgba(5,7,7,.18), rgba(5,7,7,.72)); transition: opacity .25s ease; }
-.demo-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-.demo-launch { max-width: 390px; text-align: center; padding: 26px; border-radius: 18px; border: 1px solid rgba(255,255,255,.11); background: rgba(6,10,9,.86); box-shadow: 0 20px 60px rgba(0,0,0,.42); backdrop-filter: blur(12px); }
-.demo-launch h3 { font-size: 1.15rem; margin-bottom: 8px; }
-.demo-launch p { color: var(--soft); font-size: 12.5px; margin-bottom: 16px; }
-.demo-launch .btn { width: 100%; }
-.demo-launch .alt { margin-top: 10px; margin-bottom: 0; color: var(--faint); font-size: 11px; }
-.demo-launch .alt a { color: var(--mint); text-decoration: underline; text-underline-offset: 2px; }
+.demo-viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 360px; background: #070b0a; overflow: hidden; }
+.demo-viewport:fullscreen { aspect-ratio: auto; height: 100vh; min-height: 100vh; }
+.sandbox-app { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: radial-gradient(700px 300px at 86% -10%, rgba(52,211,153,.08), transparent 65%), #070b0a; color: var(--text); font-size: 12px; line-height: 1.45; text-align: left; }
+.sandbox-app [hidden] { display: none !important; }
+.sb-top { flex: 0 0 auto; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 18px; border-bottom: 1px solid var(--line); background: rgba(9,14,13,.94); }
+.sb-hub { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sb-hub-mark { width: 25px; height: 25px; flex: 0 0 auto; border-radius: 7px; display: grid; place-items: center; background: rgba(52,211,153,.16); border: 1px solid rgba(52,211,153,.3); color: var(--mint); font: 700 9px var(--mono); }
+.sb-hub strong { font-size: 12px; letter-spacing: -.01em; white-space: nowrap; }
+.sb-hub > span:last-child { color: var(--muted); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-user { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+.sb-avatar { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #14201d; border: 1px solid var(--line-bright); color: var(--mint); font: 600 8.5px var(--mono); }
+.sb-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 17px 20px 22px; scrollbar-width: thin; scrollbar-color: #293633 transparent; overscroll-behavior: contain; }
+.sb-scroll:focus { outline: none; }
+.sb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.sb-head h3 { margin: 0 0 3px; font-size: 18px; line-height: 1.2; letter-spacing: -.035em; }
+.sb-head p { margin: 0; max-width: 660px; color: var(--muted); font-size: 11.5px; }
+.sb-head-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.sb-btn { min-height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px; border: 1px solid var(--line-bright); border-radius: 7px; background: rgba(255,255,255,.035); color: var(--soft); font-size: 11px; font-weight: 650; cursor: pointer; white-space: nowrap; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.sb-btn:hover { border-color: #465650; background: rgba(255,255,255,.065); color: var(--text); }
+.sb-btn.primary { border-color: var(--emerald); background: var(--emerald); color: #04110b; }
+.sb-btn.primary:hover { background: #5ee0b0; color: #04110b; }
+.sb-btn.danger { border-color: rgba(251,113,133,.3); background: rgba(76,5,25,.18); color: #fecdd3; }
+.sb-btn.danger:hover { border-color: rgba(251,113,133,.55); background: rgba(76,5,25,.3); color: #ffe4e6; }
+.sb-btn.small { min-height: 26px; padding: 0 8px; font-size: 10px; }
+.sb-btn:disabled { opacity: .5; cursor: not-allowed; }
+.sb-card { border: 1px solid var(--line); border-radius: 12px; background: rgba(11,16,15,.9); overflow: hidden; }
+.sb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-bottom: 1px solid var(--line); }
+.sb-card-head strong { font-size: 12px; }
+.sb-card-head span { color: var(--muted); font-size: 10px; }
+.sb-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.sb-stat { position: relative; padding: 12px 13px; border: 1px solid var(--line); border-radius: 11px; background: linear-gradient(180deg, rgba(15,22,20,.9), rgba(8,12,11,.9)); overflow: hidden; }
+.sb-stat::after { content: ""; position: absolute; right: -12px; top: -18px; width: 58px; height: 58px; border-radius: 50%; background: rgba(52,211,153,.07); }
+.sb-stat span { display: block; color: var(--muted); font: 600 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.sb-stat strong { display: block; margin: 5px 0 2px; font-size: 23px; line-height: 1; letter-spacing: -.05em; font-weight: 680; }
+.sb-stat small { color: var(--muted); font-size: 10px; }
+.sb-stat.warn strong { color: var(--amber); }
+.sb-stat.ok strong { color: var(--mint); }
+.sb-dash-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px; align-items: start; }
+.sb-dash-side { display: grid; gap: 12px; }
+.sb-quick { display: grid; gap: 6px; padding: 10px; }
+.sb-quick button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 9px; border: 1px solid transparent; border-radius: 8px; background: rgba(255,255,255,.018); color: var(--soft); font-size: 11px; text-align: left; cursor: pointer; }
+.sb-quick button:hover { border-color: var(--line); background: rgba(255,255,255,.045); color: var(--text); }
+.sb-quick b { width: 23px; height: 23px; flex: 0 0 auto; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--line); background: #080c0b; color: var(--emerald); font: 600 9px var(--mono); }
+.sb-quick-copy { display: block; min-width: 0; }
+.sb-quick-copy strong { display: block; font-size: 11px; }
+.sb-quick-copy span { display: block; margin-top: 1px; color: var(--muted); font-size: 9.5px; }
+.sb-attention { padding: 10px 12px; display: grid; gap: 7px; }
+.sb-attention-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border: 1px solid rgba(251,191,36,.18); border-radius: 8px; background: rgba(120,53,15,.13); color: var(--soft); font-size: 10.5px; }
+.sb-attention-row.error { border-color: rgba(251,113,133,.2); background: rgba(76,5,25,.16); }
+.sb-attention-row.ok { border-color: rgba(52,211,153,.18); background: rgba(6,78,59,.12); }
+.sb-attention-row i { width: 6px; height: 6px; flex: 0 0 auto; margin-top: 5px; border-radius: 50%; background: var(--amber); }
+.sb-attention-row.error i { background: var(--rose); }
+.sb-attention-row.ok i { background: var(--emerald); }
+.sb-log-line { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 9px; align-items: start; padding: 9px 13px; border-top: 1px solid rgba(32,40,39,.6); }
+.sb-log-line:first-child { border-top: 0; }
+.sb-log-level { width: 6px; height: 6px; margin-top: 4px; border-radius: 50%; background: var(--emerald); }
+.sb-log-level.warn { background: var(--amber); }
+.sb-log-level.error { background: var(--rose); }
+.sb-log-copy { min-width: 0; }
+.sb-log-copy strong { display: block; font-size: 10.8px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-log-copy span { display: block; margin-top: 2px; color: var(--muted); font: 9.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-log-time { color: var(--faint); font: 9px var(--mono); white-space: nowrap; padding-top: 2px; }
+.sb-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
+.sb-search { position: relative; flex: 1 1 230px; max-width: 360px; }
+.sb-search svg { position: absolute; left: 9px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+.sb-control { width: 100%; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: #070b0a; color: var(--text); padding: 0 10px; font-size: 11px; }
+.sb-search .sb-control { padding-left: 28px; }
+.sb-control::placeholder { color: var(--faint); }
+.sb-control:focus { border-color: rgba(52,211,153,.5); outline: none; box-shadow: 0 0 0 3px rgba(52,211,153,.1); }
+select.sb-control { cursor: pointer; }
+textarea.sb-control { height: auto; min-height: 150px; padding: 10px; resize: vertical; font: 11px/1.6 var(--mono); }
+.sb-toolbar-summary { color: var(--muted); font-size: 10.5px; }
+.sb-form-card { margin-bottom: 12px; padding: 12px; }
+.sb-form-grid { display: grid; grid-template-columns: 1.1fr .8fr 1.4fr; gap: 9px; align-items: end; }
+.sb-create-row { display: flex; align-items: flex-end; gap: 9px; flex-wrap: wrap; padding: 12px; margin-bottom: 12px; }
+.sb-field { display: grid; gap: 4px; flex: 1 1 150px; min-width: 0; }
+.sb-field > span, .sb-label { color: var(--muted); font: 600 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.sb-form-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.sb-form-error { margin: 8px 0 0; color: #fecdd3; font-size: 10.5px; }
+.sb-note { margin: 0 0 12px; color: var(--muted); font-size: 10.5px; }
+.sb-server-list { display: grid; gap: 8px; }
+.sb-server { border: 1px solid var(--line); border-radius: 11px; background: rgba(11,16,15,.9); overflow: hidden; }
+.sb-server.is-off { border-color: rgba(32,40,39,.7); background: rgba(8,11,11,.76); }
+.sb-server.is-off .sb-server-icon { color: var(--muted); border-color: var(--line); }
+.sb-server-main { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; }
+.sb-server-icon { width: 29px; height: 29px; flex: 0 0 auto; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line-bright); background: #0d1614; color: var(--mint); font: 700 10px var(--mono); }
+.sb-server-copy { flex: 1; min-width: 0; }
+.sb-server-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sb-server-title h4 { margin: 0; font-size: 12.5px; letter-spacing: -.015em; }
+.sb-server-copy p { margin: 2px 0 5px; color: var(--muted); font-size: 10.5px; }
+.sb-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; color: var(--muted); font-size: 9.5px; }
+.sb-meta code { max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); font: 9.5px var(--mono); background: rgba(255,255,255,.035); border-radius: 5px; padding: 2px 5px; }
+.sb-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.025); color: var(--muted); font: 600 8.5px/1.4 var(--mono); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.sb-badge.ok { border-color: rgba(52,211,153,.22); background: rgba(6,78,59,.18); color: var(--mint); }
+.sb-badge.warn { border-color: rgba(251,191,36,.25); background: rgba(120,53,15,.18); color: #fde68a; }
+.sb-badge.error { border-color: rgba(251,113,133,.25); background: rgba(76,5,25,.22); color: #fecdd3; }
+.sb-server-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sb-server-alert { display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-top: 1px solid rgba(251,113,133,.16); background: rgba(76,5,25,.13); color: #fecdd3; font-size: 10px; }
+.sb-server-alert.warn { border-color: rgba(251,191,36,.16); background: rgba(120,53,15,.12); color: #fde68a; }
+.sb-server-alert i { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--rose); }
+.sb-server-alert.warn i { background: var(--amber); }
+.sb-tools { border-top: 1px solid var(--line); background: rgba(5,8,8,.48); padding: 7px 12px 9px 51px; display: grid; gap: 6px; }
+.sb-tool { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid rgba(32,40,39,.55); }
+.sb-tool:first-child { border-top: 0; }
+.sb-tool code { display: inline-block; color: var(--mint); font: 10px var(--mono); }
+.sb-tool p { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+.sb-tool-side { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex: 0 0 auto; }
+.sb-tool.is-off code { color: var(--muted); }
+.sb-switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.sb-switch input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.sb-switch-ui { position: relative; width: 28px; height: 16px; border-radius: 999px; border: 1px solid var(--line-bright); background: #101715; transition: background .16s ease, border-color .16s ease; flex: 0 0 auto; }
+.sb-switch-ui::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #77847f; transition: transform .16s ease, background .16s ease; }
+.sb-switch input:checked + .sb-switch-ui { border-color: rgba(52,211,153,.5); background: rgba(6,78,59,.55); }
+.sb-switch input:checked + .sb-switch-ui::after { transform: translateX(12px); background: var(--emerald); }
+.sb-switch input:focus-visible + .sb-switch-ui { outline: 2px solid var(--emerald); outline-offset: 2px; }
+.sb-empty { padding: 26px 18px; text-align: center; color: var(--muted); font-size: 11px; }
+.sb-empty strong { display: block; margin-bottom: 3px; color: var(--soft); font-size: 12px; }
+.sb-row-list { display: grid; }
+.sb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 13px; border-top: 1px solid rgba(32,40,39,.65); }
+.sb-row:first-child { border-top: 0; }
+.sb-row.is-revoked .sb-row-copy strong { color: var(--muted); }
+.sb-row-icon { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line); background: #0b1210; color: var(--emerald); font: 700 10px var(--mono); }
+.sb-row-copy { flex: 1 1 200px; min-width: 0; }
+.sb-row-copy strong { display: block; font-size: 11.5px; }
+.sb-row-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; overflow-wrap: anywhere; }
+.sb-row-copy code { color: var(--soft); font: 9.5px var(--mono); overflow-wrap: anywhere; }
+.sb-row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sb-secret { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding: 11px 12px; border: 1px solid rgba(52,211,153,.3); border-radius: 11px; background: linear-gradient(90deg, rgba(6,78,59,.25), rgba(6,78,59,.06)); }
+.sb-secret-copy { flex: 1 1 250px; min-width: 0; }
+.sb-secret-copy strong { display: block; margin-bottom: 4px; color: var(--mint); font-size: 11px; }
+.sb-secret code { display: block; color: #d1fae5; font: 10.5px var(--mono); overflow-wrap: anywhere; }
+.sb-play-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 12px; align-items: start; }
+.sb-play-form { padding: 13px; display: grid; gap: 10px; }
+.sb-play-form .sb-field { flex: none; }
+.sb-help { margin: -4px 0 0; color: var(--muted); font-size: 10px; }
+.sb-result { min-height: 295px; display: flex; flex-direction: column; }
+.sb-result-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.sb-result-head strong { font-size: 11px; }
+.sb-result pre { margin: 0; padding: 13px; flex: 1; overflow: auto; max-height: 340px; color: #c9d5d0; font: 10.5px/1.7 var(--mono); }
+.sb-result-empty { flex: 1; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); font-size: 11px; }
+.sb-result-empty strong { display: block; margin-bottom: 4px; color: var(--soft); font-size: 12px; }
+.sb-catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sb-catalog-card { display: flex; flex-direction: column; gap: 7px; padding: 12px; }
+.sb-catalog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.sb-catalog-top h4 { margin: 0; font-size: 12.5px; letter-spacing: -.015em; }
+.sb-catalog-card p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.5; flex: 1; }
+.sb-catalog-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--faint); font-size: 9px; }
+.sb-catalog-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 3px; }
+.sb-rating { color: var(--amber); font: 600 9.5px var(--mono); }
+.sb-log-filters { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+.sb-log-filters .sb-field { flex: 1 1 120px; }
+.sb-log-filters .sb-field:first-child { flex: 1 1 210px; }
+.sb-log-head { display: grid; grid-template-columns: 62px 56px 1fr 80px; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--faint); font: 600 8.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.sb-log-row { display: grid; grid-template-columns: 62px 56px minmax(0, 1fr) 80px; gap: 10px; align-items: start; padding: 9px 12px; border-top: 1px solid rgba(32,40,39,.6); }
+.sb-log-row:first-child { border-top: 0; }
+.sb-log-time { color: var(--faint); font: 9.5px var(--mono); }
+.sb-log-event { min-width: 0; }
+.sb-log-event strong { display: block; font-size: 10.8px; font-weight: 600; }
+.sb-log-event span { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; overflow-wrap: anywhere; }
+.sb-log-source { color: var(--muted); font: 9.5px var(--mono); }
+.sb-role-select { width: auto; min-width: 88px; height: 28px; font-size: 10px; }
+.sb-empty-filter { border-top: 1px solid var(--line); }
+.sb-attention-copy { flex: 1; min-width: 0; }
+.sb-attention-copy strong { display: block; font-size: 10.8px; }
+.sb-attention-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 9.8px; overflow-wrap: anywhere; }
+.sb-form-card .sb-form-actions { margin-top: 10px; }
+.sb-form-actions .sb-help { margin: 0; }
+.sb-tools-empty { margin: 4px 0; color: var(--muted); font-size: 10px; }
+.sb-stack { display: grid; gap: 12px; }
+.sb-card-flush { margin-bottom: 12px; }
+.sb-help + .sb-field { margin-top: 1px; }
 .demo-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--line); background: #080c0b; color: var(--muted); font-size: 11.5px; min-height: 40px; }
 .demo-status strong { color: var(--soft); font-weight: 600; }
 .demo-status .status-left { display: inline-flex; align-items: center; gap: 7px; }
@@ -452,6 +607,21 @@ pre .tok-muted { color: #6e7c76; }
   .tour-grid { grid-template-columns: 1fr 1fr; }
   .demo-viewport { aspect-ratio: 4 / 3; }
   .demo-caption { grid-template-columns: 1fr; }
+  .sb-scroll { padding: 14px 13px 18px; }
+  .sb-top { padding: 7px 12px; }
+  .sb-user > span:last-child { display: none; }
+  .sb-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-dash-grid, .sb-play-grid { grid-template-columns: 1fr; }
+  .sb-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sb-form-grid { grid-template-columns: 1fr; }
+  .sb-tools { padding-left: 12px; }
+  .sb-log-head { display: none; }
+  .sb-log-row { grid-template-columns: 62px minmax(0, 1fr); }
+  .sb-log-row .sb-log-source { grid-column: 2; }
+  .sb-server-actions { justify-content: flex-start; }
+  .sb-server-main { flex-wrap: wrap; }
+  .sb-server-actions { width: 100%; }
+  .sb-secret { align-items: flex-start; }
   .lab-visual { min-height: 440px; }
   .lab-readout { display: none; }
   .arch { padding: 18px; }
@@ -468,6 +638,14 @@ pre .tok-muted { color: #6e7c76; }
   .hero-stat span { font-size: 9px; }
   .demo-tabs { padding: 7px; }
   .urlbar { font-size: 10px; }
+  .sb-hub > span:last-child { display: none; }
+  .sb-head h3 { font-size: 16px; }
+  .sb-catalog-grid { grid-template-columns: 1fr; }
+  .sb-form-grid { grid-template-columns: 1fr; }
+  .sb-tool { flex-direction: column; gap: 5px; }
+  .sb-tool-side { justify-content: flex-start; }
+  .sb-log-row { grid-template-columns: 1fr; gap: 3px; }
+  .sb-log-row .sb-log-source { grid-column: 1; }
   .mission-panel, .quiz-card { padding: 19px; }
   .module-body { padding-left: 18px; }
   .module-time { display: none; }
@@ -632,31 +810,24 @@ pre .tok-muted { color: #6e7c76; }
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Interactive product demo</p>
-        <h2>Click around the real app. <span class="accent">No signup required.</span></h2>
-        <p>The showcase signs in to a seeded demo hub when MCPort serves this page. On GitHub Pages, point the preview at any running MCPort instance.</p>
+        <h2>Click around the real workflow. <span class="accent">No signup required.</span></h2>
+        <p>Explore a complete sample Acme Labs workspace right in your browser. Add servers, toggle tools, issue keys, share access, and send a playground call with no account or backend.</p>
       </div>
       <div class="demo-controls reveal">
-        <form class="origin-form" id="origin-form">
-          <label for="origin-input">MCPort instance</label>
-          <input id="origin-input" name="origin" type="url" inputmode="url" spellcheck="false" placeholder="http://localhost:3000" autocomplete="url">
-          <button class="btn btn-secondary btn-sm" type="submit">Use instance</button>
-        </form>
-        <div class="origin-note" id="origin-note"><span class="dot"></span><span id="origin-note-text">Checking connection</span></div>
+        <div class="sandbox-meta"><span class="dot"></span><span>Browser sandbox · sample data · no backend needed</span><code>sandbox.mcport.local</code></div>
+        <button class="btn btn-secondary btn-sm" id="demo-reset" type="button">Reset demo</button>
       </div>
       <div class="demo-shell reveal">
         <div class="browser-bar">
           <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="urlbar" aria-live="polite">
+          <div class="urlbar">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <span id="demo-url">http://localhost:3000/dashboard</span>
+            <span id="demo-url">sandbox.mcport.local/dashboard</span>
           </div>
           <div class="browser-actions">
             <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="Toggle full screen demo" title="Full screen">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg>
             </button>
-            <a class="icon-btn" id="open-app-link" href="http://localhost:3000/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open demo in a new tab" title="Open in new tab">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
-            </a>
           </div>
         </div>
         <div class="demo-tabs" role="tablist" aria-label="Demo pages" id="demo-tablist">
@@ -670,29 +841,28 @@ pre .tok-muted { color: #6e7c76; }
           <button class="demo-tab" role="tab" id="tab-logs" aria-selected="false" aria-controls="demo-panel" data-tab="logs" data-path="/logs" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Logs</button>
         </div>
         <div class="demo-viewport" id="demo-panel" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
-          <img class="demo-poster" id="demo-poster" src="docs/assets/screens/dashboard.png" alt="MCPort dashboard showing enabled servers, exposed tools, API keys, recent activity, and quick-start steps." width="1440" height="900">
-          <iframe class="demo-iframe" id="demo-frame" title="MCPort interactive demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          <div class="demo-overlay" id="demo-overlay">
-            <div class="demo-launch">
-              <h3 id="demo-launch-title">Explore the real dashboard</h3>
-              <p id="demo-launch-copy">Sign in to the seeded demo workspace, click any tab, and use the app exactly as a customer would.</p>
-              <button class="btn btn-primary" id="demo-start" type="button">Start interactive demo</button>
-              <p class="alt" id="demo-launch-alt">Demo workspace: Acme Labs. Demo accounts are listed below.</p>
+          <div class="sandbox-app" id="sandbox-app">
+            <div class="sb-top">
+              <div class="sb-hub"><span class="sb-hub-mark" aria-hidden="true">AL</span><strong>Acme Labs</strong><span>/ MCPort sandbox</span></div>
+              <div class="sb-user"><span class="sb-avatar" aria-hidden="true">MC</span><span>Maya Chen · Owner</span></div>
+            </div>
+            <div class="sb-scroll" id="sandbox-body" tabindex="-1">
+              <div class="sb-empty"><strong>Loading sandbox</strong>Enable JavaScript to explore the sample workspace.</div>
             </div>
           </div>
         </div>
-        <div class="demo-status" id="demo-status">
-          <span class="status-left"><span class="status-dot"></span><span id="demo-status-text">Preview mode. Start the demo to load the live app.</span></span>
-          <span><strong>Tip:</strong> Tab through the pages, or open in a new tab to inspect at full size.</span>
+        <div class="demo-status live" id="demo-status">
+          <span class="status-left"><span class="status-dot"></span><span id="demo-status-text" role="status" aria-live="polite">Sandbox ready. Nothing leaves this page.</span></span>
+          <span><strong>Tip:</strong> Try adding a server or revoking a key, then reset the demo.</span>
         </div>
       </div>
       <div class="demo-caption reveal">
         <div>
           <p id="demo-caption-text">The dashboard shows what matters first: enabled servers, tools clients can call, active API keys, tools flagged by upstream drift, and the latest gateway activity.</p>
           <details class="demo-hint">
-            <summary>Demo accounts and password</summary>
-            <p style="margin-top:8px;">All seeded accounts use the password <code>DemoPass!2026</code>. Owner: <code>owner@demo.mcport.dev</code>. Admin: <code>admin@demo.mcport.dev</code>. Member: <code>member@demo.mcport.dev</code>. Analyst: <code>analyst@demo.mcport.dev</code>. Outsider: <code>outsider@demo.mcport.dev</code>.</p>
-            <p>Run <code>npm run seed</code> to populate the Acme Labs demo hub, or open this page from a running MCPort server. The public read-only share is at <code>/s/demoShareAcmeHubReadOnlyToken2026</code>.</p>
+            <summary>About this sandbox</summary>
+            <p style="margin-top:8px;">This is a browser-only sample of the Acme Labs workspace. Every server, key, share, member, and log entry is local fixture data, and actions only change this page. Use <strong>Reset demo</strong> to restore the starting state.</p>
+            <p>To try the real gateway against your own tools, run MCPort yourself with <code>npm run seed</code> after setup and open the app from your instance. No demo accounts are needed here.</p>
           </details>
         </div>
         <a class="btn btn-secondary btn-sm" href="#tour">Browse every screen</a>
@@ -1198,7 +1368,7 @@ Authorization: <span class="tok-key">Bearer</span> <span class="tok-str">mcport_
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> MCPort contributors. MIT licensed.</span>
-      <span>This page is static and works without a backend. The interactive demo needs a running MCPort instance.</span>
+      <span>This page is static and works without a backend. The interactive demo is a browser sandbox with sample data.</span>
     </div>
   </div>
 </footer>
@@ -1216,206 +1386,996 @@ Authorization: <span class="tok-key">Bearer</span> <span class="tok-str">mcport_
 </dialog>
 <script>
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store = {
-  get(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch {} }
-};
-function validOrigin(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-    return url.origin;
-  } catch { return null; }
-}
-const isHttp = location.protocol === "http:" || location.protocol === "https:";
-const isPages = location.hostname.endsWith("github.io");
-const params = new URLSearchParams(location.search);
-let savedOrigin = validOrigin(store.get("mcport.demoOrigin", ""));
-let appOrigin = validOrigin(params.get("app") || "") || savedOrigin || (isHttp && !isPages ? location.origin : "http://localhost:3000");
-let sameOrigin = appOrigin === location.origin;
-const tabs = Array.from(document.querySelectorAll(".demo-tab"));
-const iframe = document.getElementById("demo-frame");
-const poster = document.getElementById("demo-poster");
-const overlay = document.getElementById("demo-overlay");
-const statusEl = document.getElementById("demo-status");
+const demoPanel = document.getElementById("demo-panel");
+const demoTabs = Array.from(document.querySelectorAll(".demo-tab"));
+const demoStatus = document.getElementById("demo-status");
 const statusText = document.getElementById("demo-status-text");
 const urlEl = document.getElementById("demo-url");
-const originInput = document.getElementById("origin-input");
-const originNote = document.getElementById("origin-note");
-const originNoteText = document.getElementById("origin-note-text");
 const demoCaption = document.getElementById("demo-caption-text");
-const startButton = document.getElementById("demo-start");
-const launchAlt = document.getElementById("demo-launch-alt");
+const sandboxBody = document.getElementById("sandbox-body");
 const samplePaths = {
-  dashboard: { path: "/dashboard", caption: "The dashboard shows enabled servers, exposed tools, active API keys, flagged tools, and recent gateway activity." },
-  servers: { path: "/servers", caption: "Every server in the hub, whether STDIO or Streamable HTTP, with tool counts, drift status, and enable switches." },
-  playground: { path: "/playground", caption: "Call any discovered tool with editable JSON arguments and inspect the raw result, or chat with a connected model." },
-  keys: { path: "/keys", caption: "Create hub-scoped API keys. The secret is shown once, then stored as a hash; revoke at any time." },
-  sharing: { path: "/sharing", caption: "Create revocable read-only links for a hub or a single server, and manage per-server access." },
-  teams: { path: "/teams", caption: "Invite teammates to a hub as owner, admin, member, or analyst and manage pending invites." },
-  catalog: { path: "/catalog", caption: "Browse the MCP catalog, compare ratings, and add a server to a hub." },
-  logs: { path: "/logs", caption: "Filter gateway calls, playground runs, discovery events, and errors by level and source." }
+  dashboard: { path: "/dashboard", label: "Dashboard", caption: "The dashboard shows enabled servers, tools clients can call, active API keys, tools flagged by upstream drift, and the latest gateway activity." },
+  servers: { path: "/servers", label: "Servers", caption: "Every server in the hub, whether STDIO or Streamable HTTP, with tool counts, drift status, and enable switches." },
+  playground: { path: "/playground", label: "Playground", caption: "Call any exposed tool with editable JSON arguments and inspect a simulated result." },
+  keys: { path: "/keys", label: "API keys", caption: "Create hub-scoped API keys. The secret is shown once, and you can rotate or revoke keys at any time." },
+  sharing: { path: "/sharing", label: "Sharing", caption: "Create revocable read-only links for the hub or a single server." },
+  teams: { path: "/teams", label: "Teams", caption: "Invite teammates to a hub as admin, member, or analyst and manage pending invites." },
+  catalog: { path: "/catalog", label: "Catalog", caption: "Browse the MCP catalog, compare ratings, and add a server to a hub." },
+  logs: { path: "/logs", label: "Logs", caption: "Filter gateway calls, playground runs, discovery events, and errors by level and source." }
 };
-let activeTab = "dashboard";
-let demoLive = false;
-let signingIn = false;
-let frameLoadId = 0;
+const roleNames = { owner: "Owner", admin: "Admin", member: "Member", analyst: "Analyst" };
+function makeTool(id, description, enabled, drift) {
+  return { id, description, enabled: enabled !== false, drift: Boolean(drift) };
+}
+function createSandboxState() {
+  return {
+    tab: "dashboard",
+    serverSearch: "",
+    catalogSearch: "",
+    logSearch: "",
+    logLevel: "all",
+    logSource: "all",
+    addingServer: false,
+    addDraft: { name: "", transport: "HTTP", target: "" },
+    addError: "",
+    expandedServers: ["github"],
+    selectedTool: "github__search_repositories",
+    playgroundArgs: '{\n  "query": "mcp gateway"\n}',
+    playgroundError: "",
+    lastRun: null,
+    revealedSecret: null,
+    creatingKey: false,
+    keyError: "",
+    inviteDraft: { email: "", role: "member" },
+    inviteError: "",
+    serverSeq: 0,
+    shareSeq: 3,
+    inviteSeq: 1,
+    logSeq: 8,
+    keySeq: 4,
+    servers: [
+      {
+        id: "github", name: "GitHub", transport: "HTTP", target: "https://api.githubcopilot.com/mcp/", enabled: true, discovered: true, error: "", custom: false,
+        tools: [
+          makeTool("search_repositories", "Search GitHub repositories by keyword."),
+          makeTool("create_issue", "Create a new issue in a repository.", true, true),
+          makeTool("list_pull_requests", "List pull requests for a repository."),
+          makeTool("list_issues", "List issues assigned to a user.", false)
+        ]
+      },
+      {
+        id: "linear", name: "Linear", transport: "HTTP", target: "https://mcp.linear.app/mcp", enabled: true, discovered: true, error: "", custom: false,
+        tools: [
+          makeTool("list_issues", "List issues matching a team or query."),
+          makeTool("create_issue", "Create a new issue in a team."),
+          makeTool("update_issue_status", "Move an issue to another state.", false)
+        ]
+      },
+      {
+        id: "filesystem", name: "Filesystem", transport: "STDIO", target: "npx -y @modelcontextprotocol/server-filesystem /workspace", enabled: true, discovered: true, error: "", custom: false,
+        tools: [
+          makeTool("read_file", "Read a file from the allowed workspace."),
+          makeTool("list_directory", "List files and folders in a directory."),
+          makeTool("search_files", "Search file names and contents."),
+          makeTool("write_file", "Write content to a workspace file.", false)
+        ]
+      },
+      {
+        id: "postgres", name: "Postgres", transport: "STDIO", target: "npx -y @modelcontextprotocol/server-postgres", enabled: true, discovered: true, error: "", custom: false,
+        tools: [
+          makeTool("query", "Run a read-only SQL query."),
+          makeTool("list_tables", "List tables in the connected database.")
+        ]
+      },
+      {
+        id: "slack", name: "Slack", transport: "HTTP", target: "https://mcp.slack.com/mcp", enabled: true, discovered: true, error: "", custom: false,
+        tools: [
+          makeTool("slack_search", "Search messages and channels."),
+          makeTool("slack_send_message", "Post a message to a channel.")
+        ]
+      },
+      { id: "staging", name: "Staging API", transport: "HTTP", target: "https://staging.acme.dev/mcp", enabled: false, discovered: true, error: "", custom: false, tools: [] },
+      { id: "legacy", name: "Broken legacy server", transport: "STDIO", target: "node legacy-server.js", enabled: true, discovered: false, error: "spawn legacy-server.js ENOENT", custom: false, tools: [] }
+    ],
+    keys: [
+      { id: "key-1", name: "Production gateway", prefix: "mcp_live_9f2a…", created: "Nov 12, 2026", lastUsed: "2 min ago", status: "active" },
+      { id: "key-2", name: "Acme staging key", prefix: "mcp_live_4c81…", created: "Nov 18, 2026", lastUsed: "1 hr ago", status: "active" },
+      { id: "key-3", name: "Priya laptop", prefix: "mcp_live_7e30…", created: "Nov 20, 2026", lastUsed: "Yesterday", status: "active" },
+      { id: "key-4", name: "CI runner (rotated)", prefix: "mcp_live_b105…", created: "Oct 29, 2026", lastUsed: "Never", status: "revoked" }
+    ],
+    shares: [
+      { id: "share-1", label: "Acme Labs hub · read-only", scopeLabel: "Entire hub", token: "demoShareAcmeHubReadOnlyToken2026", created: "Nov 18, 2026", status: "active" },
+      { id: "share-2", label: "GitHub server · read-only", scopeLabel: "GitHub", token: "demoShareGithubReadOnlyToken2026", created: "Nov 21, 2026", status: "active" },
+      { id: "share-3", label: "Linear server · old link", scopeLabel: "Linear", token: "demoShareLinearRevokedToken2025", created: "Oct 14, 2026", status: "revoked" }
+    ],
+    members: [
+      { id: "maya", name: "Maya Chen", email: "maya@acme.dev", initials: "MC", role: "owner" },
+      { id: "jonas", name: "Jonas Weber", email: "jonas@acme.dev", initials: "JW", role: "admin" },
+      { id: "priya", name: "Priya Shah", email: "priya@acme.dev", initials: "PS", role: "member" },
+      { id: "liam", name: "Liam Okafor", email: "liam@acme.dev", initials: "LO", role: "member" }
+    ],
+    invites: [
+      { id: "invite-1", email: "newcomer@demo.mcport.dev", role: "member", created: "Today" }
+    ],
+    catalog: [
+      { id: "github", name: "GitHub", mark: "GH", category: "Developer tools", transport: "HTTP", description: "Search repositories, manage issues, and review pull requests from one server.", rating: "4.8 / 5", installed: true, serverId: "github", target: "https://api.githubcopilot.com/mcp/", tools: [] },
+      { id: "slack", name: "Slack", mark: "SL", category: "Communication", transport: "HTTP", description: "Find conversations, summarize channels, and post updates where your team works.", rating: "4.6 / 5", installed: true, serverId: "slack", target: "https://mcp.slack.com/mcp", tools: [] },
+      { id: "filesystem", name: "Filesystem", mark: "FS", category: "Productivity", transport: "STDIO", description: "Give agents scoped read and write access to a local project directory.", rating: "4.7 / 5", installed: true, serverId: "filesystem", target: "npx -y @modelcontextprotocol/server-filesystem /workspace", tools: [] },
+      { id: "playwright", name: "Playwright", mark: "PW", category: "Developer tools", transport: "STDIO", description: "Drive a real browser to inspect pages, take snapshots, and test flows.", rating: "4.5 / 5", installed: false, serverId: "playwright", target: "npx -y @playwright/mcp@latest", tools: [["browser_navigate", "Open a URL in a browser session."], ["browser_snapshot", "Capture an accessible page snapshot."]] },
+      { id: "lazyweb", name: "Lazyweb", mark: "LW", category: "Productivity", transport: "HTTP", description: "Search UI patterns and screenshots for product design research.", rating: "4.3 / 5", installed: false, serverId: "lazyweb", target: "https://mcp.lazyweb.com/mcp", tools: [["search_ui_patterns", "Find interface patterns by query."], ["get_screenshot", "Fetch a screenshot for a reference."]] },
+      { id: "netlify", name: "Netlify", mark: "NL", category: "Developer tools", transport: "HTTP", description: "Inspect sites, deployments, and build status from your Netlify account.", rating: "4.4 / 5", installed: false, serverId: "netlify", target: "https://mcp.netlify.com/mcp", tools: [["list_sites", "List sites in the connected account."], ["get_deploy", "Read details for a deployment."]] }
+    ],
+    logs: [
+      { id: "log-8", time: "2 min ago", level: "info", source: "gateway", event: "tools/call github__search_repositories", detail: "key Production gateway · 142 ms" },
+      { id: "log-7", time: "8 min ago", level: "warn", source: "server", event: "Tool schema drift detected on GitHub", detail: "create_issue input changed upstream · review recommended" },
+      { id: "log-6", time: "16 min ago", level: "error", source: "server", event: "Discovery failed for Broken legacy server", detail: "spawn legacy-server.js ENOENT" },
+      { id: "log-5", time: "24 min ago", level: "info", source: "playground", event: "tools/call filesystem__list_directory", detail: "Playground · 38 ms" },
+      { id: "log-4", time: "41 min ago", level: "info", source: "auth", event: "API key revoked · CI runner", detail: "Prefix mcp_live_b105…" },
+      { id: "log-3", time: "1 hr ago", level: "info", source: "auth", event: "Share link created · GitHub server", detail: "Read-only link for github" },
+      { id: "log-2", time: "2 hr ago", level: "info", source: "gateway", event: "tools/call linear__list_issues", detail: "key Acme staging key · 211 ms" },
+      { id: "log-1", time: "3 hr ago", level: "info", source: "server", event: "Discovery complete · Slack", detail: "2 tools exposed · no changes" }
+    ]
+  };
+}
+let state = createSandboxState();
 
-function setStatus(text, live) {
+function esc(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+function setDemoStatus(text, live) {
   statusText.textContent = text;
-  statusEl.classList.toggle("live", Boolean(live));
+  demoStatus.classList.toggle("live", Boolean(live));
 }
-function updateOriginUi(skipProbe) {
-  sameOrigin = appOrigin === location.origin;
-  originInput.value = appOrigin;
-  originNote.classList.toggle("ok", sameOrigin || Boolean(savedOrigin));
-  if (sameOrigin) originNoteText.textContent = "Connected to this MCPort instance";
-  else if (isPages) originNoteText.textContent = "GitHub Pages is static; demo needs a running instance";
-  else originNoteText.textContent = "Using instance " + appOrigin;
-  updateUrl();
-  if (!skipProbe && isHttp && !isPages && !savedOrigin && !params.get("app") && sameOrigin) {
-    fetch("/api/auth/get-session", { credentials: "same-origin" }).then((response) => {
-      if (response.ok && (response.headers.get("content-type") || "").includes("json")) return;
-      appOrigin = "http://localhost:3000";
-      savedOrigin = null;
-      updateOriginUi(true);
-    }).catch(() => {
-      appOrigin = "http://localhost:3000";
-      savedOrigin = null;
-      updateOriginUi(true);
+function toolKey(serverId, toolId) {
+  return serverId + "__" + toolId;
+}
+function allExposedTools() {
+  const result = [];
+  state.servers.forEach((server) => {
+    if (!server.enabled) return;
+    server.tools.forEach((tool) => {
+      if (!tool.enabled) return;
+      result.push({ key: toolKey(server.id, tool.id), serverId: server.id, serverName: server.name, toolId: tool.id, server, tool });
     });
-  }
+  });
+  return result;
 }
-function updateUrl() {
-  const path = samplePaths[activeTab].path;
-  urlEl.textContent = appOrigin + path;
-  document.getElementById("open-app-link").href = appOrigin + path;
-  demoCaption.textContent = samplePaths[activeTab].caption;
-  if (!demoLive) {
-    poster.src = "docs/assets/screens/" + activeTab + ".png";
-    poster.alt = "MCPort " + activeTab + " screen preview";
-  }
+function ensureSelectedTool() {
+  const tools = allExposedTools();
+  if (!tools.some((item) => item.key === state.selectedTool)) state.selectedTool = tools.length ? tools[0].key : "";
 }
-function selectTab(tabName, focus) {
-  if (!samplePaths[tabName]) return;
-  activeTab = tabName;
-  tabs.forEach((tab) => {
-    const selected = tab.dataset.tab === tabName;
+function getCounts() {
+  const enabled = state.servers.filter((server) => server.enabled);
+  const drift = enabled.reduce((total, server) => total + server.tools.filter((tool) => tool.drift).length, 0);
+  const errors = enabled.filter((server) => server.error).length;
+  return {
+    servers: state.servers.length,
+    enabled: enabled.length,
+    exposed: enabled.reduce((total, server) => total + server.tools.filter((tool) => tool.enabled).length, 0),
+    activeKeys: state.keys.filter((key) => key.status === "active").length,
+    revokedKeys: state.keys.filter((key) => key.status === "revoked").length,
+    drift,
+    errors,
+    flagged: drift + errors
+  };
+}
+function addLog(level, source, event, detail) {
+  state.logs.unshift({ id: "log-" + (++state.logSeq), time: "just now", level, source, event, detail });
+}
+function makeKeyMaterial(key) {
+  state.keySeq += 1;
+  const a = (Math.imul(state.keySeq + 11, 2654435761) >>> 0).toString(16).padStart(8, "0");
+  const b = (Math.imul(state.keySeq + 37, 2246822519) >>> 0).toString(16).padStart(8, "0");
+  const prefix = "mcp_live_" + a.slice(0, 4) + "…";
+  const secret = "mcport_demo_" + a + b;
+  if (key) {
+    key.prefix = prefix;
+    key.created = "Just now";
+    key.lastUsed = "Never";
+    key.status = "active";
+    return { id: key.id, prefix, secret };
+  }
+  return { id: "key-" + state.keySeq, prefix, secret };
+}
+function makeShareToken(scope, serial) {
+  const base = scope === "hub" ? "AcmeHub" : scope.replace(/[^a-z0-9]+/gi, " ").trim().split(/\s+/).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  return "demo" + (base || "Server") + "ReadOnly" + serial.toString(36) + "Token2026";
+}
+function copyText(text, label) {
+  const done = () => setDemoStatus("Copied " + label + " to the clipboard.", true);
+  const fallback = () => {
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const copied = document.execCommand("copy");
+      area.remove();
+      if (copied) done();
+      else setDemoStatus("Copy is unavailable here. Select the value manually.", false);
+    } catch {
+      setDemoStatus("Copy is unavailable here. Select the value manually.", false);
+    }
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+function simulateTool(serverId, toolId, args) {
+  const value = (key, fallback) => typeof args[key] === "string" && args[key].trim() ? args[key].trim() : fallback;
+  const query = value("query", "mcp gateway");
+  const base = { simulated: true, server: serverId, tool: toolId };
+  if (toolId === "search_repositories") return { ...base, content: [{ type: "text", text: 'Found 3 sample repositories for "' + query + '".' }], structuredContent: { total: 3, items: [{ full_name: "acme/agent-gateway", stars: 1284 }, { full_name: "acme/mcp-toolkit", stars: 642 }, { full_name: "acme/audit-log", stars: 219 }] } };
+  if (toolId === "create_issue" && serverId === "github") return { ...base, content: [{ type: "text", text: "Created issue #482: " + value("title", "Review tool drift") }], structuredContent: { number: 482, title: value("title", "Review tool drift"), url: "https://github.com/acme/agent-gateway/issues/482" } };
+  if (toolId === "list_pull_requests") return { ...base, structuredContent: { items: [{ number: 128, title: "Tighten OAuth scopes", state: "open" }, { number: 124, title: "Add pagination to audit log", state: "open" }] } };
+  if (toolId === "list_issues") return { ...base, structuredContent: { total: 2, items: [{ identifier: serverId === "linear" ? "ENG-412" : "#477", title: "Document drift alerts", state: "In progress" }, { identifier: serverId === "linear" ? "ENG-408" : "#469", title: "Add key rotation guide", state: "Todo" }] } };
+  if (toolId === "create_issue" && serverId === "linear") return { ...base, structuredContent: { identifier: "ENG-421", title: value("title", "Review tool drift"), state: "Todo" } };
+  if (toolId === "update_issue_status") return { ...base, structuredContent: { identifier: value("identifier", "ENG-412"), state: value("state", "Done") } };
+  if (toolId === "read_file") return { ...base, content: [{ type: "text", text: "# Acme Labs workspace\n\nSample README for the sandbox.\n" }], structuredContent: { path: value("path", "/workspace/README.md"), bytes: 42 } };
+  if (toolId === "list_directory") return { ...base, structuredContent: { path: value("path", "/workspace"), entries: [{ name: "src", type: "directory" }, { name: "README.md", type: "file" }, { name: "package.json", type: "file" }] } };
+  if (toolId === "search_files") return { ...base, structuredContent: { pattern: value("pattern", "gateway"), matches: [{ path: "src/gateway.ts", line: 42 }, { path: "docs/architecture.md", line: 18 }] } };
+  if (toolId === "write_file") return { ...base, content: [{ type: "text", text: "Simulated write to " + value("path", "/workspace/notes.md") + " (no file changed)." }], structuredContent: { path: value("path", "/workspace/notes.md"), bytes: 64 } };
+  if (toolId === "query") return { ...base, structuredContent: { rows: [{ count: 12, status: "active" }, { count: 4, status: "suspended" }], rowCount: 2 } };
+  if (toolId === "list_tables") return { ...base, structuredContent: { tables: ["accounts", "api_keys", "audit_events", "gateway_calls"] } };
+  if (toolId === "slack_search") return { ...base, structuredContent: { query, matches: [{ channel: "#platform", text: "Gateway rollout is ready for review." }, { channel: "#incidents", text: "No open incidents." }] } };
+  if (toolId === "slack_send_message") return { ...base, structuredContent: { channel: value("channel", "#platform"), ts: "1734567890.000200", delivered: true, simulated: true } };
+  if (toolId === "browser_navigate") return { ...base, structuredContent: { url: value("url", "https://example.test"), title: "Example page", status: 200 } };
+  if (toolId === "browser_snapshot") return { ...base, content: [{ type: "text", text: "- heading \"Example page\"\n- button \"Continue\"" }] };
+  if (toolId === "search_ui_patterns") return { ...base, structuredContent: { query, patterns: [{ name: "Usage meter", category: "Billing" }, { name: "Invite table", category: "Teams" }] } };
+  if (toolId === "get_screenshot") return { ...base, structuredContent: { reference: value("reference", "usage-meter"), width: 1440, height: 900 } };
+  if (toolId === "list_sites") return { ...base, structuredContent: { sites: [{ name: "acme-docs", url: "https://docs.acme.test" }, { name: "acme-status", url: "https://status.acme.test" }] } };
+  if (toolId === "get_deploy") return { ...base, structuredContent: { deploy: "dep_8421", state: "ready", branch: "main" } };
+  if (toolId === "health_check") return { ...base, content: [{ type: "text", text: "Simulated health check passed." }], structuredContent: { ok: true } };
+  return { ...base, content: [{ type: "text", text: "Simulated " + toolId + " response from " + serverId + "." }] };
+}
+function badge(text, tone) {
+  return '<span class="sb-badge' + (tone ? " " + tone : "") + '">' + esc(text) + "</span>";
+}
+function switchControl(change, attrs, checked, label, focusKey) {
+  return '<label class="sb-switch"><input type="checkbox" role="switch" data-change="' + esc(change) + '" ' + attrs + ' data-focus-key="' + esc(focusKey) + '" aria-label="' + esc(label) + '"' + (checked ? " checked" : "") + '><span class="sb-switch-ui" aria-hidden="true"></span></label>';
+}
+function levelLabel(level) {
+  return level === "warn" ? "Warn" : level === "error" ? "Error" : "Info";
+}
+function levelTone(level) {
+  return level === "warn" ? "warn" : level === "error" ? "error" : "ok";
+}
+function sameText(text, query) {
+  return String(text).toLowerCase().includes(query);
+}
+function serverSearchText(server) {
+  return [server.name, server.transport, server.target, server.error].concat(server.tools.flatMap((tool) => [tool.id, tool.description])).join(" ").toLowerCase();
+}
+function catalogSearchText(item) {
+  return [item.name, item.category, item.transport, item.description].join(" ").toLowerCase();
+}
+function viewHead(title, subtitle, actions) {
+  return '<div class="sb-head"><div><h3 id="sb-page-title" data-focus-key="page-title" tabindex="-1">' + title + '</h3><p>' + subtitle + '</p></div>' + (actions ? '<div class="sb-head-actions">' + actions + "</div>" : "") + "</div>";
+}
+function searchField(inputName, value, placeholder, focusKey, extraClass) {
+  return '<label class="sb-search' + (extraClass ? " " + extraClass : "") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="sb-control" type="search" data-input="' + inputName + '" data-focus-key="' + focusKey + '" value="' + esc(value) + '" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) + '"></label>';
+}
+function renderLogLine(log) {
+  const tone = log.level === "warn" ? " warn" : log.level === "error" ? " error" : "";
+  return '<div class="sb-log-line"><span class="sb-log-level' + tone + '"></span><div class="sb-log-copy"><strong>' + esc(log.event) + "</strong><span>" + esc(log.detail) + '</span></div><span class="sb-log-time">' + esc(log.time) + "</span></div>";
+}
+function renderDashboard() {
+  const counts = getCounts();
+  const driftServers = state.servers.filter((server) => server.enabled && server.tools.some((tool) => tool.drift));
+  const errorServers = state.servers.filter((server) => server.enabled && server.error);
+  const attention = [];
+  driftServers.forEach((server) => {
+    const count = server.tools.filter((tool) => tool.drift).length;
+    attention.push('<div class="sb-attention-row"><i></i><div class="sb-attention-copy"><strong>' + esc(server.name) + " has " + count + " drifted tool" + (count === 1 ? "" : "s") + '</strong><span>Review the schema change before clients call it.</span></div><button class="sb-btn small" type="button" data-action="open-server" data-server="' + esc(server.id) + '" data-focus-key="attention-' + esc(server.id) + '">Review</button></div>');
+  });
+  errorServers.forEach((server) => {
+    attention.push('<div class="sb-attention-row error"><i></i><div class="sb-attention-copy"><strong>' + esc(server.name) + ' failed to start</strong><span>' + esc(server.error) + '</span></div><button class="sb-btn small" type="button" data-action="open-server" data-server="' + esc(server.id) + '" data-focus-key="attention-' + esc(server.id) + '">Open</button></div>');
+  });
+  if (!attention.length) attention.push('<div class="sb-attention-row ok"><i></i><div class="sb-attention-copy"><strong>Everything looks healthy</strong><span>No upstream drift or server errors right now.</span></div></div>');
+  const quick = [
+    ["quick-add-server", "+", "Add a server", "Connect HTTP or STDIO", "quick-add-server"],
+    ["quick-playground", ">", "Run a tool", "Call an exposed tool with JSON", "quick-playground"],
+    ["quick-create-key", "K", "Create an API key", "Shown once, revocable", "quick-create-key"],
+    ["quick-invite", "@", "Invite a teammate", "Admin, member, or analyst", "quick-invite"]
+  ].map((item) => '<button type="button" data-action="' + item[0] + '" data-focus-key="' + item[4] + '"><b aria-hidden="true">' + item[1] + '</b><span class="sb-quick-copy"><strong>' + item[2] + "</strong><span>" + item[3] + "</span></span></button>").join("");
+  return '<div class="sb-head"><div><h3 id="sb-page-title" data-focus-key="page-title" tabindex="-1">Good afternoon, Maya</h3><p>Here is what is happening across Acme Labs today. Explore the sample workspace freely.</p></div><div class="sb-head-actions">' + badge("Sandbox", "ok") + "</div></div>" +
+    '<div class="sb-stats">' +
+      '<div class="sb-stat"><span>Enabled servers</span><strong>' + counts.enabled + "</strong><small>of " + counts.servers + ' configured</small></div>' +
+      '<div class="sb-stat"><span>Exposed tools</span><strong>' + counts.exposed + "</strong><small>callable by clients</small></div>" +
+      '<div class="sb-stat"><span>Active keys</span><strong>' + counts.activeKeys + "</strong><small>" + counts.revokedKeys + ' revoked</small></div>' +
+      '<div class="sb-stat' + (counts.flagged ? " warn" : " ok") + '"><span>Needs attention</span><strong>' + counts.flagged + "</strong><small>" + counts.drift + " drift · " + counts.errors + ' error</small></div>' +
+    "</div>" +
+    '<div class="sb-dash-grid"><div class="sb-card"><div class="sb-card-head"><strong>Recent activity</strong><button class="sb-btn small" type="button" data-action="goto" data-view="logs" data-focus-key="dashboard-all-logs">View all logs</button></div>' + state.logs.slice(0, 5).map(renderLogLine).join("") + "</div>" +
+    '<div class="sb-dash-side"><div class="sb-card"><div class="sb-card-head"><strong>Quick actions</strong><span>Sample workspace</span></div><div class="sb-quick">' + quick + '</div></div><div class="sb-card"><div class="sb-card-head"><strong>Needs attention</strong><span>' + (counts.flagged ? counts.flagged + " item" + (counts.flagged === 1 ? "" : "s") : "All clear") + '</span></div><div class="sb-attention">' + attention.join("") + "</div></div></div></div>";
+}
+function renderServers() {
+  const cards = state.servers.map((server) => {
+    const driftCount = server.tools.filter((tool) => tool.drift).length;
+    const open = state.expandedServers.includes(server.id);
+    const mark = server.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "SV";
+    const search = serverSearchText(server);
+    const toolsHtml = server.tools.map((tool) => {
+      const key = toolKey(server.id, tool.id);
+      const off = !server.enabled || !tool.enabled;
+      return '<div class="sb-tool' + (off ? " is-off" : "") + '"><div><code>' + esc(key) + "</code><p>" + esc(tool.description) + '</p></div><div class="sb-tool-side">' + (tool.drift ? badge("Schema drift", "warn") : "") + switchControl("toggle-tool", 'data-server="' + esc(server.id) + '" data-tool="' + esc(tool.id) + '"', tool.enabled, "Expose " + key, "server-tool-" + server.id + "-" + tool.id) + "</div></div>";
+    }).join("");
+    const toolsInner = server.tools.length ? toolsHtml : '<p class="sb-tools-empty">' + (server.error ? "No tools discovered because the server failed to start." : "No tools discovered yet. Run Discover to ask the upstream for tools.") + "</p>";
+    return '<div class="sb-server' + (server.enabled ? "" : " is-off") + '" data-server-card data-server-id="' + esc(server.id) + '" data-search="' + esc(search) + '" data-focus-key="server-card-' + esc(server.id) + '" tabindex="-1">' +
+      '<div class="sb-server-main"><span class="sb-server-icon" aria-hidden="true">' + esc(mark) + '</span><div class="sb-server-copy"><div class="sb-server-title"><h4>' + esc(server.name) + "</h4>" + badge(server.transport) + (server.enabled ? badge(server.tools.filter((tool) => tool.enabled).length + " tool" + (server.tools.filter((tool) => tool.enabled).length === 1 ? "" : "s"), "ok") : badge("Disabled")) + (driftCount && server.enabled ? badge("Drift", "warn") : "") + (server.error && server.enabled ? badge("Error", "error") : "") + '</div><p>' + esc(server.custom ? "Added in this sandbox" : "Managed through the hub") + '</p><div class="sb-meta"><code>' + esc(server.target) + '</code></div></div><div class="sb-server-actions">' + switchControl("toggle-server", 'data-server="' + esc(server.id) + '"', server.enabled, "Enable " + server.name + " server", "server-toggle-" + server.id) + '<button class="sb-btn small" type="button" data-action="discover-server" data-server="' + esc(server.id) + '" data-focus-key="server-discover-' + esc(server.id) + '"' + (server.enabled ? "" : " disabled") + '>Discover</button><button class="sb-btn small" type="button" data-action="expand-server" data-server="' + esc(server.id) + '" data-focus-key="server-expand-' + esc(server.id) + '" aria-expanded="' + String(open) + '" aria-controls="sb-tools-' + esc(server.id) + '">' + (open ? "Hide tools" : "Tools") + "</button></div></div>" +
+      (server.error && server.enabled ? '<div class="sb-server-alert"><i></i><span>' + esc(server.error) + "</span></div>" : "") +
+      (driftCount && server.enabled ? '<div class="sb-server-alert warn"><i></i><span>' + driftCount + " tool" + (driftCount === 1 ? "" : "s") + " changed upstream. Run Discover after reviewing.</span></div>" : "") +
+      '<div class="sb-tools" id="sb-tools-' + esc(server.id) + '" data-server-details' + (open ? "" : " hidden") + ">" + toolsInner + "</div></div>";
+  }).join("");
+  const addForm = state.addingServer ? '<form class="sb-card sb-form-card" data-form="add-server" novalidate><div class="sb-form-grid"><label class="sb-field"><span>Name</span><input class="sb-control" id="sb-add-name" type="text" data-input="add-name" data-focus-key="add-server-name" value="' + esc(state.addDraft.name) + '" placeholder="e.g. Sentry" autocomplete="off"></label><label class="sb-field"><span>Transport</span><select class="sb-control" data-change="add-transport" data-focus-key="add-server-transport">' + ["HTTP", "STDIO"].map((transport) => '<option value="' + transport + '"' + (state.addDraft.transport === transport ? " selected" : "") + ">" + transport + "</option>").join("") + '</select></label><label class="sb-field"><span>Command or URL</span><input class="sb-control" id="sb-add-target" type="text" data-input="add-target" data-focus-key="add-server-target" value="' + esc(state.addDraft.target) + '" placeholder="https://… or npx -y …" autocomplete="off"></label></div>' + (state.addError ? '<p class="sb-form-error" role="alert">' + esc(state.addError) + "</p>" : "") + '<div class="sb-form-actions"><button class="sb-btn primary" type="submit">Add server</button><button class="sb-btn" type="button" data-action="cancel-add-server" data-focus-key="cancel-add-server">Cancel</button></div></form>' : "";
+  const headerAction = '<button class="sb-btn' + (state.addingServer ? "" : " primary") + '" type="button" data-action="add-server-toggle" data-focus-key="add-server-toggle" aria-expanded="' + String(state.addingServer) + '">' + (state.addingServer ? "Close form" : "Add server") + "</button>";
+  return viewHead("Servers", "Connect STDIO commands and remote HTTP endpoints, discover their tools, and decide what clients can call.", headerAction) + addForm +
+    '<div class="sb-toolbar">' + searchField("server-search", state.serverSearch, "Search servers or tools", "server-search") + '<span class="sb-toolbar-summary" id="sb-server-visible">' + state.servers.length + ' servers configured</span></div>' +
+    '<div class="sb-server-list">' + cards + '</div><div class="sb-empty" id="sb-servers-empty"' + (state.servers.length ? " hidden" : "") + '><strong>No servers configured</strong>Add a server to expose its tools to clients.</div><div class="sb-empty sb-empty-filter" id="sb-servers-no-match" hidden><strong>No servers match</strong>Try a different name, target, or tool.</div>';
+}
+function renderPlayground() {
+  ensureSelectedTool();
+  const tools = allExposedTools();
+  const selected = tools.find((item) => item.key === state.selectedTool);
+  const groups = state.servers.map((server) => {
+    if (!server.enabled) return "";
+    const enabledTools = server.tools.filter((tool) => tool.enabled);
+    if (!enabledTools.length) return "";
+    return '<optgroup label="' + esc(server.name) + '">' + enabledTools.map((tool) => {
+      const key = toolKey(server.id, tool.id);
+      return '<option value="' + esc(key) + '"' + (key === state.selectedTool ? " selected" : "") + ">" + esc(key) + "</option>";
+    }).join("") + "</optgroup>";
+  }).join("");
+  const form = '<div class="sb-card sb-play-form"><label class="sb-field"><span>Tool</span><select class="sb-control" data-change="select-tool" data-focus-key="play-tool"' + (tools.length ? "" : " disabled") + ">" + (groups || '<option value="">No exposed tools</option>') + '</select></label><p class="sb-help">' + (selected ? esc(selected.tool.description) + " No real network call is made." : "Enable a server and at least one tool to run a call.") + '</p><label class="sb-field"><span>Arguments (JSON)</span><textarea class="sb-control" data-input="playground-args" data-focus-key="play-args" spellcheck="false" aria-label="Tool arguments as JSON">' + esc(state.playgroundArgs) + '</textarea></label>' + (state.playgroundError ? '<p class="sb-form-error" role="alert">' + esc(state.playgroundError) + "</p>" : "") + '<div class="sb-form-actions"><button class="sb-btn primary" type="button" data-action="run-tool" data-focus-key="run-tool"' + (tools.length ? "" : " disabled") + '>Run tool</button><span class="sb-help">Simulated locally</span></div></div>';
+  const result = state.lastRun ? '<div class="sb-card sb-result" tabindex="-1" data-focus-key="play-result"><div class="sb-result-head"><strong>' + esc(state.lastRun.key) + '</strong><span class="sb-badge ok">Simulated</span></div><pre>' + esc(JSON.stringify(state.lastRun.result, null, 2)) + "</pre></div>" : '<div class="sb-card sb-result" tabindex="-1" data-focus-key="play-result"><div class="sb-result-empty"><div><strong>No result yet</strong>Pick an exposed tool, edit the JSON arguments, and run it.<br>Nothing leaves this page.</div></div></div>';
+  return viewHead("Playground", "Call any exposed tool with editable JSON arguments and inspect the simulated raw result.", '<button class="sb-btn" type="button" data-action="goto" data-view="logs" data-focus-key="playground-logs">View logs</button>') + '<div class="sb-play-grid">' + form + result + "</div>";
+}
+function renderKeys() {
+  const active = state.keys.filter((key) => key.status === "active").length;
+  const revoked = state.keys.length - active;
+  const headerAction = state.creatingKey ? "" : '<button class="sb-btn primary" type="button" data-action="new-key" data-focus-key="new-key-btn">New key</button>';
+  const createForm = state.creatingKey ? '<form class="sb-card sb-form-card" data-form="create-key" novalidate><label class="sb-field"><span>Key name</span><input class="sb-control" id="sb-key-name" name="keyName" type="text" data-focus-key="key-name" placeholder="e.g. Analytics worker" autocomplete="off"></label>' + (state.keyError ? '<p class="sb-form-error" role="alert">' + esc(state.keyError) + "</p>" : "") + '<div class="sb-form-actions"><button class="sb-btn primary" type="submit">Create key</button><button class="sb-btn" type="button" data-action="cancel-new-key" data-focus-key="cancel-new-key">Cancel</button></div></form>' : "";
+  const secret = state.revealedSecret;
+  const secretBanner = secret ? '<div class="sb-secret"><div class="sb-secret-copy"><strong>' + esc(secret.label) + "</strong><code>" + esc(secret.value) + '</code></div><div class="sb-row-actions"><button class="sb-btn small primary" type="button" data-action="copy-secret" data-focus-key="copy-secret">Copy secret</button><button class="sb-btn small" type="button" data-action="hide-secret" data-key="' + esc(secret.id) + '" data-focus-key="hide-secret">Hide</button></div></div>' : "";
+  const rows = state.keys.map((key) => {
+    const isActive = key.status === "active";
+    return '<div class="sb-row' + (isActive ? "" : " is-revoked") + '" tabindex="-1" data-focus-key="key-row-' + esc(key.id) + '"><span class="sb-row-icon" aria-hidden="true">K</span><div class="sb-row-copy"><strong>' + esc(key.name) + "</strong><span><code>" + esc(key.prefix) + "</code> · Created " + esc(key.created) + " · Last used " + esc(key.lastUsed) + '</span></div><div class="sb-row-actions">' + (isActive ? badge("Active", "ok") : badge("Revoked")) + (isActive ? '<button class="sb-btn small" type="button" data-action="rotate-key" data-key="' + esc(key.id) + '" data-focus-key="key-rotate-' + esc(key.id) + '">Rotate</button><button class="sb-btn small danger" type="button" data-action="revoke-key" data-key="' + esc(key.id) + '" data-focus-key="key-revoke-' + esc(key.id) + '">Revoke</button>' : "") + "</div></div>";
+  }).join("");
+  return viewHead("API keys", "Create hub-scoped keys for clients. Secrets are revealed once, then only the prefix remains visible.", headerAction) + createForm + secretBanner + '<div class="sb-card"><div class="sb-card-head"><strong>Hub API keys</strong><span>' + active + " active · " + revoked + ' revoked</span></div><div class="sb-row-list">' + rows + "</div></div>";
+}
+function renderSharing() {
+  const active = state.shares.filter((share) => share.status === "active").length;
+  const scopeOptions = '<option value="hub">Entire hub</option>' + state.servers.filter((server) => server.enabled).map((server) => '<option value="' + esc(server.id) + '">Server · ' + esc(server.name) + "</option>").join("");
+  const form = '<form class="sb-card sb-form-card" data-form="create-share" novalidate><div class="sb-form-grid"><label class="sb-field"><span>Link label</span><input class="sb-control" id="sb-share-label" type="text" placeholder="e.g. Client review link" autocomplete="off" data-focus-key="share-label"></label><label class="sb-field"><span>Scope</span><select class="sb-control" id="sb-share-scope" data-focus-key="share-scope">' + scopeOptions + '</select></label><div class="sb-form-actions"><button class="sb-btn primary" type="submit" data-focus-key="share-create">Create link</button></div></div><p class="sb-help">Links are read-only and can be revoked at any time. Tokens here are sample values.</p></form>';
+  const rows = state.shares.map((share) => {
+    const isActive = share.status === "active";
+    return '<div class="sb-row' + (isActive ? "" : " is-revoked") + '" tabindex="-1" data-focus-key="share-row-' + esc(share.id) + '"><span class="sb-row-icon" aria-hidden="true">S</span><div class="sb-row-copy"><strong>' + esc(share.label) + "</strong><span>" + esc(share.scopeLabel) + " · Created " + esc(share.created) + '</span><code>sandbox.mcport.local/s/' + esc(share.token) + '</code></div><div class="sb-row-actions">' + (isActive ? badge("Active", "ok") + '<button class="sb-btn small" type="button" data-action="copy-share" data-share="' + esc(share.id) + '" data-focus-key="share-copy-' + esc(share.id) + '">Copy</button><button class="sb-btn small danger" type="button" data-action="revoke-share" data-share="' + esc(share.id) + '" data-focus-key="share-revoke-' + esc(share.id) + '">Revoke</button>' : badge("Revoked")) + "</div></div>";
+  }).join("");
+  return viewHead("Sharing", "Create revocable read-only links for the hub or a single server.", "") + form + '<div class="sb-card"><div class="sb-card-head"><strong>Share links</strong><span>' + active + " active · " + (state.shares.length - active) + ' revoked</span></div><div class="sb-row-list">' + rows + "</div></div>";
+}
+function renderTeams() {
+  const roleOptions = ["admin", "member", "analyst"].map((role) => '<option value="' + role + '"' + (state.inviteDraft.role === role ? " selected" : "") + ">" + roleNames[role] + "</option>").join("");
+  const form = '<form class="sb-card sb-form-card" data-form="invite-member" novalidate><div class="sb-form-grid"><label class="sb-field"><span>Email</span><input class="sb-control" id="sb-invite-email" type="text" inputmode="email" data-input="invite-email" data-focus-key="invite-email" value="' + esc(state.inviteDraft.email) + '" placeholder="teammate@acme.dev" autocomplete="off"></label><label class="sb-field"><span>Role</span><select class="sb-control" data-change="invite-role" data-focus-key="invite-role">' + roleOptions + '</select></label><div class="sb-form-actions"><button class="sb-btn primary" type="submit" data-focus-key="invite-submit">Send invite</button></div></div>' + (state.inviteError ? '<p class="sb-form-error" role="alert">' + esc(state.inviteError) + "</p>" : "") + "</form>";
+  const memberRows = state.members.map((member) => {
+    const roleControl = member.role === "owner" ? badge("Owner", "ok") : '<select class="sb-control sb-role-select" data-change="member-role" data-member="' + esc(member.id) + '" data-focus-key="member-role-' + esc(member.id) + '" aria-label="Role for ' + esc(member.name) + '">' + ["admin", "member", "analyst"].map((role) => '<option value="' + role + '"' + (member.role === role ? " selected" : "") + ">" + roleNames[role] + "</option>").join("") + "</select>";
+    return '<div class="sb-row" tabindex="-1" data-focus-key="member-row-' + esc(member.id) + '"><span class="sb-row-icon" aria-hidden="true">' + esc(member.initials) + '</span><div class="sb-row-copy"><strong>' + esc(member.name) + "</strong><span>" + esc(member.email) + '</span></div><div class="sb-row-actions">' + roleControl + (member.role === "owner" ? "" : '<button class="sb-btn small danger" type="button" data-action="remove-member" data-member="' + esc(member.id) + '" data-focus-key="member-remove-' + esc(member.id) + '">Remove</button>') + "</div></div>";
+  }).join("");
+  const inviteRows = state.invites.map((invite) => '<div class="sb-row" tabindex="-1" data-focus-key="invite-row-' + esc(invite.id) + '"><span class="sb-row-icon" aria-hidden="true">IN</span><div class="sb-row-copy"><strong>' + esc(invite.email) + "</strong><span>" + roleNames[invite.role] + " · Created " + esc(invite.created) + '</span></div><div class="sb-row-actions">' + badge("Pending", "warn") + '<button class="sb-btn small danger" type="button" data-action="cancel-invite" data-invite="' + esc(invite.id) + '" data-focus-key="invite-cancel-' + esc(invite.id) + '">Cancel</button></div></div>').join("");
+  const invitesCard = state.invites.length ? '<div class="sb-card"><div class="sb-card-head"><strong>Pending invites</strong><span>' + state.invites.length + ' waiting</span></div><div class="sb-row-list">' + inviteRows + "</div></div>" : "";
+  return viewHead("Teams", "Invite teammates to Acme Labs and decide who can manage servers, keys, and sharing.", "") + form + '<div class="sb-stack"><div class="sb-card"><div class="sb-card-head"><strong>Members</strong><span>' + state.members.length + ' people</span></div><div class="sb-row-list">' + memberRows + "</div></div>" + invitesCard + "</div>";
+}
+function renderCatalog() {
+  const cards = state.catalog.map((item) => {
+    const search = catalogSearchText(item);
+    const count = item.installed ? '<span class="sb-toolbar-summary">Connected</span>' : '<span class="sb-toolbar-summary">' + item.transport + "</span>";
+    const action = item.installed ? '<button class="sb-btn small" type="button" data-action="open-server" data-server="' + esc(item.serverId) + '" data-focus-key="catalog-open-' + esc(item.id) + '">Open server</button>' : '<button class="sb-btn small primary" type="button" data-action="install-catalog" data-catalog="' + esc(item.id) + '" data-focus-key="catalog-install-' + esc(item.id) + '">Install</button>';
+    return '<div class="sb-card sb-catalog-card" data-catalog-card data-search="' + esc(search) + '"><div class="sb-catalog-top"><div class="sb-hub"><span class="sb-row-icon" aria-hidden="true">' + esc(item.mark) + '</span><div><h4>' + esc(item.name) + '</h4><div class="sb-catalog-meta"><span>' + esc(item.category) + "</span><span>·</span><span>" + esc(item.transport) + '</span></div></div></div>' + (item.installed ? badge("Installed", "ok") : "") + "</div><p>" + esc(item.description) + '</p><div class="sb-catalog-meta"><span class="sb-rating">' + esc(item.rating) + "</span><span>·</span><span>" + (item.tools.length || 2) + " tools</span></div>" + '<div class="sb-catalog-actions">' + count + action + "</div></div>";
+  }).join("");
+  return viewHead("Catalog", "Browse ready-made MCP servers and install one into Acme Labs. Installs use sample tools in this browser.", "") +
+    '<div class="sb-toolbar">' + searchField("catalog-search", state.catalogSearch, "Search catalog", "catalog-search") + '<span class="sb-toolbar-summary" id="sb-catalog-visible">' + state.catalog.length + ' templates</span></div>' +
+    '<div class="sb-catalog-grid">' + cards + '</div><div class="sb-empty sb-empty-filter" id="sb-catalog-no-match" hidden><strong>No catalog matches</strong>Try a different name, category, or transport.</div>';
+}
+function renderLogs() {
+  const levelOptions = [["all", "All levels"], ["info", "Info"], ["warn", "Warn"], ["error", "Error"]].map((option) => '<option value="' + option[0] + '"' + (state.logLevel === option[0] ? " selected" : "") + ">" + option[1] + "</option>").join("");
+  const sourceOptions = [["all", "All sources"], ["gateway", "Gateway"], ["playground", "Playground"], ["server", "Server"], ["auth", "Auth"]].map((option) => '<option value="' + option[0] + '"' + (state.logSource === option[0] ? " selected" : "") + ">" + option[1] + "</option>").join("");
+  const rows = state.logs.map((log) => {
+    const search = [log.event, log.detail, log.source, log.level, log.time].join(" ").toLowerCase();
+    return '<div class="sb-log-row" data-log-row data-level="' + esc(log.level) + '" data-source="' + esc(log.source) + '" data-search="' + esc(search) + '"><span class="sb-log-time">' + esc(log.time) + '</span><span>' + badge(levelLabel(log.level), levelTone(log.level)) + '</span><div class="sb-log-event"><strong>' + esc(log.event) + "</strong><span>" + esc(log.detail) + '</span></div><span class="sb-log-source">' + esc(log.source) + "</span></div>";
+  }).join("");
+  return viewHead("Logs", "Filter gateway calls, playground runs, discovery events, and errors. New actions add sample entries here.", '<button class="sb-btn" type="button" data-action="reset-log-filters" data-focus-key="reset-log-filters">Reset filters</button>') +
+    '<div class="sb-log-filters"><label class="sb-field"><span>Search</span><input class="sb-control" type="search" data-input="log-search" data-focus-key="log-search" value="' + esc(state.logSearch) + '" placeholder="Search events, details, or sources"></label><label class="sb-field"><span>Level</span><select class="sb-control" data-change="log-level" data-focus-key="log-level">' + levelOptions + '</select></label><label class="sb-field"><span>Source</span><select class="sb-control" data-change="log-source" data-focus-key="log-source">' + sourceOptions + '</select></label>' +
+    "</div>" +
+    '<div class="sb-toolbar"><span class="sb-toolbar-summary" id="sb-log-visible">' + state.logs.length + ' events</span></div>' +
+    '<div class="sb-card"><div class="sb-log-head"><span>Time</span><span>Level</span><span>Event</span><span>Source</span></div><div id="sb-log-list">' + rows + '</div><div class="sb-empty sb-empty-filter" id="sb-log-no-match" hidden><strong>No events match</strong>Clear a filter or search for something else.</div></div>';
+}
+function applyServerFilter() {
+  if (state.tab !== "servers") return;
+  const query = state.serverSearch.trim().toLowerCase();
+  const cards = Array.from(sandboxBody.querySelectorAll("[data-server-card]"));
+  let shown = 0;
+  cards.forEach((card) => {
+    const match = !query || (card.dataset.search || "").includes(query) || card.textContent.toLowerCase().includes(query);
+    card.hidden = !match;
+    if (match) shown += 1;
+    const details = card.querySelector("[data-server-details]");
+    if (details) {
+      const expandButton = card.querySelector('[data-action="expand-server"]');
+      const open = state.expandedServers.includes(card.dataset.serverId);
+      details.hidden = !(open || Boolean(query));
+      if (expandButton) expandButton.setAttribute("aria-expanded", String(!details.hidden));
+    }
+  });
+  const summary = document.getElementById("sb-server-visible");
+  if (summary) summary.textContent = query ? shown + " of " + cards.length + " servers match" : cards.length + " servers configured";
+  const noMatch = document.getElementById("sb-servers-no-match");
+  if (noMatch) noMatch.hidden = !(cards.length > 0 && shown === 0);
+  const empty = document.getElementById("sb-servers-empty");
+  if (empty) empty.hidden = cards.length > 0;
+}
+function applyCatalogFilter() {
+  if (state.tab !== "catalog") return;
+  const query = state.catalogSearch.trim().toLowerCase();
+  const cards = Array.from(sandboxBody.querySelectorAll("[data-catalog-card]"));
+  let shown = 0;
+  cards.forEach((card) => {
+    const match = !query || (card.dataset.search || "").includes(query) || card.textContent.toLowerCase().includes(query);
+    card.hidden = !match;
+    if (match) shown += 1;
+  });
+  const summary = document.getElementById("sb-catalog-visible");
+  if (summary) summary.textContent = query ? shown + " of " + cards.length + " templates" : cards.length + " templates";
+  const noMatch = document.getElementById("sb-catalog-no-match");
+  if (noMatch) noMatch.hidden = !(cards.length > 0 && shown === 0);
+}
+function applyLogFilter() {
+  if (state.tab !== "logs") return;
+  const query = state.logSearch.trim().toLowerCase();
+  const rows = Array.from(sandboxBody.querySelectorAll("[data-log-row]"));
+  let shown = 0;
+  rows.forEach((row) => {
+    const match = (state.logLevel === "all" || row.dataset.level === state.logLevel) && (state.logSource === "all" || row.dataset.source === state.logSource) && (!query || (row.dataset.search || "").includes(query) || row.textContent.toLowerCase().includes(query));
+    row.hidden = !match;
+    if (match) shown += 1;
+  });
+  const filtered = Boolean(query) || state.logLevel !== "all" || state.logSource !== "all";
+  const summary = document.getElementById("sb-log-visible");
+  if (summary) summary.textContent = filtered ? shown + " of " + rows.length + " events" : rows.length + " events";
+  const noMatch = document.getElementById("sb-log-no-match");
+  if (noMatch) noMatch.hidden = shown !== 0;
+}
+function syncDemoChrome() {
+  const info = samplePaths[state.tab] || samplePaths.dashboard;
+  urlEl.textContent = "sandbox.mcport.local" + info.path;
+  demoCaption.textContent = info.caption;
+  demoPanel.setAttribute("aria-labelledby", "tab-" + state.tab);
+  demoTabs.forEach((tab) => {
+    const selected = tab.dataset.tab === state.tab;
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
-    if (selected && focus) tab.focus();
   });
-  document.getElementById("demo-panel").setAttribute("aria-labelledby", "tab-" + tabName);
-  updateUrl();
-  if (demoLive) navigateFrame(samplePaths[tabName].path);
 }
-function navigateFrame(path) {
-  const target = appOrigin + path;
-  const loadId = ++frameLoadId;
-  iframe.addEventListener("load", () => {
-    if (loadId === frameLoadId) setStatus("Live demo loaded from " + target, true);
-  }, { once: true });
-  setStatus("Loading " + target + "…", false);
-  iframe.src = target;
-}
-function openFrame(path) {
-  demoLive = true;
-  iframe.classList.add("is-live");
-  poster.classList.add("is-hidden");
-  overlay.classList.add("is-hidden");
-  navigateFrame(path);
-  document.getElementById("demo-panel").focus({ preventScroll: true });
-}
-async function startDemo() {
-  if (signingIn) return;
-  const targetPath = samplePaths[activeTab].path;
-  if (!sameOrigin) {
-    openFrame(targetPath);
-    return;
-  }
-  signingIn = true;
-  startButton.disabled = true;
-  startButton.textContent = "Signing in…";
-  setStatus("Signing in to the seeded demo workspace…", false);
-  try {
-    const response = await fetch("/api/auth/sign-in/email", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify({ email: "owner@demo.mcport.dev", password: "DemoPass!2026" })
-    });
-    if (!response.ok) {
-      let detail = "Demo sign-in failed.";
-      try {
-        const data = await response.json();
-        if (data && data.message) detail = data.message;
-      } catch {}
-      throw new Error(detail);
+function renderSandbox(focusKey, resetScroll) {
+  syncDemoChrome();
+  const previousScroll = sandboxBody.scrollTop;
+  const views = { dashboard: renderDashboard, servers: renderServers, playground: renderPlayground, keys: renderKeys, sharing: renderSharing, teams: renderTeams, catalog: renderCatalog, logs: renderLogs };
+  sandboxBody.innerHTML = (views[state.tab] || renderDashboard)();
+  if (state.tab === "servers") applyServerFilter();
+  else if (state.tab === "catalog") applyCatalogFilter();
+  else if (state.tab === "logs") applyLogFilter();
+  sandboxBody.scrollTop = resetScroll ? 0 : previousScroll;
+  if (focusKey) {
+    const target = Array.from(sandboxBody.querySelectorAll("[data-focus-key]")).find((node) => node.dataset.focusKey === focusKey);
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "nearest" });
+    } else {
+      demoPanel.focus({ preventScroll: true });
     }
-    openFrame(targetPath);
-  } catch (error) {
-    startButton.disabled = false;
-    startButton.textContent = "Start interactive demo";
-    setStatus("This instance has no seeded demo owner. Run npm run seed, or use the demo credentials in the app.", false);
-    launchAlt.textContent = (error.message || "Seeded demo workspace not found.") + " Run npm run seed, then try again.";
-  } finally {
-    signingIn = false;
   }
 }
-function applyOrigin(value) {
-  const next = validOrigin(value);
-  if (!next) {
-    originNoteText.textContent = "Enter a full http:// or https:// address";
-    originNote.classList.remove("ok");
+function selectTab(tabName, focusTab, options) {
+  if (!samplePaths[tabName]) return;
+  const opts = options || {};
+  state.tab = tabName;
+  ensureSelectedTool();
+  renderSandbox(opts.focusKey || null, true);
+  setDemoStatus(opts.status || "Viewing " + samplePaths[tabName].label + " · browser sandbox with sample data.", true);
+  if (focusTab) {
+    const selectedTab = demoTabs.find((tab) => tab.dataset.tab === tabName);
+    if (selectedTab) selectedTab.focus();
+  }
+}
+function handleAction(action, target) {
+  if (action === "goto") {
+    selectTab(target.dataset.view, false);
     return;
   }
-  appOrigin = next;
-  savedOrigin = next;
-  store.set("mcport.demoOrigin", next);
-  demoLive = false;
-  iframe.classList.remove("is-live");
-  iframe.removeAttribute("src");
-  poster.classList.remove("is-hidden");
-  overlay.classList.remove("is-hidden");
-  startButton.disabled = false;
-  startButton.textContent = "Start interactive demo";
-  setStatus("Preview mode. Start the demo to load the live app.", false);
-  updateOriginUi(true);
+  if (action === "quick-add-server") {
+    state.addingServer = true;
+    state.addError = "";
+    selectTab("servers", false, { focusKey: "add-server-name", status: "Server form opened. Add a sample server to the sandbox." });
+    return;
+  }
+  if (action === "quick-playground") {
+    ensureSelectedTool();
+    selectTab("playground", false, { focusKey: state.selectedTool ? "play-tool" : "page-title", status: "Playground ready. Calls are simulated locally." });
+    return;
+  }
+  if (action === "quick-create-key") {
+    state.creatingKey = true;
+    state.keyError = "";
+    selectTab("keys", false, { focusKey: "key-name", status: "Key form opened. Secrets stay in this browser." });
+    return;
+  }
+  if (action === "quick-invite") {
+    selectTab("teams", false, { focusKey: "invite-email", status: "Team invite form ready. Invites are sample data only." });
+    return;
+  }
+  if (action === "add-server-toggle") {
+    state.addingServer = !state.addingServer;
+    state.addError = "";
+    if (state.addingServer) {
+      renderSandbox("add-server-name");
+      setDemoStatus("Server form opened. Add a sample server to the sandbox.", true);
+    } else {
+      renderSandbox("add-server-toggle");
+      setDemoStatus("Server form closed.", true);
+    }
+    return;
+  }
+  if (action === "cancel-add-server") {
+    state.addingServer = false;
+    state.addError = "";
+    renderSandbox("add-server-toggle");
+    setDemoStatus("Server form closed.", true);
+    return;
+  }
+  if (action === "discover-server") {
+    const server = state.servers.find((item) => item.id === target.dataset.server);
+    if (!server) return;
+    if (server.error) {
+      addLog("error", "server", "Discovery failed for " + server.name, server.error);
+      setDemoStatus("Discovery failed: " + server.error, false);
+      renderSandbox("server-card-" + server.id);
+      return;
+    }
+    const driftCount = server.tools.filter((tool) => tool.drift).length;
+    if (driftCount) {
+      server.tools.forEach((tool) => { tool.drift = false; });
+      addLog("info", "server", "Tool schema drift cleared · " + server.name, driftCount + " tool" + (driftCount === 1 ? "" : "s") + " refreshed from upstream");
+      setDemoStatus(server.name + " schema refreshed. Drift cleared.", true);
+    } else if (!server.tools.length) {
+      server.tools = [
+        makeTool("health_check", "Check whether the server is reachable."),
+        makeTool("run_action", "Run a generic action exposed by this server.")
+      ];
+      server.discovered = true;
+      addLog("info", "server", "Discovery complete · " + server.name, "2 tools discovered");
+      setDemoStatus("Discovered 2 sample tools for " + server.name + ".", true);
+    } else {
+      server.discovered = true;
+      addLog("info", "server", "Discovery complete · " + server.name, "No changes found");
+      setDemoStatus(server.name + " is already up to date.", true);
+    }
+    ensureSelectedTool();
+    renderSandbox("server-card-" + server.id);
+    return;
+  }
+  if (action === "expand-server") {
+    const id = target.dataset.server;
+    if (state.expandedServers.includes(id)) state.expandedServers = state.expandedServers.filter((item) => item !== id);
+    else state.expandedServers.push(id);
+    renderSandbox("server-expand-" + id);
+    return;
+  }
+  if (action === "open-server") {
+    const server = state.servers.find((item) => item.id === target.dataset.server);
+    if (!server) return;
+    state.serverSearch = "";
+    if (!state.expandedServers.includes(server.id)) state.expandedServers.push(server.id);
+    selectTab("servers", false, { focusKey: "server-card-" + server.id, status: "Opened " + server.name + " · sample data only." });
+    return;
+  }
+  if (action === "new-key") {
+    state.creatingKey = true;
+    state.keyError = "";
+    renderSandbox("key-name");
+    setDemoStatus("Key form opened. Secrets stay in this browser.", true);
+    return;
+  }
+  if (action === "cancel-new-key") {
+    state.creatingKey = false;
+    state.keyError = "";
+    renderSandbox("new-key-btn");
+    setDemoStatus("Key form closed.", true);
+    return;
+  }
+  if (action === "copy-secret") {
+    if (state.revealedSecret) copyText(state.revealedSecret.value, "API key secret");
+    return;
+  }
+  if (action === "hide-secret") {
+    const id = target.dataset.key || (state.revealedSecret && state.revealedSecret.id);
+    state.revealedSecret = null;
+    renderSandbox(id ? "key-row-" + id : "page-title");
+    setDemoStatus("Secret hidden. Only the key prefix remains visible.", true);
+    return;
+  }
+  if (action === "rotate-key") {
+    const key = state.keys.find((item) => item.id === target.dataset.key);
+    if (!key || key.status !== "active") return;
+    const material = makeKeyMaterial(key);
+    state.revealedSecret = { id: key.id, label: "Rotated secret · " + key.name, value: material.secret };
+    addLog("info", "auth", "API key rotated · " + key.name, "Prefix " + key.prefix + " · previous secret invalid");
+    renderSandbox("copy-secret");
+    setDemoStatus("Rotated " + key.name + ". Copy the new secret now.", true);
+    return;
+  }
+  if (action === "revoke-key") {
+    const key = state.keys.find((item) => item.id === target.dataset.key);
+    if (!key || key.status !== "active") return;
+    key.status = "revoked";
+    if (state.revealedSecret && state.revealedSecret.id === key.id) state.revealedSecret = null;
+    addLog("info", "auth", "API key revoked · " + key.name, "Prefix " + key.prefix + " can no longer connect");
+    renderSandbox("key-row-" + key.id);
+    setDemoStatus(key.name + " revoked. Clients using it will be rejected.", true);
+    return;
+  }
+  if (action === "copy-share") {
+    const share = state.shares.find((item) => item.id === target.dataset.share);
+    if (share) copyText("sandbox.mcport.local/s/" + share.token, "share link");
+    return;
+  }
+  if (action === "revoke-share") {
+    const share = state.shares.find((item) => item.id === target.dataset.share);
+    if (!share || share.status !== "active") return;
+    share.status = "revoked";
+    addLog("info", "auth", "Share link revoked · " + share.label, "Read-only link no longer resolves");
+    renderSandbox("share-row-" + share.id);
+    setDemoStatus("Share link revoked.", true);
+    return;
+  }
+  if (action === "cancel-invite") {
+    const invite = state.invites.find((item) => item.id === target.dataset.invite);
+    if (!invite) return;
+    state.invites = state.invites.filter((item) => item.id !== invite.id);
+    addLog("info", "auth", "Invite canceled · " + invite.email, "Pending " + roleNames[invite.role] + " invite removed");
+    renderSandbox("invite-email");
+    setDemoStatus("Invite for " + invite.email + " canceled.", true);
+    return;
+  }
+  if (action === "remove-member") {
+    const member = state.members.find((item) => item.id === target.dataset.member);
+    if (!member || member.role === "owner") return;
+    state.members = state.members.filter((item) => item.id !== member.id);
+    addLog("info", "auth", "Member removed · " + member.name, member.email + " lost access to Acme Labs");
+    renderSandbox("page-title");
+    setDemoStatus(member.name + " removed from the hub.", true);
+    return;
+  }
+  if (action === "install-catalog") {
+    const item = state.catalog.find((entry) => entry.id === target.dataset.catalog);
+    if (!item || item.installed) return;
+    const server = {
+      id: item.serverId,
+      name: item.name,
+      transport: item.transport,
+      target: item.target,
+      enabled: true,
+      discovered: true,
+      error: "",
+      custom: true,
+      tools: item.tools.map((tool) => makeTool(tool[0], tool[1]))
+    };
+    state.servers.unshift(server);
+    item.installed = true;
+    state.expandedServers.push(server.id);
+    ensureSelectedTool();
+    addLog("info", "server", "Catalog server installed · " + item.name, "2 sample tools added");
+    renderSandbox("catalog-open-" + item.id);
+    setDemoStatus(item.name + " installed with 2 sample tools. Open the server to review it.", true);
+    return;
+  }
+  if (action === "reset-log-filters") {
+    state.logSearch = "";
+    state.logLevel = "all";
+    state.logSource = "all";
+    renderSandbox("log-search");
+    setDemoStatus("Log filters cleared.", true);
+    return;
+  }
+  if (action === "run-tool") {
+    const selection = allExposedTools().find((item) => item.key === state.selectedTool);
+    if (!selection) {
+      state.playgroundError = "Enable a server and at least one tool before running a call.";
+      renderSandbox("play-tool");
+      setDemoStatus("No exposed tool is selected.", false);
+      return;
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(state.playgroundArgs || "");
+    } catch {
+      state.playgroundError = 'Arguments must be valid JSON. Example: {"query": "mcp gateway"}';
+      renderSandbox("play-args");
+      setDemoStatus("Arguments are not valid JSON.", false);
+      return;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      state.playgroundError = "Arguments must be a JSON object, for example {\"query\": \"mcp gateway\"}.";
+      renderSandbox("play-args");
+      setDemoStatus("Arguments must be a JSON object.", false);
+      return;
+    }
+    const result = simulateTool(selection.serverId, selection.toolId, parsed);
+    state.playgroundError = "";
+    state.lastRun = { key: selection.key, args: parsed, result, time: "just now" };
+    addLog("info", "playground", "tools/call " + selection.key, "Playground · simulated result · no network call");
+    renderSandbox("play-result");
+    setDemoStatus("Simulated " + selection.key + ". Logged locally in the sandbox.", true);
+  }
 }
-tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => {
-    selectTab(tab.dataset.tab, false);
-    if (!demoLive) startDemo();
-  });
+function handleChange(change, target) {
+  if (change === "toggle-server") {
+    const server = state.servers.find((item) => item.id === target.dataset.server);
+    if (!server) return;
+    server.enabled = target.checked;
+    addLog(server.enabled ? "info" : "warn", "server", "Server " + (server.enabled ? "enabled" : "disabled") + " · " + server.name, server.enabled ? "Tools are now callable by clients" : "Server hidden from clients");
+    ensureSelectedTool();
+    renderSandbox("server-toggle-" + server.id);
+    setDemoStatus(server.name + (server.enabled ? " enabled." : " disabled."), true);
+    return;
+  }
+  if (change === "toggle-tool") {
+    const server = state.servers.find((item) => item.id === target.dataset.server);
+    const tool = server ? server.tools.find((item) => item.id === target.dataset.tool) : null;
+    if (!server || !tool) return;
+    const key = toolKey(server.id, tool.id);
+    tool.enabled = target.checked;
+    ensureSelectedTool();
+    addLog("info", "server", "Tool " + (tool.enabled ? "enabled" : "disabled") + " · " + key, server.name);
+    renderSandbox("server-tool-" + server.id + "-" + tool.id);
+    setDemoStatus(key + (tool.enabled ? " is exposed to clients." : " is hidden from clients."), true);
+    return;
+  }
+  if (change === "select-tool") {
+    state.selectedTool = target.value;
+    state.playgroundError = "";
+    ensureSelectedTool();
+    renderSandbox("play-tool");
+    return;
+  }
+  if (change === "add-transport") {
+    state.addDraft.transport = target.value;
+    return;
+  }
+  if (change === "member-role") {
+    const member = state.members.find((item) => item.id === target.dataset.member);
+    if (!member || member.role === "owner") return;
+    const nextRole = ["admin", "member", "analyst"].includes(target.value) ? target.value : "member";
+    member.role = nextRole;
+    addLog("info", "auth", "Member role updated · " + member.name, roleNames[member.role]);
+    renderSandbox("member-role-" + member.id);
+    setDemoStatus(member.name + " is now " + roleNames[member.role] + ".", true);
+    return;
+  }
+  if (change === "invite-role") {
+    state.inviteDraft.role = ["admin", "member", "analyst"].includes(target.value) ? target.value : "member";
+    return;
+  }
+  if (change === "log-level") {
+    state.logLevel = target.value;
+    applyLogFilter();
+    return;
+  }
+  if (change === "log-source") {
+    state.logSource = target.value;
+    applyLogFilter();
+  }
+}
+function handleInput(input, target) {
+  if (input === "server-search") {
+    state.serverSearch = target.value;
+    applyServerFilter();
+    return;
+  }
+  if (input === "catalog-search") {
+    state.catalogSearch = target.value;
+    applyCatalogFilter();
+    return;
+  }
+  if (input === "log-search") {
+    state.logSearch = target.value;
+    applyLogFilter();
+    return;
+  }
+  if (input === "add-name") {
+    state.addDraft.name = target.value;
+    return;
+  }
+  if (input === "add-target") {
+    state.addDraft.target = target.value;
+    return;
+  }
+  if (input === "playground-args") {
+    state.playgroundArgs = target.value;
+    return;
+  }
+  if (input === "invite-email") {
+    state.inviteDraft.email = target.value;
+  }
+}
+function handleSubmit(form) {
+  const name = form.dataset.form;
+  if (name === "add-server") {
+    const draft = state.addDraft;
+    const serverName = draft.name.trim();
+    const targetValue = draft.target.trim();
+    const transport = draft.transport === "STDIO" ? "STDIO" : "HTTP";
+    if (!serverName) {
+      state.addError = "Enter a server name.";
+      renderSandbox("add-server-name");
+      setDemoStatus("Enter a server name.", false);
+      return;
+    }
+    if (!targetValue) {
+      state.addError = "Enter a command or URL for the server.";
+      renderSandbox("add-server-target");
+      setDemoStatus("Enter a command or URL for the server.", false);
+      return;
+    }
+    if (state.servers.some((server) => server.name.toLowerCase() === serverName.toLowerCase())) {
+      state.addError = "A server with that name already exists.";
+      renderSandbox("add-server-name");
+      setDemoStatus("A server with that name already exists.", false);
+      return;
+    }
+    if (transport === "HTTP" && !/^https?:\/\//i.test(targetValue)) {
+      state.addError = "HTTP servers need an http:// or https:// URL.";
+      renderSandbox("add-server-target");
+      setDemoStatus("HTTP servers need an http:// or https:// URL.", false);
+      return;
+    }
+    const id = "custom-" + (++state.serverSeq);
+    state.servers.unshift({ id, name: serverName, transport, target: targetValue, enabled: true, discovered: false, error: "", custom: true, tools: [] });
+    state.addingServer = false;
+    state.addDraft = { name: "", transport: "HTTP", target: "" };
+    state.addError = "";
+    ensureSelectedTool();
+    addLog("info", "server", "Server added · " + serverName, transport + " · " + targetValue);
+    renderSandbox("server-card-" + id);
+    setDemoStatus(serverName + " added with no tools yet. Run Discover to add sample tools.", true);
+    return;
+  }
+  if (name === "create-key") {
+    const input = document.getElementById("sb-key-name");
+    const keyName = input ? input.value.trim() : "";
+    if (!keyName) {
+      state.keyError = "Enter a name for this key.";
+      renderSandbox("key-name");
+      setDemoStatus("Enter a key name.", false);
+      return;
+    }
+    if (state.keys.some((key) => key.status === "active" && key.name.toLowerCase() === keyName.toLowerCase())) {
+      state.keyError = "An active key already uses that name.";
+      renderSandbox("key-name");
+      setDemoStatus("An active key already uses that name.", false);
+      return;
+    }
+    const material = makeKeyMaterial(null);
+    const key = { id: material.id, name: keyName, prefix: material.prefix, created: "Just now", lastUsed: "Never", status: "active" };
+    state.keys.unshift(key);
+    state.creatingKey = false;
+    state.keyError = "";
+    state.revealedSecret = { id: key.id, label: "New key secret · " + key.name, value: material.secret };
+    addLog("info", "auth", "API key created · " + key.name, "Prefix " + key.prefix + " · secret shown once");
+    renderSandbox("copy-secret");
+    setDemoStatus("Created " + key.name + ". Copy the secret now; it will not be shown again.", true);
+    return;
+  }
+  if (name === "create-share") {
+    const labelInput = document.getElementById("sb-share-label");
+    const scopeInput = document.getElementById("sb-share-scope");
+    let scope = scopeInput ? scopeInput.value : "hub";
+    let scopeLabel = "Entire hub";
+    if (scope !== "hub") {
+      const server = state.servers.find((item) => item.id === scope);
+      if (server) scopeLabel = server.name;
+      else scope = "hub";
+    }
+    let label = labelInput ? labelInput.value.trim() : "";
+    if (!label) label = scopeLabel + " · read-only";
+    const serial = ++state.shareSeq;
+    const share = { id: "share-" + serial, label, scopeLabel, token: makeShareToken(scope, serial), created: "Just now", status: "active" };
+    state.shares.unshift(share);
+    addLog("info", "auth", "Share link created · " + scopeLabel, "Read-only · " + label);
+    renderSandbox("share-row-" + share.id);
+    setDemoStatus("Created a read-only link for " + scopeLabel + ". Copy it from the list below.", true);
+    return;
+  }
+  if (name === "invite-member") {
+    const email = state.inviteDraft.email.trim().toLowerCase();
+    const role = ["admin", "member", "analyst"].includes(state.inviteDraft.role) ? state.inviteDraft.role : "member";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      state.inviteError = "Enter a valid email address.";
+      renderSandbox("invite-email");
+      setDemoStatus("Enter a valid email address.", false);
+      return;
+    }
+    if (state.members.some((member) => member.email.toLowerCase() === email)) {
+      state.inviteError = "That person is already a member of Acme Labs.";
+      renderSandbox("invite-email");
+      setDemoStatus("That person is already a member.", false);
+      return;
+    }
+    if (state.invites.some((invite) => invite.email.toLowerCase() === email)) {
+      state.inviteError = "An invite is already pending for that email.";
+      renderSandbox("invite-email");
+      setDemoStatus("An invite is already pending for that email.", false);
+      return;
+    }
+    const invite = { id: "invite-" + (++state.inviteSeq), email, role, created: "Just now" };
+    state.invites.unshift(invite);
+    state.inviteDraft = { email: "", role: "member" };
+    state.inviteError = "";
+    addLog("info", "auth", "Invite created · " + email, roleNames[role] + " · pending in this sandbox");
+    renderSandbox("invite-row-" + invite.id);
+    setDemoStatus("Sample invite created for " + email + ". No email is sent.", true);
+  }
+}
+demoTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectTab(tab.dataset.tab, false));
   tab.addEventListener("keydown", (event) => {
     let next = index;
-    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === "ArrowRight") next = (index + 1) % demoTabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + demoTabs.length) % demoTabs.length;
     else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = tabs.length - 1;
+    else if (event.key === "End") next = demoTabs.length - 1;
     else return;
     event.preventDefault();
-    tabs[next].focus();
-    selectTab(tabs[next].dataset.tab, false);
+    selectTab(demoTabs[next].dataset.tab, false);
+    demoTabs[next].focus();
   });
 });
-document.getElementById("origin-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  applyOrigin(originInput.value);
+document.getElementById("demo-reset").addEventListener("click", () => {
+  state = createSandboxState();
+  renderSandbox(null, true);
+  setDemoStatus("Sandbox reset to the starting Acme Labs workspace.", true);
 });
 document.getElementById("fullscreen-btn").addEventListener("click", () => {
-  const target = document.getElementById("demo-panel");
-  if (document.fullscreenElement) { document.exitFullscreen(); return; }
-  if (target.requestFullscreen) target.requestFullscreen().catch(() => window.open(appOrigin + samplePaths[activeTab].path, "_blank", "noopener"));
-  else window.open(appOrigin + samplePaths[activeTab].path, "_blank", "noopener");
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+    return;
+  }
+  if (demoPanel.requestFullscreen) demoPanel.requestFullscreen().catch(() => setDemoStatus("Full screen is unavailable in this browser.", false));
+  else setDemoStatus("Full screen is unavailable in this browser.", false);
 });
-startButton.addEventListener("click", startDemo);
 document.addEventListener("fullscreenchange", () => {
   document.getElementById("fullscreen-btn").setAttribute("aria-label", document.fullscreenElement ? "Exit full screen demo" : "Toggle full screen demo");
 });
-window.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "mcport:navigate" && samplePaths[event.data.tab]) selectTab(event.data.tab, false);
+sandboxBody.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-action]");
+  if (!target || !sandboxBody.contains(target)) return;
+  handleAction(target.dataset.action, target);
 });
+sandboxBody.addEventListener("change", (event) => {
+  const target = event.target.closest("[data-change]");
+  if (!target || !sandboxBody.contains(target)) return;
+  handleChange(target.dataset.change, target);
+});
+sandboxBody.addEventListener("input", (event) => {
+  const target = event.target.closest("[data-input]");
+  if (!target || !sandboxBody.contains(target)) return;
+  handleInput(target.dataset.input, target);
+});
+sandboxBody.addEventListener("submit", (event) => {
+  const form = event.target.closest("[data-form]");
+  if (!form || !sandboxBody.contains(form)) return;
+  event.preventDefault();
+  handleSubmit(form);
+});
+renderSandbox(null, true);
 
 const playStates = {
   client: ["Browser or host", "The app that wants to use tools, such as Claude Code, Cursor, or your own agent."],
@@ -1776,7 +2736,6 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => observer.observe(item));
 }
 document.getElementById("year").textContent = String(new Date().getFullYear());
-updateOriginUi(false);
 renderMission();
 syncLab();
 renderQuiz();

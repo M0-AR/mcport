@@ -269,7 +269,7 @@ docker run --rm -p 3000:3000 -v mcport-data:/data \
 
 ### Showcase on GitHub Pages
 
-The static showcase is published at [m0-ar.github.io/mcport/preview.html](https://m0-ar.github.io/mcport/preview.html). The page needs no backend for the architecture walkthrough, quiz, or 3D learning lab. Its interactive demo signs into a seeded MCPort instance when served by MCPort itself; on GitHub Pages, enter the URL of any running instance and enable that origin in the CSP header if you host it elsewhere.
+The static showcase is published at [m0-ar.github.io/mcport/preview.html](https://m0-ar.github.io/mcport/preview.html). The page needs no backend: its interactive demo is a browser-only sandbox with sample Acme Labs data, alongside the architecture walkthrough, quiz, and 3D learning lab.
 
 ## Security
 
