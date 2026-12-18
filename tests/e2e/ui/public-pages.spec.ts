@@ -54,6 +54,44 @@ test.describe("public pages", () => {
     }
   });
 
+  test("showcase tour screenshots open an accessible lightbox", async ({ page }) => {
+    await page.goto("/preview.html");
+    const triggers = page.getByRole("button", { name: /^Enlarge .+ screenshot$/ });
+    await expect(triggers).toHaveCount(6);
+    const servers = page.getByRole("button", { name: "Enlarge Servers screenshot" });
+    await servers.click();
+    const dialog = page.getByRole("dialog", { name: "Servers" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText(
+      "Register STDIO commands and remote HTTP endpoints side by side.",
+    );
+    const enlarged = dialog.locator("img");
+    await expect.poll(() =>
+      enlarged.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth),
+    ).toBeGreaterThan(0);
+    const details = await enlarged.evaluate((image: HTMLImageElement) => ({
+      src: image.currentSrc,
+      naturalWidth: image.naturalWidth,
+      shownWidth: image.getBoundingClientRect().width,
+    }));
+    expect(details.src).toContain("/docs/assets/screens/servers.png");
+    expect(details.naturalWidth).toBe(1440);
+    expect(details.shownWidth).toBeGreaterThan(600);
+    await expect(page.getByRole("button", { name: "Close enlarged screenshot" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(servers).toBeFocused();
+    await expect(page.locator("body")).not.toHaveClass(/shot-open/);
+
+    const catalog = page.getByRole("button", { name: "Enlarge Catalog screenshot" });
+    await catalog.click();
+    const catalogDialog = page.getByRole("dialog", { name: "Catalog" });
+    await expect(catalogDialog).toContainText("Find a server, compare ratings, and add it to a hub.");
+    await page.getByRole("button", { name: "Close enlarged screenshot" }).click();
+    await expect(catalogDialog).toBeHidden();
+    await expect(catalog).toBeFocused();
+  });
+
   test("invite page asks signed-out visitors to sign in", async ({ page }) => {
     await page.goto("/invite/demoInviteAcmeNewcomerToken2026");
     await expect(

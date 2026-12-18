@@ -235,10 +235,25 @@ h1, h2, h3 { letter-spacing: -0.035em; }
 .tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
 .tour-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: #0a0e0e; }
 .tour-card figure { margin: 0; }
+.tour-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0a0e0e; cursor: zoom-in; }
+.tour-shot:focus-visible { outline-offset: -3px; border-radius: 0; }
 .tour-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+.tour-zoom { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(5,8,8,.84); color: var(--mint); font: 600 10px/1 var(--mono); letter-spacing: .04em; pointer-events: none; backdrop-filter: blur(6px); transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.tour-zoom svg { width: 11px; height: 11px; }
+.tour-shot:hover .tour-zoom, .tour-shot:focus-visible .tour-zoom { border-color: rgba(52,211,153,.55); background: rgba(6,24,19,.92); transform: scale(1.04); }
 .tour-card figcaption { padding: 14px 15px; }
-.tour-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
-.tour-card span { color: var(--muted); font-size: 11.5px; }
+.tour-card figcaption strong { display: block; font-size: 13px; margin-bottom: 3px; }
+.tour-card figcaption span { color: var(--muted); font-size: 11.5px; }
+.shot-dialog { width: min(1280px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 1px solid var(--line-bright); border-radius: 18px; background: #080b0b; color: var(--text); box-shadow: 0 30px 120px rgba(0,0,0,.65); overflow: hidden; }
+.shot-dialog::backdrop { background: rgba(3,6,6,.82); backdrop-filter: blur(6px); }
+.shot-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #0b1010; }
+.shot-dialog-head strong { display: block; font-size: 14px; }
+.shot-dialog-head span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.shot-close { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--soft); cursor: pointer; }
+.shot-close:hover { color: var(--text); border-color: var(--line-bright); background: rgba(255,255,255,.07); }
+.shot-close svg { width: 16px; height: 16px; }
+.shot-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 150px); margin: 0 auto; background: #050707; }
+body.shot-open { overflow: hidden; }
 
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: 20px; align-items: stretch; }
 .lab-visual { position: relative; min-height: 560px; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: radial-gradient(circle at 48% 46%, rgba(52,211,153,.1), transparent 43%), #070a0a; }
@@ -685,37 +700,55 @@ pre .tok-muted { color: #6e7c76; }
       <div class="tour-grid" id="tour">
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/servers.png" alt="MCP servers list with connected GitHub, Playwright, Slack, and other servers." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge Servers screenshot">
+              <img src="docs/assets/screens/servers.png" alt="MCP servers list with connected GitHub, Playwright, Slack, and other servers." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>Servers</strong><span>Register STDIO commands and remote HTTP endpoints side by side.</span></figcaption>
           </figure>
         </article>
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/server-github.png" alt="GitHub server detail page with discovered tools, enable switches, and drift status." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge Tool discovery screenshot">
+              <img src="docs/assets/screens/server-github.png" alt="GitHub server detail page with discovered tools, enable switches, and drift status." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>Tool discovery</strong><span>Review schemas, toggle individual tools, and catch upstream changes.</span></figcaption>
           </figure>
         </article>
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/playground.png" alt="MCP playground with model selection, tool calls, and JSON results." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge Playground screenshot">
+              <img src="docs/assets/screens/playground.png" alt="MCP playground with model selection, tool calls, and JSON results." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>Playground</strong><span>Call any tool with editable JSON and inspect the raw result.</span></figcaption>
           </figure>
         </article>
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/keys.png" alt="API keys page with scoped keys and one-time secret display." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge API keys screenshot">
+              <img src="docs/assets/screens/keys.png" alt="API keys page with scoped keys and one-time secret display." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>API keys</strong><span>Create hub-scoped keys and revoke them immediately.</span></figcaption>
           </figure>
         </article>
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/sharing.png" alt="Sharing page with read-only links and per-server access controls." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge Sharing screenshot">
+              <img src="docs/assets/screens/sharing.png" alt="Sharing page with read-only links and per-server access controls." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>Sharing</strong><span>Send revocable read-only links to a hub or a single server.</span></figcaption>
           </figure>
         </article>
         <article class="tour-card reveal">
           <figure>
-            <img src="docs/assets/screens/catalog.png" alt="MCP catalog with server listings, ratings, and filters." width="1440" height="900" loading="lazy">
+            <button class="tour-shot" type="button" aria-haspopup="dialog" aria-label="Enlarge Catalog screenshot">
+              <img src="docs/assets/screens/catalog.png" alt="MCP catalog with server listings, ratings, and filters." width="1440" height="900" loading="lazy">
+              <span class="tour-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Expand</span>
+            </button>
             <figcaption><strong>Catalog</strong><span>Find a server, compare ratings, and add it to a hub.</span></figcaption>
           </figure>
         </article>
@@ -1169,6 +1202,18 @@ Authorization: <span class="tok-key">Bearer</span> <span class="tok-str">mcport_
     </div>
   </div>
 </footer>
+<dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-title" aria-describedby="shot-copy">
+  <div class="shot-dialog-head">
+    <div>
+      <strong id="shot-title"></strong>
+      <span id="shot-copy"></span>
+    </div>
+    <button class="shot-close" id="shot-close" type="button" aria-label="Close enlarged screenshot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <img id="shot-image" alt="" width="1440" height="900">
+</dialog>
 <script>
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = {
@@ -1692,6 +1737,29 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     }
     setTimeout(() => { button.textContent = original; }, 1600);
   });
+});
+const shotDialog = document.getElementById("shot-dialog");
+const shotImage = document.getElementById("shot-image");
+const shotTitle = document.getElementById("shot-title");
+const shotCopy = document.getElementById("shot-copy");
+document.querySelectorAll(".tour-shot").forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".tour-card");
+    const image = button.querySelector("img");
+    shotImage.src = image.currentSrc || image.src;
+    shotImage.alt = image.alt;
+    shotTitle.textContent = card.querySelector("figcaption strong").textContent;
+    shotCopy.textContent = card.querySelector("figcaption span").textContent;
+    document.body.classList.add("shot-open");
+    shotDialog.showModal();
+  });
+});
+document.getElementById("shot-close").addEventListener("click", () => shotDialog.close());
+shotDialog.addEventListener("click", (event) => {
+  if (event.target === shotDialog) shotDialog.close();
+});
+shotDialog.addEventListener("close", () => {
+  document.body.classList.remove("shot-open");
 });
 const revealItems = document.querySelectorAll(".reveal");
 if (reduceMotion || !("IntersectionObserver" in window)) {
