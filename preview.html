@@ -188,6 +188,10 @@ h1, h2, h3 { letter-spacing: -0.035em; }
 .sandbox-meta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
 .sandbox-meta code { padding: 2px 6px; border: 1px solid rgba(52,211,153,.16); border-radius: 5px; background: rgba(52,211,153,.07); color: var(--mint); font: 10.5px var(--mono); }
 .demo-shell { border: 1px solid var(--line-bright); border-radius: 20px; overflow: hidden; background: #080b0b; box-shadow: 0 30px 100px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05); }
+.showcase-gif { max-width: 960px; margin: 0 auto; }
+.showcase-gif img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #070b0a; }
+.showcase-badge { display: inline-flex; align-items: center; padding: 6px 9px; border: 1px solid rgba(52,211,153,.2); border-radius: 999px; background: rgba(6,78,59,.2); color: var(--mint); font: 600 10px/1 var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.showcase-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .browser-bar { min-height: 54px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #0c1110; border-bottom: 1px solid var(--line); }
 .browser-dots { display: flex; gap: 6px; flex: 0 0 auto; }
 .browser-dots span { width: 9px; height: 9px; border-radius: 50%; background: #2b3532; }
@@ -749,6 +753,31 @@ pre .tok-muted { color: #6e7c76; }
       </div>
     </div>
   </div>
+
+  <section class="section section-tight" id="showcase">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Product tour</p>
+        <h2>See MCPort <span class="accent">in motion.</span></h2>
+        <p>A 20-second walkthrough: sign in, scan the dashboard, review MCP servers, run a playground session, and create a read-only share link.</p>
+      </div>
+      <div class="showcase-gif demo-shell reveal">
+        <div class="browser-bar">
+          <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="urlbar">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>mcport.local/dashboard</span>
+          </div>
+          <div class="browser-actions"><span class="showcase-badge">20s walkthrough</span></div>
+        </div>
+        <img src="docs/assets/demo.gif" alt="Animated MCPort walkthrough: sign in, open the dashboard, review MCP servers, run a playground session, and manage read-only share links." width="960" height="600" loading="lazy" decoding="async">
+      </div>
+      <div class="showcase-actions reveal">
+        <a class="btn btn-primary btn-sm" href="#demo">Try the interactive demo</a>
+        <a class="btn btn-secondary btn-sm" href="#tour">Browse every screen</a>
+      </div>
+    </div>
+  </section>
 
   <section class="section section-tight" id="why">
     <div class="wrap">

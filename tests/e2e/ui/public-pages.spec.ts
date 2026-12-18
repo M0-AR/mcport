@@ -39,6 +39,22 @@ test.describe("public pages", () => {
     const asset = await request.get("/docs/assets/screens/dashboard.png");
     expect(asset.status()).toBe(200);
     expect(asset.headers()["content-type"]).toBe("image/png");
+    const gif = await request.get("/docs/assets/demo.gif");
+    expect(gif.status()).toBe(200);
+    expect(gif.headers()["content-type"]).toBe("image/gif");
+    const showcaseGif = page.locator(".showcase-gif img");
+    await showcaseGif.scrollIntoViewIfNeeded();
+    await expect.poll(() =>
+      showcaseGif.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth),
+    ).toBeGreaterThan(0);
+    const gifDetails = await showcaseGif.evaluate((image: HTMLImageElement) => ({
+      src: image.currentSrc,
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+    }));
+    expect(gifDetails.src).toContain("/docs/assets/demo.gif");
+    expect(gifDetails.width).toBe(960);
+    expect(gifDetails.height).toBe(600);
     const blocked = await request.get("/docs/assets/%2e%2e/package.json");
     expect(blocked.status()).toBe(404);
     const tourRatios = await page.locator(".tour-grid img").evaluateAll((images) =>
