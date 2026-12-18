@@ -94,7 +94,7 @@ export function PublicFooter() {
       </div>
       <div className="border-t border-zinc-900/80">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-5 py-5 text-[11px] text-zinc-600 sm:flex-row sm:items-center sm:justify-between md:px-8">
-          <span>© 2026 MCPort. All rights reserved.</span>
+          <span>© 2026 M0-AR. All rights reserved.</span>
           <span>Connect · Configure · Monitor</span>
         </div>
       </div>

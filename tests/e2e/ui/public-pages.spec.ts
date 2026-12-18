@@ -186,4 +186,18 @@ test.describe("public pages", () => {
     await page.getByRole("link", { name: "Documentation" }).first().click();
     await expect(page).toHaveURL(/\/documentation$/);
   });
+
+  test("public pages present commercial licensing and no MIT claims", async ({ page }) => {
+    const bodies = new Map<string, string>();
+    for (const path of [...pages.map((item) => item.path), "/preview.html"]) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      const body = await page.locator("body").innerText();
+      bodies.set(path, body);
+      expect(body, path).not.toMatch(/\bMIT\b/);
+    }
+    for (const path of ["/pricing", "/terms", "/contact", "/commercial-disclosure", "/preview.html"]) {
+      expect(bodies.get(path), path).toMatch(/commercial licen[cs]e/i);
+    }
+  });
 });

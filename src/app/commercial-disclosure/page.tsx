@@ -4,7 +4,8 @@ import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Commercial Disclosure — MCPort",
-  description: "Commercial information for this self-hosted MCPort build.",
+  description:
+    "Commercial licensing and payment information for this self-hosted MCPort build.",
 };
 
 export default function CommercialDisclosurePage() {
@@ -12,8 +13,8 @@ export default function CommercialDisclosurePage() {
     <LegalPage
       eyebrow="Legal"
       title="Commercial Disclosure"
-      updated="December 16, 2026"
-      intro="This page explains the commercial status of this MCPort deployment. It is provided for transparency and does not create a paid offer."
+      updated="December 18, 2026"
+      intro="This page explains the commercial licensing status of MCPort. It is provided for transparency and does not itself create a paid offer."
       sections={[
         {
           heading: "About this service",
@@ -26,18 +27,34 @@ export default function CommercialDisclosurePage() {
           ),
         },
         {
+          heading: "License",
+          body: (
+            <>
+              <p>
+                MCPort is proprietary software available under the MCPort
+                Commercial License. It is free for evaluation, testing, and
+                personal non-commercial use. Production or commercial use
+                requires a paid commercial license.
+              </p>
+              <p>
+                The full terms are in the LICENSE file in the MCPort repository.
+              </p>
+            </>
+          ),
+        },
+        {
           heading: "Pricing and payments",
           body: (
             <>
               <p>
-                No paid plans, subscriptions, or payment flows are enabled in
-                this build. No fee is charged through the application, and no
-                payment details are collected.
+                Online checkout, subscriptions, and automated license delivery
+                are not enabled in this build. No payment details are collected
+                through the application.
               </p>
               <p>
-                If a future deployment adds paid features, the operator must
-                publish the applicable prices, taxes, payment methods, renewal
-                terms, and cancellation rules before accepting payment.
+                Commercial licenses are requested through the contact page.
+                License pricing, taxes, payment methods, and delivery terms are
+                provided before any purchase.
               </p>
             </>
           ),
@@ -60,9 +77,10 @@ export default function CommercialDisclosurePage() {
           heading: "Refunds and cancellation",
           body: (
             <p>
-              Because this build does not accept payments, there is nothing to
-              cancel or refund. Access is controlled by the deployment
-              administrator.
+              Because this build does not process payments, there is nothing to
+              cancel or refund through the application. Refund and cancellation
+              terms for a paid commercial license are provided with the
+              applicable license offer before purchase.
             </p>
           ),
         },

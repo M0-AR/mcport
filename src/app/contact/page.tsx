@@ -12,9 +12,29 @@ export default function ContactPage() {
     <LegalPage
       eyebrow="Contact"
       title="Contact Us"
-      updated="December 16, 2026"
+      updated="December 18, 2026"
       intro="MCPort is self-hosted, so support for this deployment comes from the administrator who runs it, not from a central support desk."
       sections={[
+        {
+          heading: "Commercial licensing",
+          body: (
+            <p>
+              Production or commercial use of MCPort requires a paid commercial
+              license. Evaluation, testing, and personal non-commercial use are
+              free. To request a license or ask licensing questions, contact the
+              maintainer{" "}
+              <a
+                href="https://github.com/M0-AR"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+              >
+                M0-AR on GitHub
+              </a>
+              .
+            </p>
+          ),
+        },
         {
           heading: "Account and access help",
           body: (

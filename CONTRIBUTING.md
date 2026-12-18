@@ -61,4 +61,6 @@ A useful pull request includes:
 - Screenshots for visible interface changes.
 - Focused commits with clear messages.
 
-Maintainers may request changes or ask for a smaller scope. By contributing, you agree that your contributions are licensed under the MIT License and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Maintainers may request changes or ask for a smaller scope.
+
+MCPort is proprietary software. By contributing, you agree that your contributions are licensed to M0-AR under the [MCPort Commercial License](LICENSE), including the right for M0-AR to use, reproduce, modify, distribute, and commercialize them, and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md). Only submit work you have the right to contribute.

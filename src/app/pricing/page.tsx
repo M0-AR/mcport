@@ -7,11 +7,11 @@ import { getSessionUser } from "@/lib/session";
 
 const PLANS = [
   {
-    name: "Self-hosted",
+    name: "Evaluation",
     price: "$0",
-    cadence: "forever",
+    cadence: "for evaluation and personal use",
     description:
-      "Run MCPort on your own machine or infrastructure with SQLite storage.",
+      "Run MCPort locally for evaluation, testing, and personal non-commercial projects.",
     features: [
       "Unlimited hubs and servers",
       "Remote HTTP and local STDIO",
@@ -19,24 +19,23 @@ const PLANS = [
       "MCP Playground",
       "API keys, logs, and sharing",
     ],
-    cta: "Get started",
+    cta: "Start evaluating",
     href: "/register",
   },
   {
-    name: "Teams",
-    price: "$0",
-    cadence: "during beta",
+    name: "Commercial",
+    price: "Contact us",
+    cadence: "for pricing",
     description:
-      "Collaborate inside a shared hub with invites, roles, and share links.",
+      "Run MCPort in production or for business use with a paid self-hosted commercial license.",
     features: [
-      "Owner, admin, and member roles",
-      "Email invite links",
-      "Hub and server share links",
-      "Notification center",
-      "Everything in self-hosted",
+      "Production and commercial use",
+      "Self-hosted license key",
+      "Team hubs, roles, and invites",
+      "Everything in evaluation",
     ],
-    cta: "Create a team hub",
-    href: "/register",
+    cta: "Request a license",
+    href: "/contact",
   },
   {
     name: "Hosted cloud",
@@ -47,7 +46,7 @@ const PLANS = [
     features: [
       "Managed hosting",
       "Automatic upgrades",
-      "No billing is enabled in this build",
+      "Billing not enabled yet",
     ],
     cta: "Read documentation",
     href: "/documentation",
@@ -65,8 +64,10 @@ export default async function PricingPage() {
             Simple pricing for every stage
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-            MCPort is self-hosted and free to use today. There are no paid plans
-            or payment flows enabled in this build.
+            MCPort is free for evaluation, testing, and personal non-commercial
+            use. Production or commercial use requires a paid commercial
+            license for self-hosted deployments. Contact us to request a
+            license; online checkout is not enabled in this build.
           </p>
         </div>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">

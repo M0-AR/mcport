@@ -12,7 +12,7 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      updated="December 16, 2026"
+      updated="December 18, 2026"
       intro="These terms apply to your use of this MCPort deployment. The deployment administrator controls access and may update these terms."
       sections={[
         {
@@ -32,6 +32,26 @@ export default function TermsPage() {
               API keys, and related configuration. The deployment administrator
               operates the host, controls availability, and decides who may use
               it.
+            </p>
+          ),
+        },
+        {
+          heading: "License and commercial use",
+          body: (
+            <p>
+              MCPort is proprietary software licensed under the{" "}
+              <a
+                href="https://github.com/M0-AR/mcport/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+              >
+                MCPort Commercial License
+              </a>
+              . It is free for evaluation, testing, and personal non-commercial
+              use. Production or commercial use requires a paid commercial
+              license. If these terms conflict with the MCPort Commercial
+              License, the license governs your use of the software.
             </p>
           ),
         },
@@ -102,9 +122,8 @@ export default function TermsPage() {
           body: (
             <p>
               To the extent permitted by applicable law, the deployment
-              administrator and MCPort contributors are not liable for indirect,
-              incidental, or consequential damages arising from use of the
-              service.
+              administrator and M0-AR are not liable for indirect, incidental,
+              or consequential damages arising from use of the service.
             </p>
           ),
         },

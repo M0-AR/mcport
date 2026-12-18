@@ -5,7 +5,7 @@
 MCPort is the local-first control plane for the Model Context Protocol. It gives every AI client one secure gateway to your local STDIO and remote HTTP servers, so you can connect a server once, decide exactly which tools stay exposed, and keep credentials, data, and audit history on infrastructure you own.
 
 [![CI](https://github.com/M0-AR/mcport/actions/workflows/ci.yml/badge.svg)](https://github.com/M0-AR/mcport/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-emerald.svg)](LICENSE)
+[![License: Commercial](https://img.shields.io/badge/license-commercial-blue.svg)](LICENSE)
 [![Node.js 20.9+](https://img.shields.io/badge/node-20.9%2B-339933.svg)](https://nodejs.org)
 [![Container: GHCR](https://img.shields.io/badge/container-ghcr.io%2Fm0--ar%2Fmcport-2496ED.svg)](https://github.com/M0-AR/mcport/pkgs/container/mcport)
 
@@ -69,6 +69,8 @@ Every request follows the same path:
 ## Quick start
 
 Requires Node.js 20.9 or newer.
+
+MCPort is free for evaluation, testing, and personal non-commercial use. Production or commercial use requires a paid [commercial license](#license).
 
 ```bash
 git clone https://github.com/M0-AR/mcport.git
@@ -298,7 +300,7 @@ npm run test:e2e
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue for substantial changes, and run the verification commands before opening a pull request. By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), open an issue for substantial changes, and run the verification commands before opening a pull request. By contributing, you agree to the contribution terms in [CONTRIBUTING.md](CONTRIBUTING.md) and to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## FAQ
 
@@ -320,7 +322,7 @@ Any client that supports Streamable HTTP MCP servers with custom request headers
 
 **Can I run it in production?**
 
-Yes, with the same care as any self-hosted service: persistent volume, HTTPS reverse proxy, backups, explicit secrets, and network restrictions. The defaults are tuned for a trusted operator on localhost.
+Yes, with a paid commercial license and the same care as any self-hosted service: persistent volume, HTTPS reverse proxy, backups, explicit secrets, and network restrictions. The defaults are tuned for a trusted operator on localhost.
 
 **How do I back up everything?**
 
@@ -328,4 +330,10 @@ Stop the server and copy the whole data directory. It contains the SQLite databa
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MCPort is proprietary software licensed under the [MCPort Commercial License](LICENSE).
+
+- Free for evaluation, testing, and personal non-commercial use.
+- Production and commercial use require a paid commercial license.
+- For licensing questions, contact [M0-AR](https://github.com/M0-AR).
+
+© 2026 M0-AR. All rights reserved.

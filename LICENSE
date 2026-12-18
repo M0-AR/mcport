@@ -1,21 +1,78 @@
-MIT License
+MCPort Commercial License 1.0
 
-Copyright (c) 2026 MCPort contributors
+Copyright (c) 2026 M0-AR. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license governs use of the MCPort software and associated documentation
+and files (the "Software"). By accessing, copying, or using the Software, you
+agree to these terms. If you do not agree, do not use the Software.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. Evaluation and personal use
+
+Subject to these terms, M0-AR grants you a limited, non-exclusive,
+non-transferable, revocable license to access, copy, and run the Software, and
+to modify it solely for your own evaluation, testing, and personal
+non-commercial purposes.
+
+2. Production and commercial use
+
+Any production use or commercial use of the Software requires a separate paid
+commercial license from M0-AR. This includes use by or on behalf of a company,
+organization, client, or other entity. Contact M0-AR through
+https://github.com/M0-AR to obtain a commercial license.
+
+3. Restrictions
+
+Unless a separate written commercial license from M0-AR expressly permits it,
+you may not:
+
+- sell, sublicense, rent, lease, distribute, or otherwise commercially exploit
+  the Software or any derivative work;
+- offer the Software or any derivative work as a hosted, managed, or
+  software-as-a-service product;
+- remove or alter any copyright, license, or proprietary notice;
+- use the MCPort name or logos in a way that suggests endorsement, partnership,
+  or affiliation without written permission; or
+- use the Software in violation of applicable law.
+
+4. Contributions
+
+By submitting a contribution to the MCPort project, you grant M0-AR a
+perpetual, worldwide, royalty-free, irrevocable license to use, reproduce,
+modify, distribute, and commercialize that contribution. You represent that
+you have the right to grant this license. Only submit work you have the right
+to contribute.
+
+5. Ownership
+
+M0-AR and its licensors retain all right, title, and interest in the Software,
+including all intellectual property rights. No rights are granted except those
+expressly stated in this license.
+
+6. Termination
+
+This license terminates automatically if you breach its terms. On termination,
+you must stop using the Software and delete all copies in your possession or
+control.
+
+7. Disclaimer of warranty
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. YOU BEAR ALL RISK
+ARISING FROM USE OF THE SOFTWARE.
+
+8. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, M0-AR AND ITS LICENSORS WILL NOT BE
+LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY
+DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA, OR GOODWILL, ARISING FROM OR
+RELATED TO THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY
+OF SUCH DAMAGES.
+
+9. Commercial licenses
+
+A separate written commercial license from M0-AR may include additional or
+different terms. If you obtain one, that license governs your commercial use
+to the extent of any conflict with this license.
+
+For licensing questions, contact M0-AR at https://github.com/M0-AR.

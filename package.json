@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Local-first control plane for Model Context Protocol servers",
   "private": false,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/M0-AR/mcport.git"
