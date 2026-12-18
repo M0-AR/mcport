@@ -5,6 +5,21 @@ import { getDb } from "./db";
 
 const cfg = getConfig();
 
+function buildTrustedOrigins(appUrl: string): string[] {
+  const origins = new Set<string>([appUrl]);
+  try {
+    const url = new URL(appUrl);
+    if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname.toLowerCase())) {
+      for (const host of ["localhost", "127.0.0.1"]) {
+        origins.add(`${url.protocol}//${host}${url.port ? `:${url.port}` : ""}`);
+      }
+    }
+  } catch {
+    return [appUrl];
+  }
+  return [...origins];
+}
+
 export const authOptions = {
   database: getDb(),
   baseURL: cfg.appUrl,
@@ -16,7 +31,8 @@ export const authOptions = {
   session: {
     expiresIn: 60 * 60 * 24 * 30,
   },
-  trustedOrigins: [cfg.appUrl, "http://localhost:3000", "http://127.0.0.1:3000"],
+  trustedOrigins: buildTrustedOrigins(cfg.appUrl),
+  ...(process.env.MCPORT_E2E === "1" ? { rateLimit: { enabled: false } } : {}),
 } satisfies BetterAuthOptions;
 
 export const auth = betterAuth(authOptions);

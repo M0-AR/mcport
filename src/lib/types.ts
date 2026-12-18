@@ -4,12 +4,19 @@ export type SerializedServer = {
   id: string;
   name: string;
   slug: string;
+  description: string | null;
   transport: TransportKind;
   command: string | null;
   args: string[];
   url: string | null;
   envKeys: string[];
   headerKeys: string[];
+  oauthClientId: string | null;
+  oauthScopes: string | null;
+  hasOAuthSecret: boolean;
+  oauthConnected: boolean;
+  notes: string | null;
+  customInstructions: string | null;
   enabled: boolean;
   lastError: string | null;
   lastDiscoveredAt: number | null;
@@ -18,6 +25,18 @@ export type SerializedServer = {
   toolCount: number;
   enabledToolCount: number;
   changedToolCount: number;
+};
+
+export type PrimitiveKind = "resource" | "resource_template" | "prompt";
+
+export type SerializedPrimitive = {
+  id: string;
+  serverId: string;
+  kind: PrimitiveKind;
+  name: string;
+  description: string | null;
+  payload: unknown;
+  updatedAt: number;
 };
 
 export type SerializedTool = {
@@ -63,6 +82,9 @@ export type DiscoveryResult = {
   added: number;
   changed: number;
   removed: number;
+  resources: number;
+  resourceTemplates: number;
+  prompts: number;
   error?: string;
 };
 

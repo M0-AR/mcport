@@ -62,12 +62,6 @@ const transport = new StreamableHTTPClientTransport(new URL("${url}"), {
 await client.connect(transport);
 const { tools } = await client.listTools();
 console.log(tools.map((tool) => tool.name));
-
-const result = await client.callTool({
-  name: tools[0].name,
-  arguments: {},
-});
-console.log(result);
 await client.close();`;
 
   return [
@@ -99,7 +93,7 @@ await client.close();`;
       id: "sdk",
       title: "JavaScript / TypeScript SDK",
       description:
-        "Use @modelcontextprotocol/client to connect, list tools, and call one from your own script.",
+        "Use @modelcontextprotocol/client to connect to your gateway and list the tools it exposes from your own script.",
       language: "typescript",
       code: sdk,
     },

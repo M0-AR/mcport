@@ -20,11 +20,19 @@ export function exposedToolName(serverSlug: string, toolName: string): string {
   return `${serverSlug}__${toolName}`;
 }
 
-export function listToolBindings(hubId: string): ToolBinding[] {
+export function listToolBindings(
+  hubId: string,
+  allowedServerIds?: Set<string> | null,
+): ToolBinding[] {
   const db = getDb();
-  const servers = db
-    .prepare("SELECT * FROM servers WHERE hubId = ? ORDER BY createdAt ASC")
-    .all(hubId) as ServerRow[];
+  const servers = (
+    db
+      .prepare("SELECT * FROM servers WHERE hubId = ? ORDER BY createdAt ASC")
+      .all(hubId) as ServerRow[]
+  ).filter(
+    (server) =>
+      !(allowedServerIds instanceof Set) || allowedServerIds.has(server.id),
+  );
   const byId = new Map(servers.map((server) => [server.id, server]));
   const tools = db
     .prepare(
@@ -94,6 +102,8 @@ function inputSchemaFor(row: ToolRow) {
   }
 }
 
+export type CallerIdentity = { id: string; label: string };
+
 export async function executeToolCall(options: {
   hubId: string;
   server: ServerRow;
@@ -101,8 +111,12 @@ export async function executeToolCall(options: {
   args: Record<string, unknown>;
   source: "gateway" | "playground";
   exposedName?: string;
+  caller?: CallerIdentity;
 }): Promise<CallToolResult> {
   const { hubId, server, tool, args, source } = options;
+  const attribution = options.caller
+    ? { apiKeyId: options.caller.id, apiKeyLabel: options.caller.label }
+    : {};
   const started = Date.now();
   const argKeys = Object.keys(args).sort();
   try {
@@ -120,7 +134,12 @@ export async function executeToolCall(options: {
       toolName: tool.name,
       event: "tool_call",
       message: isError ? "Tool returned an error result" : "Tool call succeeded",
-      meta: { argKeys, isError, exposedName: options.exposedName ?? null },
+      meta: {
+        argKeys,
+        isError,
+        exposedName: options.exposedName ?? null,
+        ...attribution,
+      },
       durationMs: Date.now() - started,
     });
     return result;
@@ -134,7 +153,11 @@ export async function executeToolCall(options: {
       toolName: tool.name,
       event: "tool_call_failed",
       message,
-      meta: { argKeys, exposedName: options.exposedName ?? null },
+      meta: {
+        argKeys,
+        exposedName: options.exposedName ?? null,
+        ...attribution,
+      },
       durationMs: Date.now() - started,
     });
     return {
@@ -144,11 +167,15 @@ export async function executeToolCall(options: {
   }
 }
 
-export function createGatewayHandler(hubId: string) {
+export function createGatewayHandler(
+  hubId: string,
+  allowedServerIds: Set<string> | null,
+  caller?: CallerIdentity,
+) {
   return createMcpHandler(
     async () => {
       const mcp = new McpServer({ name: "mcport", version: "0.1.0" });
-      const bindings = listToolBindings(hubId).filter(
+      const bindings = listToolBindings(hubId, allowedServerIds).filter(
         ({ server, tool }) => server.enabled && tool.enabled,
       );
       for (const { server, tool } of bindings) {
@@ -172,6 +199,7 @@ export function createGatewayHandler(hubId: string) {
               args: input,
               source: "gateway",
               exposedName: name,
+              caller,
             });
           },
         );

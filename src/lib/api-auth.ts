@@ -1,5 +1,5 @@
 import { UnauthorizedError } from "./errors";
-import { getOrCreateHub } from "./hubs";
+import { getActiveHub } from "./hubs";
 import type { Hub } from "./db";
 import { getSessionUser, type SessionUser } from "./session";
 
@@ -9,5 +9,5 @@ export async function requireApiSession(): Promise<{
 }> {
   const user = await getSessionUser();
   if (!user) throw new UnauthorizedError("Authentication required");
-  return { user, hub: getOrCreateHub(user.id) };
+  return { user, hub: await getActiveHub(user.id) };
 }

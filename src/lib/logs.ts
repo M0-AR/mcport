@@ -48,7 +48,12 @@ export type LogView = Omit<LogRow, "metaJson"> & { meta: unknown };
 
 export function listLogs(
   hubId: string,
-  filters: { limit?: number; level?: string; source?: string } = {},
+  filters: {
+    limit?: number;
+    level?: string;
+    source?: string;
+    serverIds?: Set<string> | null;
+  } = {},
 ): LogView[] {
   const db = getDb();
   const clauses = ["hubId = ?"];
@@ -60,6 +65,17 @@ export function listLogs(
   if (filters.source) {
     clauses.push("source = ?");
     params.push(filters.source);
+  }
+  if (filters.serverIds) {
+    const ids = [...filters.serverIds];
+    if (ids.length === 0) {
+      clauses.push("serverId IS NULL");
+    } else {
+      clauses.push(
+        `(serverId IS NULL OR serverId IN (${ids.map(() => "?").join(", ")}))`,
+      );
+      params.push(...ids);
+    }
   }
   const limit = Math.min(Math.max(filters.limit ?? 100, 1), 500);
   const rows = db

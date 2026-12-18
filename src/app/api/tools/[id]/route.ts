@@ -1,3 +1,4 @@
+import { requireHubManager } from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { getDb, type ToolRow } from "@/lib/db";
 import { InputError } from "@/lib/errors";
@@ -11,7 +12,8 @@ type Context = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    requireHubManager(user.id, hub);
     const { id } = await params;
     const body = await readJson(request);
     const { tool, server } = getToolForHub(hub.id, id);

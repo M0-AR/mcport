@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { CopyButton } from "./copy-button";
 
 export const inputClass =
-  "w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-60";
+  "w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-base sm:text-sm text-zinc-100 placeholder:text-zinc-600 outline-none transition focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-60";
 
 export const labelClass =
   "mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-400";
@@ -13,7 +13,7 @@ export const surfaceClass =
 
 export const btn = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:bg-emerald-800 disabled:text-zinc-100",
   secondary:
     "inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-sm font-medium text-zinc-200 transition hover:border-zinc-600 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50",
   danger:
@@ -56,14 +56,17 @@ export function PageHeader({
   title,
   description,
   actions,
+  badge,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
+  badge?: ReactNode;
 }) {
   return (
     <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
+        {badge ? <div className="mb-2">{badge}</div> : null}
         <h1 className="text-2xl font-semibold tracking-tight text-zinc-50">
           {title}
         </h1>

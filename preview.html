@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCPort — All your MCPs, centrally managed</title>
+<meta name="description" content="MCPort is the self-hosted MCP management platform. Bring every Model Context Protocol server into one private gateway, control every tool, and keep your data and secrets on your machine.">
+<meta name="theme-color" content="#050607">
+<meta property="og:title" content="MCPort — All your MCPs, centrally managed">
+<meta property="og:description" content="One private, self-hosted gateway for every MCP server. Control which tools clients can use and watch every call without giving up your data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="docs/assets/screens/landing.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334d399'/%3E%3Cpath d='M18 24v-6h6m22 0h-6m6 6v6M18 40v6h6m22-6v6h-6M24 32h16' fill='none' stroke='%23050607' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050607;
+  --panel: #0c1010;
+  --panel-2: #111616;
+  --line: #202827;
+  --line-bright: #2c3836;
+  --text: #f2f7f4;
+  --soft: #b3bdb8;
+  --muted: #87948e;
+  --faint: #77847f;
+  --emerald: #34d399;
+  --mint: #a7f3d0;
+  --cyan: #67e8f9;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --radius: 22px;
+  --max: 1180px;
+  --font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 600px at 78% -8%, rgba(52, 211, 153, 0.12), transparent 64%),
+    radial-gradient(760px 520px at 8% 14%, rgba(103, 232, 249, 0.06), transparent 62%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+::selection { background: rgba(52, 211, 153, 0.3); color: #fff; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; border-radius: 8px; }
+img { display: block; max-width: 100%; }
+svg { display: block; }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2, h3 { letter-spacing: -0.035em; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 200; transform: translateY(-160%); background: var(--emerald); color: #04100b; font-weight: 700; padding: 10px 16px; border-radius: 10px; transition: transform .18s ease; }
+.skip:focus { transform: translateY(0); }
+.wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+.mono { font-family: var(--mono); }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--emerald); font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .65; }
+.section { padding: 100px 0; position: relative; }
+.section-tight { padding: 76px 0; }
+.section-head { max-width: 760px; margin-bottom: 44px; }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.06; margin-bottom: 16px; font-weight: 650; }
+.section-head p { color: var(--soft); font-size: 1.04rem; max-width: 650px; margin-bottom: 0; }
+.section-head.center p { margin-inline: auto; }
+.accent { color: var(--emerald); }
+.muted { color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid rgba(52, 211, 153, 0.24); background: rgba(6, 78, 59, 0.22); color: var(--mint); border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 18px; border-radius: 11px; border: 1px solid transparent; font-weight: 650; font-size: 14px; cursor: pointer; transition: transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease; text-align: center; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--emerald); color: #04110b; box-shadow: 0 10px 32px rgba(52, 211, 153, .16); }
+.btn-primary:hover { background: #5ee0b0; }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-secondary { background: rgba(255,255,255,.045); border-color: var(--line-bright); color: var(--text); }
+.btn-secondary:hover { background: rgba(255,255,255,.075); border-color: #3d4b48; }
+.btn-ghost { background: transparent; color: var(--soft); }
+.btn-ghost:hover { color: var(--text); background: rgba(255,255,255,.045); }
+.btn-sm { min-height: 36px; padding: 0 13px; font-size: 12.5px; border-radius: 9px; }
+.icon { width: 18px; height: 18px; flex: 0 0 auto; }
+.card { background: linear-gradient(180deg, rgba(17,22,22,.92), rgba(10,13,13,.95)); border: 1px solid var(--line); border-radius: var(--radius); }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+.site-header { position: sticky; top: 0; z-index: 100; background: rgba(5,6,7,.78); border-bottom: 1px solid rgba(32,40,39,.78); backdrop-filter: blur(18px); }
+.nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -0.02em; font-size: 16px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--emerald); color: #03100a; box-shadow: 0 0 26px rgba(52,211,153,.18); }
+.brand-mark svg { width: 19px; height: 19px; }
+.nav-links { display: flex; align-items: center; gap: 3px; }
+.nav-links a { color: var(--soft); font-size: 13.5px; font-weight: 550; padding: 8px 11px; border-radius: 8px; }
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-actions .gh { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.025); padding: 7px 10px; border-radius: 9px; font: 550 12px/1 var(--mono); color: var(--soft); }
+.nav-actions .gh:hover { border-color: var(--line-bright); color: var(--text); }
+
+.hero { padding: 78px 0 62px; position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: -80px 0 auto; height: 640px; background: radial-gradient(ellipse at 74% 30%, rgba(52,211,153,.13), transparent 52%), radial-gradient(ellipse at 12% 20%, rgba(34,211,238,.07), transparent 46%); pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(3rem, 5.7vw, 4.8rem); line-height: .98; margin: 20px 0 22px; font-weight: 680; letter-spacing: -0.058em; }
+.hero h1 .line { display: block; }
+.hero h1 .grad { background: linear-gradient(105deg, #6ee7b7 0%, #34d399 38%, #67e8f9 74%, #a5b4fc 112%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-copy > p { color: var(--soft); font-size: 1.08rem; line-height: 1.7; max-width: 590px; margin-bottom: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 26px; }
+.hero-proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; padding: 0; margin: 0; list-style: none; color: var(--soft); font-size: 13px; }
+.hero-proof li { display: flex; align-items: center; gap: 7px; }
+.hero-proof svg { color: var(--emerald); width: 15px; height: 15px; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 34px; border-top: 1px solid var(--line); max-width: 520px; padding-top: 22px; }
+.hero-stat strong { display: block; font-size: 1.22rem; letter-spacing: -0.02em; }
+.hero-stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.hero-visual { position: relative; min-height: 560px; border: 1px solid var(--line); border-radius: 28px; background: radial-gradient(circle at 50% 46%, rgba(52,211,153,.12), transparent 44%), linear-gradient(180deg, rgba(14,19,18,.8), rgba(6,8,8,.9)); overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 30px 100px rgba(0,0,0,.35); }
+.hero-visual::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.11) .7px, transparent .7px); background-size: 23px 23px; opacity: .22; mask-image: radial-gradient(circle at center, black, transparent 76%); }
+#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+#hero-canvas.is-ready { opacity: 1; }
+.fallback-network { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .3s ease; }
+.has-webgl .fallback-network { opacity: 0; pointer-events: none; }
+.net-ring { position: relative; width: 310px; height: 310px; border: 1px solid rgba(52,211,153,.22); border-radius: 50%; box-shadow: 0 0 60px rgba(52,211,153,.12), inset 0 0 70px rgba(52,211,153,.05); }
+.net-ring::before, .net-ring::after { content: ""; position: absolute; inset: 42px; border: 1px dashed rgba(103,232,249,.16); border-radius: 50%; }
+.net-ring::after { inset: 92px; border-style: solid; border-color: rgba(52,211,153,.28); }
+.net-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90px; height: 90px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9af4cf, #059669 72%); color: #02100a; font: 800 12px/1 var(--mono); letter-spacing: .12em; box-shadow: 0 0 50px rgba(52,211,153,.5); }
+.net-sat { position: absolute; width: 66px; padding: 8px 4px; border-radius: 10px; border: 1px solid var(--line-bright); background: #0b1110; color: var(--soft); text-align: center; font: 600 10px/1.2 var(--mono); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.net-sat.s1 { left: 50%; top: -16px; transform: translateX(-50%); }
+.net-sat.s2 { right: -22px; top: 70px; }
+.net-sat.s3 { right: -4px; bottom: 40px; }
+.net-sat.s4 { left: 50%; bottom: -18px; transform: translateX(-50%); }
+.net-sat.s5 { left: -10px; bottom: 40px; }
+.net-sat.s6 { left: -24px; top: 70px; }
+.net-sat i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); margin: 0 auto 5px; box-shadow: 0 0 9px var(--emerald); }
+.visual-top { position: absolute; left: 16px; top: 16px; z-index: 3; display: flex; gap: 7px; align-items: center; }
+.visual-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.08); background: rgba(5,8,8,.7); border-radius: 8px; font: 600 9px/1 var(--mono); color: var(--soft); letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(8px); }
+.visual-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); }
+.hero-float { position: absolute; z-index: 4; width: 176px; padding: 12px 13px; border: 1px solid rgba(255,255,255,.1); background: rgba(7,11,10,.87); border-radius: 13px; box-shadow: 0 16px 45px rgba(0,0,0,.36); backdrop-filter: blur(10px); }
+.hero-float strong { display: block; font-size: 11.5px; margin-bottom: 3px; }
+.hero-float span { color: var(--muted); font-size: 10px; line-height: 1.45; display: block; }
+.hero-float.f1 { left: 18px; bottom: 18px; }
+.hero-float.f2 { right: 18px; top: 56px; }
+.hero-visual-caption { position: absolute; right: 18px; bottom: 18px; z-index: 3; color: var(--faint); font: 10px/1.5 var(--mono); max-width: 190px; text-align: right; }
+
+.proof-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(8,11,11,.62); }
+.proof-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 16px 0; }
+.proof-label { color: var(--muted); font: 600 10px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.proof-clients { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; color: #c0cac5; font-size: 13.5px; font-weight: 600; }
+.proof-clients span { display: inline-flex; align-items: center; gap: 7px; }
+.proof-clients span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); opacity: .8; }
+
+.mcp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.how-steps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.how-step { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(180deg, rgba(17,22,22,.72), rgba(9,13,13,.82)); }
+.how-step .n { display: block; margin-bottom: 13px; color: var(--emerald); font: 600 10px/1 var(--mono); letter-spacing: .16em; }
+.how-step strong { display: block; margin-bottom: 7px; font-size: 1rem; letter-spacing: -0.02em; }
+.how-step p { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.6; }
+.mcp-card { padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(11,15,15,.7); }
+.mcp-card h3 { font-size: 1.14rem; margin-bottom: 8px; }
+.mcp-card p { color: var(--soft); font-size: 14px; margin-bottom: 0; }
+.mcp-path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+.path-step { border: 1px solid var(--line); background: #080b0b; border-radius: 11px; padding: 12px 9px; text-align: center; }
+.path-step b { display: block; font-size: 11px; color: var(--text); }
+.path-step span { display: block; color: var(--muted); font: 9.5px/1.4 var(--mono); margin-top: 4px; }
+.path-step.active { border-color: rgba(52,211,153,.4); background: rgba(6,78,59,.22); }
+.path-step.active b { color: var(--mint); }
+.mcp-callout { display: flex; gap: 12px; align-items: flex-start; padding: 15px; margin-top: 20px; border-radius: 13px; border: 1px solid rgba(52,211,153,.24); background: linear-gradient(90deg, rgba(6,78,59,.22), rgba(6,78,59,.04)); color: var(--soft); font-size: 12.5px; }
+.mcp-callout svg { color: var(--emerald); flex: 0 0 auto; margin-top: 2px; }
+.mcp-callout strong { color: var(--text); }
+
+.demo-section { background: linear-gradient(180deg, transparent, rgba(8,12,11,.78) 18%, rgba(8,12,11,.78) 82%, transparent); border-top: 1px solid rgba(32,40,39,.65); border-bottom: 1px solid rgba(32,40,39,.65); }
+.demo-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.origin-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.origin-form label { color: var(--muted); font-size: 12px; }
+.origin-form input { width: 220px; max-width: 100%; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: #080b0b; color: var(--text); padding: 0 11px; font: 12px var(--mono); }
+.origin-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.origin-note .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.origin-note.ok .dot { background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
+.demo-shell { border: 1px solid var(--line-bright); border-radius: 20px; overflow: hidden; background: #080b0b; box-shadow: 0 30px 100px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05); }
+.browser-bar { min-height: 54px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #0c1110; border-bottom: 1px solid var(--line); }
+.browser-dots { display: flex; gap: 6px; flex: 0 0 auto; }
+.browser-dots span { width: 9px; height: 9px; border-radius: 50%; background: #2b3532; }
+.browser-dots span:nth-child(1) { background: rgba(251,113,133,.62); }
+.browser-dots span:nth-child(2) { background: rgba(251,191,36,.6); }
+.browser-dots span:nth-child(3) { background: rgba(52,211,153,.62); }
+.urlbar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 11px; background: #060909; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font: 11px var(--mono); }
+.urlbar svg { color: var(--emerald); flex: 0 0 auto; }
+.urlbar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.icon-btn { width: 32px; height: 32px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.icon-btn:hover { background: rgba(255,255,255,.05); color: var(--text); border-color: var(--line); }
+.demo-tabs { display: flex; gap: 3px; padding: 8px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); background: #090d0c; }
+.demo-tabs::-webkit-scrollbar { display: none; }
+.demo-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+.demo-tab:hover { color: var(--text); background: rgba(255,255,255,.04); }
+.demo-tab[aria-selected="true"] { color: var(--mint); background: rgba(6,78,59,.28); border-color: rgba(52,211,153,.25); }
+.demo-tab svg { width: 14px; height: 14px; }
+.demo-viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 360px; background: #050707; overflow: hidden; }
+.demo-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .35s ease; }
+.demo-poster.is-hidden { opacity: 0; visibility: hidden; }
+.demo-iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #09090b; opacity: 0; visibility: hidden; transition: opacity .35s ease; }
+.demo-iframe.is-live { opacity: 1; visibility: visible; }
+.demo-overlay { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, rgba(5,7,7,.18), rgba(5,7,7,.72)); transition: opacity .25s ease; }
+.demo-overlay.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.demo-launch { max-width: 390px; text-align: center; padding: 26px; border-radius: 18px; border: 1px solid rgba(255,255,255,.11); background: rgba(6,10,9,.86); box-shadow: 0 20px 60px rgba(0,0,0,.42); backdrop-filter: blur(12px); }
+.demo-launch h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.demo-launch p { color: var(--soft); font-size: 12.5px; margin-bottom: 16px; }
+.demo-launch .btn { width: 100%; }
+.demo-launch .alt { margin-top: 10px; margin-bottom: 0; color: var(--faint); font-size: 11px; }
+.demo-launch .alt a { color: var(--mint); text-decoration: underline; text-underline-offset: 2px; }
+.demo-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--line); background: #080c0b; color: var(--muted); font-size: 11.5px; min-height: 40px; }
+.demo-status strong { color: var(--soft); font-weight: 600; }
+.demo-status .status-left { display: inline-flex; align-items: center; gap: 7px; }
+.demo-status .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); }
+.demo-status.live .status-dot { background: var(--emerald); box-shadow: 0 0 9px var(--emerald); }
+.demo-caption { display: grid; grid-template-columns: 1fr auto; gap: 18px; margin-top: 16px; align-items: start; }
+.demo-caption p { color: var(--soft); font-size: 13px; margin: 0; }
+.demo-hint { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.demo-hint summary { cursor: pointer; color: var(--mint); }
+.demo-hint code { font-family: var(--mono); color: var(--soft); background: rgba(255,255,255,.05); padding: 2px 5px; border-radius: 5px; }
+.tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.tour-card { overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: #0a0e0e; }
+.tour-card figure { margin: 0; }
+.tour-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+.tour-card figcaption { padding: 14px 15px; }
+.tour-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
+.tour-card span { color: var(--muted); font-size: 11.5px; }
+
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: 20px; align-items: stretch; }
+.lab-visual { position: relative; min-height: 560px; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: radial-gradient(circle at 48% 46%, rgba(52,211,153,.1), transparent 43%), #070a0a; }
+#lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+#lab-canvas.is-ready { opacity: 1; }
+.lab-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 34px; opacity: 0; pointer-events: none; }
+.no-webgl .lab-fallback { opacity: 1; pointer-events: auto; }
+.no-webgl #lab-canvas { display: none; }
+.lab-map { width: min(440px, 100%); display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.lab-map span { padding: 12px 4px; border-radius: 10px; text-align: center; border: 1px solid var(--line); background: #0b1010; color: var(--muted); font: 10px var(--mono); }
+.lab-map span.core { border-color: rgba(52,211,153,.3); color: var(--mint); }
+.lab-map span.on { background: rgba(6,78,59,.3); border-color: rgba(52,211,153,.5); color: #d1fae5; }
+.lab-map span.gateway { grid-column: 2; }
+.lab-map span.wide { grid-column: 1 / -1; }
+.lab-top { position: absolute; left: 16px; right: 16px; top: 16px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+.lab-top > * { pointer-events: auto; }
+.lab-progress-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.08); background: rgba(5,8,8,.74); font: 600 10px var(--mono); color: var(--soft); }
+.lab-legend { position: absolute; left: 16px; bottom: 16px; z-index: 4; display: flex; flex-wrap: wrap; gap: 9px 14px; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,.07); background: rgba(5,8,8,.75); color: var(--muted); font: 9.5px var(--mono); backdrop-filter: blur(8px); }
+.lab-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.lab-legend i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.lab-legend .l-core { background: var(--emerald); }
+.lab-legend .l-support { background: var(--cyan); }
+.lab-legend .l-idle { background: #3f4a46; }
+.lab-readout { position: absolute; right: 16px; bottom: 16px; z-index: 4; max-width: 230px; padding: 10px 12px; border-radius: 11px; border: 1px solid rgba(255,255,255,.08); background: rgba(5,8,8,.82); color: var(--soft); font-size: 11px; backdrop-filter: blur(8px); }
+.lab-readout strong { display: block; color: var(--mint); font-size: 11px; margin-bottom: 3px; }
+.mission-panel { border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, #0d1211, #090c0c); padding: 25px; display: flex; flex-direction: column; min-height: 560px; }
+.mission-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.mission-meta span { color: var(--muted); font: 600 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.progress-track { height: 5px; border-radius: 999px; background: #18201e; overflow: hidden; margin-top: 9px; }
+.progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #059669, #6ee7b7); transition: width .4s ease; }
+.mission-panel h3 { font-size: 1.35rem; margin: 0 0 8px; line-height: 1.2; }
+.mission-panel .prompt { color: var(--soft); font-size: 14px; line-height: 1.65; margin-bottom: 18px; }
+.options { display: grid; gap: 8px; }
+.option { width: 100%; text-align: left; border: 1px solid var(--line); background: #080c0b; border-radius: 11px; padding: 12px 13px; cursor: pointer; transition: border-color .16s ease, background .16s ease; display: flex; align-items: flex-start; gap: 10px; }
+.option:hover { border-color: var(--line-bright); background: #0b1110; }
+.option .key { width: 21px; height: 21px; flex: 0 0 auto; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--line-bright); font: 600 10px var(--mono); color: var(--muted); margin-top: 1px; }
+.option strong { display: block; font-size: 13px; font-weight: 650; }
+.option small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.option.is-wrong { border-color: rgba(251,113,133,.5); background: rgba(76,5,25,.22); animation: shake .28s ease; }
+.option.is-correct { border-color: rgba(52,211,153,.55); background: rgba(6,78,59,.26); }
+.option.is-correct .key { color: #03100a; background: var(--emerald); border-color: var(--emerald); }
+.option:disabled { cursor: default; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+.feedback { margin-top: 14px; min-height: 60px; color: var(--soft); font-size: 12.5px; line-height: 1.6; }
+.feedback strong { color: var(--mint); }
+.feedback.is-wrong { color: #fecdd3; }
+.mission-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; }
+.mission-footer .btn { min-height: 38px; }
+.mission-footer .hint { color: var(--faint); font-size: 11px; }
+.mission-complete { border: 1px solid rgba(52,211,153,.3); background: rgba(6,78,59,.18); border-radius: 13px; padding: 15px; margin-top: 14px; display: none; }
+.mission-complete.show { display: block; }
+.mission-complete strong { display: block; color: var(--mint); margin-bottom: 4px; }
+.mission-complete p { margin: 0; color: var(--soft); font-size: 12.5px; }
+.voice-toggle { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 8px; padding: 6px 9px; color: var(--muted); font: 600 10px var(--mono); cursor: pointer; }
+.voice-toggle[aria-pressed="true"] { color: var(--mint); border-color: rgba(52,211,153,.4); background: rgba(6,78,59,.25); }
+
+.quiz-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 28px; align-items: start; }
+.quiz-intro { position: sticky; top: 100px; }
+.quiz-intro h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; margin-bottom: 16px; }
+.quiz-intro p { color: var(--soft); font-size: 14px; }
+.quiz-facts { display: grid; gap: 10px; margin-top: 26px; }
+.quiz-fact { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.quiz-fact b { color: var(--mint); font: 600 11px var(--mono); }
+.quiz-card { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, #0d1211, #090c0c); padding: 28px; min-height: 420px; display: flex; flex-direction: column; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.quiz-score { color: var(--mint); }
+.quiz-card h3 { font-size: 1.3rem; line-height: 1.3; margin: 24px 0 18px; }
+.quiz-options { display: grid; gap: 8px; }
+.quiz-option { text-align: left; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #080c0b; color: var(--soft); font-size: 13px; cursor: pointer; transition: border-color .16s ease, background .16s ease; }
+.quiz-option:hover { border-color: var(--line-bright); color: var(--text); background: #0b1110; }
+.quiz-option.is-wrong { border-color: rgba(251,113,133,.5); background: rgba(76,5,25,.22); color: #fecdd3; }
+.quiz-option.is-correct { border-color: rgba(52,211,153,.55); background: rgba(6,78,59,.26); color: var(--mint); }
+.quiz-explain { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--soft); font-size: 12.5px; line-height: 1.6; display: none; }
+.quiz-explain.show { display: block; }
+.quiz-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 22px; }
+.quiz-result { margin: auto 0; text-align: center; padding: 18px 0; }
+.quiz-result .score-big { font-size: 4rem; line-height: 1; font-weight: 700; letter-spacing: -0.06em; color: var(--emerald); margin: 14px 0 4px; }
+.quiz-result h3 { margin: 0 0 8px; }
+.quiz-result p { color: var(--soft); font-size: 13px; max-width: 420px; margin: 0 auto 18px; }
+
+.learn-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 30px; align-items: start; }
+.learn-sticky { position: sticky; top: 100px; }
+.learn-sticky h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; margin-bottom: 16px; }
+.learn-sticky p { color: var(--soft); font-size: 14px; }
+.learn-quote { margin-top: 24px; padding: 17px; border-left: 2px solid var(--emerald); background: rgba(6,78,59,.14); color: #d1fae5; font-size: 12.5px; line-height: 1.65; }
+.modules { display: grid; gap: 10px; }
+.module { border: 1px solid var(--line); border-radius: 14px; background: #0a0e0e; overflow: hidden; }
+.module summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 17px 18px; }
+.module summary::-webkit-details-marker { display: none; }
+.module summary:hover { background: rgba(255,255,255,.025); }
+.module-num { width: 29px; height: 29px; flex: 0 0 auto; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line-bright); color: var(--mint); font: 600 10px var(--mono); }
+.module-title { flex: 1; min-width: 0; }
+.module-title strong { display: block; font-size: 14px; }
+.module-title span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.module-time { color: var(--faint); font: 10px var(--mono); flex: 0 0 auto; }
+.module-plus { color: var(--muted); flex: 0 0 auto; transition: transform .2s ease; }
+.module[open] .module-plus { transform: rotate(45deg); }
+.module-body { padding: 0 18px 18px 61px; color: var(--soft); font-size: 13px; }
+.module-body p { margin-bottom: 10px; }
+.module-body ul { margin: 0; padding-left: 18px; }
+.module-body li { margin: 5px 0; }
+.module-body code { font-family: var(--mono); font-size: 11.5px; color: var(--mint); background: rgba(52,211,153,.08); padding: 2px 5px; border-radius: 5px; }
+.glossary { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: #080b0b; padding: 16px; }
+.glossary summary { cursor: pointer; color: var(--mint); font-size: 12px; font-weight: 650; }
+.glossary dl { display: grid; grid-template-columns: 80px 1fr; gap: 8px 12px; margin: 14px 0 0; font-size: 11.5px; }
+.glossary dt { color: var(--text); font-family: var(--mono); }
+.glossary dd { margin: 0; color: var(--muted); }
+
+.arch { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(15,21,20,.85), rgba(8,11,11,.95)); }
+.arch-row { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: center; }
+.arch-col { display: grid; gap: 9px; }
+.arch-box { padding: 12px; text-align: center; border-radius: 10px; border: 1px solid var(--line); background: #080b0b; }
+.arch-box b { display: block; font-size: 11.5px; }
+.arch-box span { display: block; font-size: 9.5px; color: var(--muted); font-family: var(--mono); margin-top: 3px; }
+.arch-box.gateway { border-color: rgba(52,211,153,.45); background: rgba(6,78,59,.22); padding: 22px 14px; box-shadow: 0 0 44px rgba(52,211,153,.08); }
+.arch-box.gateway b { color: var(--mint); font-size: 15px; }
+.arch-arrow { text-align: center; color: var(--faint); font: 10px var(--mono); margin: 7px 0; }
+.arch-policies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+.arch-policies span { border: 1px solid rgba(52,211,153,.15); background: rgba(6,78,59,.1); border-radius: 7px; padding: 6px 4px; font: 9px var(--mono); color: var(--mint); text-align: center; }
+.code-card { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #070a0a; }
+.code-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
+.copy-btn { background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: 600 9px var(--mono); padding: 5px 8px; cursor: pointer; }
+.copy-btn:hover { color: var(--text); border-color: var(--line-bright); }
+pre { margin: 0; padding: 16px; overflow-x: auto; color: #c9d5d0; font: 12px/1.75 var(--mono); }
+pre .tok-key { color: var(--mint); }
+pre .tok-str { color: #fcd34d; }
+pre .tok-muted { color: #6e7c76; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+.feature-card { border: 1px solid var(--line); border-radius: 15px; padding: 20px; background: rgba(11,15,15,.75); }
+.feature-card .f-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line); background: #080b0b; color: var(--emerald); margin-bottom: 14px; }
+.feature-card h3 { font-size: 14px; margin-bottom: 6px; }
+.feature-card p { color: var(--muted); font-size: 12.5px; margin-bottom: 0; line-height: 1.6; }
+.security-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.security-card { display: flex; gap: 13px; align-items: flex-start; padding: 18px; border-radius: 15px; border: 1px solid var(--line); background: rgba(10,14,14,.82); }
+.security-card .s-icon { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: var(--mint); border: 1px solid rgba(52,211,153,.22); background: rgba(6,78,59,.2); }
+.security-card h3 { font-size: 13.5px; margin: 2px 0 4px; }
+.security-card p { color: var(--muted); font-size: 12px; margin: 0; line-height: 1.55; }
+.faq { max-width: 820px; margin-inline: auto; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 18px; align-items: center; font-size: 15px; font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--emerald); font: 400 20px/1 var(--mono); flex: 0 0 auto; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { margin: 12px 0 0; color: var(--soft); font-size: 13px; line-height: 1.7; max-width: 720px; }
+.faq details code { font-family: var(--mono); color: var(--mint); font-size: 12px; }
+.cta { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(52,211,153,.26); background: radial-gradient(600px 260px at 50% 0%, rgba(52,211,153,.17), transparent 72%), linear-gradient(180deg, #0c1412, #080c0b); padding: 58px 28px; text-align: center; }
+.cta h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.05; margin-bottom: 15px; }
+.cta p { color: var(--soft); max-width: 560px; margin: 0 auto 24px; font-size: 14px; }
+.cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.cta-note { margin: 18px 0 0; color: var(--faint); font: 10px var(--mono); }
+.site-footer { border-top: 1px solid var(--line); padding: 38px 0 32px; background: rgba(5,7,7,.8); }
+.footer-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+.footer-brand { max-width: 340px; }
+.footer-brand p { color: var(--muted); font-size: 12px; margin: 12px 0 0; line-height: 1.65; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px 42px; }
+.footer-col h3 { color: var(--soft); font: 600 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 11px; }
+.footer-col a { display: block; color: var(--muted); font-size: 12px; padding: 3px 0; }
+.footer-col a:hover { color: var(--mint); }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 520px; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-visual { min-height: 500px; }
+  .mission-panel { min-height: 0; }
+  .learn-layout, .quiz-grid { grid-template-columns: 1fr; }
+  .learn-sticky, .quiz-intro { position: static; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 920px) {
+  .nav-links { display: none; }
+  .nav-actions .gh, .nav-actions .btn-secondary { display: none; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(var(--max), calc(100% - 30px)); }
+  .section { padding: 76px 0; }
+  .nav-links { display: none; }
+  .nav-actions .gh, .nav-actions .btn-secondary { display: none; }
+  .hero { padding-top: 48px; }
+  .hero h1 { font-size: clamp(2.7rem, 13vw, 4.2rem); }
+  .hero-visual { min-height: 420px; }
+  .hero-float { width: 148px; padding: 10px; }
+  .hero-float.f2 { top: 50px; right: 10px; }
+  .hero-float.f1 { left: 10px; bottom: 10px; }
+  .hero-visual-caption { display: none; }
+  .net-ring { width: 230px; height: 230px; }
+  .mcp-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr; }
+  .mcp-path { grid-template-columns: repeat(2, 1fr); }
+  .tour-grid { grid-template-columns: 1fr 1fr; }
+  .demo-viewport { aspect-ratio: 4 / 3; }
+  .demo-caption { grid-template-columns: 1fr; }
+  .lab-visual { min-height: 440px; }
+  .lab-readout { display: none; }
+  .arch { padding: 18px; }
+  .arch-row { grid-template-columns: 1fr; }
+  .feature-grid, .security-grid { grid-template-columns: 1fr; }
+  .footer-grid { flex-direction: column; }
+  .section-head { margin-bottom: 32px; }
+  .browser-dots { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-proof { grid-template-columns: 1fr; }
+  .tour-grid { grid-template-columns: 1fr; }
+  .hero-stat strong { font-size: 1rem; }
+  .hero-stat span { font-size: 9px; }
+  .demo-tabs { padding: 7px; }
+  .urlbar { font-size: 10px; }
+  .mission-panel, .quiz-card { padding: 19px; }
+  .module-body { padding-left: 18px; }
+  .module-time { display: none; }
+  .glossary dl { grid-template-columns: 72px 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="MCPort home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9V6h3m9 0h-3m3 3v3M6 15v3h3m9-3v3h-3M9 12h6"/></svg>
+      </span>
+      MCPort
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why MCPort</a>
+      <a href="#demo">Live demo</a>
+      <a href="#lab">3D lab</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#learn">Learn</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="gh" href="https://github.com/M0-AR/mcport" aria-label="MCPort on GitHub">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/M0-AR/mcport#readme">Documentation</a>
+      <a class="btn btn-primary btn-sm" href="#demo">Try demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> Self-hosted MCP management platform</span>
+        <h1>
+          <span class="line">All your MCPs.</span>
+          <span class="line grad">Centrally managed.</span>
+        </h1>
+        <p>MCPort brings every local and remote Model Context Protocol server into one private gateway. Connect any client to a single endpoint, choose exactly which tools stay exposed, and keep your data, keys, and secrets on your machine.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Try the live demo
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#learn">Start from zero</a>
+        </div>
+        <ul class="hero-proof">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> Remote HTTP and local STDIO</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> Tool-level access control</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> Encrypted secrets at rest</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> MIT licensed, SQLite backed</li>
+        </ul>
+        <div class="hero-stats" aria-label="MCPort at a glance">
+          <div class="hero-stat"><strong>1 endpoint</strong><span>for every client</span></div>
+          <div class="hero-stat"><strong>0 telemetry</strong><span>nothing phones home</span></div>
+          <div class="hero-stat"><strong>100% local</strong><span>you own the data</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Animated network connecting clients through the MCPort gateway to six MCP servers">
+        <div class="visual-top">
+          <span class="visual-chip"><span class="dot"></span> Gateway online</span>
+          <span class="visual-chip">Live topology</span>
+        </div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="fallback-network" aria-hidden="true">
+          <div class="net-ring">
+            <div class="net-center">GATEWAY</div>
+            <span class="net-sat s1"><i></i>GitHub</span>
+            <span class="net-sat s2"><i></i>Slack</span>
+            <span class="net-sat s3"><i></i>Postgres</span>
+            <span class="net-sat s4"><i></i>Linear</span>
+            <span class="net-sat s5"><i></i>Filesystem</span>
+            <span class="net-sat s6"><i></i>Playwright</span>
+          </div>
+        </div>
+        <div class="hero-float f2">
+          <strong>Policy checked</strong>
+          <span>search_repositories allowed for this key</span>
+        </div>
+        <div class="hero-float f1">
+          <strong>Credential encrypted</strong>
+          <span>AES-256-GCM before it touches disk</span>
+        </div>
+        <div class="hero-visual-caption">One gateway. Six upstream servers. Every tool under your control.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof-strip">
+    <div class="wrap proof-inner">
+      <span class="proof-label">Works with Streamable HTTP clients</span>
+      <div class="proof-clients">
+        <span>Claude Code</span><span>Cursor</span><span>VS Code</span><span>MCP SDK clients</span><span>Your own agent</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section-tight" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">The problem, solved</p>
+        <h2>Tool sprawl turns into <span class="accent">one clean endpoint.</span></h2>
+        <p>Without a gateway, every client needs its own server list, its own credentials, and its own idea of which tools are safe. MCPort puts a single control plane in front of all of them.</p>
+      </div>
+      <div class="mcp-grid">
+        <article class="card mcp-card reveal">
+          <h3>What is MCP?</h3>
+          <p>The Model Context Protocol is an open standard that lets an AI host discover and call tools, read resources, and use prompts exposed by an MCP server. A server might wrap GitHub, a database, a browser, or a folder on disk.</p>
+          <div class="mcp-path" aria-label="MCP call path">
+            <div class="path-step"><b>Host</b><span>Claude Code, Cursor, your agent</span></div>
+            <div class="path-step"><b>Client</b><span>speaks MCP</span></div>
+            <div class="path-step active"><b>Gateway</b><span>MCPort</span></div>
+            <div class="path-step"><b>Server</b><span>GitHub, Slack, files</span></div>
+          </div>
+        </article>
+        <article class="card mcp-card reveal">
+          <h3>What MCPort adds</h3>
+          <p>Instead of handing every client direct access to every server, connect clients to MCPort once. It discovers tools, namespaces them, enforces enable rules, encrypts upstream credentials, and keeps an audit trail.</p>
+          <div class="mcp-callout">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.3 7 9 4.1-1.7 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><strong>One URL, one key.</strong> Point any Streamable HTTP client at <span class="mono">/api/mcp</span> and let MCPort decide what it can see.</div>
+          </div>
+        </article>
+        <div class="card mcp-card reveal" style="grid-column:1/-1;padding:22px 24px;">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span class="pill"><span class="dot"></span> stdio</span>
+            <span class="pill"><span class="dot"></span> Streamable HTTP</span>
+            <span class="pill"><span class="dot"></span> OAuth</span>
+            <span class="pill"><span class="dot"></span> Hub-scoped keys</span>
+          </div>
+          <p style="margin-top:14px;">Start with one server or ten. Switch individual tools off and on without deleting their configuration. Share a read-only view with a teammate or contractor. Keep each project separated in its own hub.</p>
+        </div>
+      </div>
+      <ol class="how-steps reveal" aria-label="How MCPort works">
+        <li class="how-step">
+          <span class="n">01 · CONNECT</span>
+          <strong>Add every server once.</strong>
+          <p>Register local STDIO commands or remote HTTP endpoints, with headers, OAuth, and encrypted credentials.</p>
+        </li>
+        <li class="how-step">
+          <span class="n">02 · CONTROL</span>
+          <strong>Decide what clients see.</strong>
+          <p>Review discovered tools, namespace them, and switch each one on or off without deleting its configuration.</p>
+        </li>
+        <li class="how-step">
+          <span class="n">03 · OBSERVE</span>
+          <strong>Connect and keep the audit trail.</strong>
+          <p>Issue a scoped key, point any Streamable HTTP client at one endpoint, and record every call locally.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section demo-section" id="demo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Interactive product demo</p>
+        <h2>Click around the real app. <span class="accent">No signup required.</span></h2>
+        <p>The showcase signs in to a seeded demo hub when MCPort serves this page. On GitHub Pages, point the preview at any running MCPort instance.</p>
+      </div>
+      <div class="demo-controls reveal">
+        <form class="origin-form" id="origin-form">
+          <label for="origin-input">MCPort instance</label>
+          <input id="origin-input" name="origin" type="url" inputmode="url" spellcheck="false" placeholder="http://localhost:3000" autocomplete="url">
+          <button class="btn btn-secondary btn-sm" type="submit">Use instance</button>
+        </form>
+        <div class="origin-note" id="origin-note"><span class="dot"></span><span id="origin-note-text">Checking connection</span></div>
+      </div>
+      <div class="demo-shell reveal">
+        <div class="browser-bar">
+          <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="urlbar" aria-live="polite">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span id="demo-url">http://localhost:3000/dashboard</span>
+          </div>
+          <div class="browser-actions">
+            <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="Toggle full screen demo" title="Full screen">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+            </button>
+            <a class="icon-btn" id="open-app-link" href="http://localhost:3000/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open demo in a new tab" title="Open in new tab">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Demo pages" id="demo-tablist">
+          <button class="demo-tab" role="tab" id="tab-dashboard" aria-selected="true" aria-controls="demo-panel" data-tab="dashboard" data-path="/dashboard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button>
+          <button class="demo-tab" role="tab" id="tab-servers" aria-selected="false" aria-controls="demo-panel" data-tab="servers" data-path="/servers" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>Servers</button>
+          <button class="demo-tab" role="tab" id="tab-playground" aria-selected="false" aria-controls="demo-panel" data-tab="playground" data-path="/playground" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 3 14 9-14 9V3Z"/></svg>Playground</button>
+          <button class="demo-tab" role="tab" id="tab-keys" aria-selected="false" aria-controls="demo-panel" data-tab="keys" data-path="/keys" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3m-6 0 2 2"/></svg>API keys</button>
+          <button class="demo-tab" role="tab" id="tab-sharing" aria-selected="false" aria-controls="demo-panel" data-tab="sharing" data-path="/sharing" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4m-6.8 6 6.8 3.4"/></svg>Sharing</button>
+          <button class="demo-tab" role="tab" id="tab-teams" aria-selected="false" aria-controls="demo-panel" data-tab="teams" data-path="/teams" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m3-13a3 3 0 0 1 0 6m3 7v-2a6 6 0 0 0-3-5"/></svg>Teams</button>
+          <button class="demo-tab" role="tab" id="tab-catalog" aria-selected="false" aria-controls="demo-panel" data-tab="catalog" data-path="/catalog" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2.5Zm0 0A2.5 2.5 0 0 1 6.5 17H19"/></svg>Catalog</button>
+          <button class="demo-tab" role="tab" id="tab-logs" aria-selected="false" aria-controls="demo-panel" data-tab="logs" data-path="/logs" type="button" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Logs</button>
+        </div>
+        <div class="demo-viewport" id="demo-panel" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
+          <img class="demo-poster" id="demo-poster" src="docs/assets/screens/dashboard.png" alt="MCPort dashboard showing enabled servers, exposed tools, API keys, recent activity, and quick-start steps." width="1440" height="900">
+          <iframe class="demo-iframe" id="demo-frame" title="MCPort interactive demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="demo-overlay" id="demo-overlay">
+            <div class="demo-launch">
+              <h3 id="demo-launch-title">Explore the real dashboard</h3>
+              <p id="demo-launch-copy">Sign in to the seeded demo workspace, click any tab, and use the app exactly as a customer would.</p>
+              <button class="btn btn-primary" id="demo-start" type="button">Start interactive demo</button>
+              <p class="alt" id="demo-launch-alt">Demo workspace: Acme Labs. Demo accounts are listed below.</p>
+            </div>
+          </div>
+        </div>
+        <div class="demo-status" id="demo-status">
+          <span class="status-left"><span class="status-dot"></span><span id="demo-status-text">Preview mode. Start the demo to load the live app.</span></span>
+          <span><strong>Tip:</strong> Tab through the pages, or open in a new tab to inspect at full size.</span>
+        </div>
+      </div>
+      <div class="demo-caption reveal">
+        <div>
+          <p id="demo-caption-text">The dashboard shows what matters first: enabled servers, tools clients can call, active API keys, tools flagged by upstream drift, and the latest gateway activity.</p>
+          <details class="demo-hint">
+            <summary>Demo accounts and password</summary>
+            <p style="margin-top:8px;">All seeded accounts use the password <code>DemoPass!2026</code>. Owner: <code>owner@demo.mcport.dev</code>. Admin: <code>admin@demo.mcport.dev</code>. Member: <code>member@demo.mcport.dev</code>. Analyst: <code>analyst@demo.mcport.dev</code>. Outsider: <code>outsider@demo.mcport.dev</code>.</p>
+            <p>Run <code>npm run seed</code> to populate the Acme Labs demo hub, or open this page from a running MCPort server. The public read-only share is at <code>/s/demoShareAcmeHubReadOnlyToken2026</code>.</p>
+          </details>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="#tour">Browse every screen</a>
+      </div>
+      <div class="tour-grid" id="tour">
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/servers.png" alt="MCP servers list with connected GitHub, Playwright, Slack, and other servers." width="1440" height="900" loading="lazy">
+            <figcaption><strong>Servers</strong><span>Register STDIO commands and remote HTTP endpoints side by side.</span></figcaption>
+          </figure>
+        </article>
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/server-github.png" alt="GitHub server detail page with discovered tools, enable switches, and drift status." width="1440" height="900" loading="lazy">
+            <figcaption><strong>Tool discovery</strong><span>Review schemas, toggle individual tools, and catch upstream changes.</span></figcaption>
+          </figure>
+        </article>
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/playground.png" alt="MCP playground with model selection, tool calls, and JSON results." width="1440" height="900" loading="lazy">
+            <figcaption><strong>Playground</strong><span>Call any tool with editable JSON and inspect the raw result.</span></figcaption>
+          </figure>
+        </article>
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/keys.png" alt="API keys page with scoped keys and one-time secret display." width="1440" height="900" loading="lazy">
+            <figcaption><strong>API keys</strong><span>Create hub-scoped keys and revoke them immediately.</span></figcaption>
+          </figure>
+        </article>
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/sharing.png" alt="Sharing page with read-only links and per-server access controls." width="1440" height="900" loading="lazy">
+            <figcaption><strong>Sharing</strong><span>Send revocable read-only links to a hub or a single server.</span></figcaption>
+          </figure>
+        </article>
+        <article class="tour-card reveal">
+          <figure>
+            <img src="docs/assets/screens/catalog.png" alt="MCP catalog with server listings, ratings, and filters." width="1440" height="900" loading="lazy">
+            <figcaption><strong>Catalog</strong><span>Find a server, compare ratings, and add it to a hub.</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">3D neural learning lab</p>
+        <h2>Build the gateway in your head. <span class="accent">Watch the network wake up.</span></h2>
+        <p>Six short missions teach the architecture by making you choose the right node. Every correct answer lights a piece of the neural map. Wrong answers are safe: the explanation shows up immediately.</p>
+      </div>
+      <div class="lab-grid reveal">
+        <div class="lab-visual" id="lab-visual" role="group" aria-label="Interactive 3D map of MCPort concepts. Use the mission panel to light nodes. If WebGL is unavailable, a text map is shown.">
+          <div class="lab-top">
+            <span class="lab-progress-chip"><span id="lab-chip">Mission 1 of 6</span></span>
+            <button class="voice-toggle" id="voice-toggle" type="button" aria-pressed="false" title="Read explanations aloud">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:13px;height:13px;"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+              <span id="voice-label">Voice off</span>
+            </button>
+          </div>
+          <canvas id="lab-canvas" aria-hidden="true"></canvas>
+          <div class="lab-fallback" aria-hidden="true">
+            <div class="lab-map" id="lab-fallback-map">
+              <span data-node="client" class="on">Client</span>
+              <span data-node="oauth">OAuth</span>
+              <span data-node="server" class="on">Server</span>
+              <span data-node="gateway" class="gateway core">Gateway</span>
+              <span data-node="key">API key</span>
+              <span data-node="scope">Scope</span>
+              <span data-node="hub">Hub</span>
+              <span data-node="log">Log</span>
+              <span data-node="share">Share</span>
+              <span data-node="tool" class="wide">Tool</span>
+            </div>
+          </div>
+          <div class="lab-legend" aria-hidden="true">
+            <span><i class="l-core"></i> learned</span>
+            <span><i class="l-support"></i> supporting</span>
+            <span><i class="l-idle"></i> not learned</span>
+          </div>
+          <div class="lab-readout" id="node-readout"><strong>Click a node</strong>Every node has a plain-English job. Select one in 3D to read it.</div>
+        </div>
+        <div class="mission-panel">
+          <div class="mission-meta">
+            <span id="mission-label">Mission 1 of 6</span>
+            <span id="mission-score">0 / 6 learned</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="mission-progress"></div></div>
+          <div style="margin-top:22px;">
+            <h3 id="mission-title">Where does a request enter?</h3>
+            <p class="prompt" id="mission-prompt">A client wants to list repositories. It has one URL and one API key. Which node receives the request first and enforces policy?</p>
+          </div>
+          <div class="options" id="mission-options"></div>
+          <div class="feedback" id="mission-feedback" aria-live="polite"></div>
+          <div class="mission-complete" id="mission-complete">
+            <strong>Network complete</strong>
+            <p>You connected clients, gateway, keys, hubs, servers, tools, logs, sharing, OAuth, and scopes. Reset to run it again or keep going to the quiz.</p>
+          </div>
+          <div class="mission-footer">
+            <span class="hint" id="mission-hint">Choose the node that sits in front of every server.</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" id="mission-reset" type="button">Reset</button>
+              <button class="btn btn-primary btn-sm" id="mission-next" type="button" disabled>Next mission</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="lab-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section demo-section" id="quiz">
+    <div class="wrap quiz-grid">
+      <div class="quiz-intro reveal">
+        <p class="eyebrow">Knowledge check</p>
+        <h2>Ten questions. <span class="accent">Instant explanations.</span></h2>
+        <p>You do not need to memorize anything. Each answer teaches the idea behind it. The score updates as you go, and you can retake the quiz at any time.</p>
+        <div class="quiz-facts">
+          <div class="quiz-fact"><b>10</b> multiple-choice questions</div>
+          <div class="quiz-fact"><b>~5 min</b> at a relaxed pace</div>
+          <div class="quiz-fact"><b>0</b> data leaves your browser</div>
+        </div>
+      </div>
+      <div class="quiz-card reveal" id="quiz-card">
+        <div class="quiz-top">
+          <span id="quiz-counter">Question 1 of 10</span>
+          <span class="quiz-score" id="quiz-score">Score 0</span>
+        </div>
+        <div class="progress-track" aria-hidden="true" style="margin-top:10px;"><div class="progress-fill" id="quiz-progress"></div></div>
+        <div id="quiz-body">
+          <h3 id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-explain" id="quiz-explain" aria-live="polite"></div>
+          <div class="quiz-footer">
+            <span class="hint muted" style="font-size:11px;" id="quiz-hint">Pick the best answer.</span>
+            <button class="btn btn-primary btn-sm" id="quiz-next" type="button" disabled>Next question</button>
+          </div>
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <p class="eyebrow" style="justify-content:center;">Quiz complete</p>
+          <div class="score-big" id="quiz-final-score">0/10</div>
+          <h3 id="quiz-final-title">Solid start.</h3>
+          <p id="quiz-final-copy"></p>
+          <button class="btn btn-primary" id="quiz-restart" type="button">Retake the quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learn">
+    <div class="wrap learn-layout">
+      <div class="learn-sticky reveal">
+        <p class="eyebrow">Beginner to pro path</p>
+        <h2>Read this and you are a <span class="accent">professional.</span></h2>
+        <p>Six modules, each two to four minutes. Start with what MCP is, finish with the deployment and security decisions that separate a demo from something you can actually run.</p>
+        <div class="learn-quote">You will know more than most interview candidates. If you can explain the gateway, tool discovery, keys, hubs, scopes, and audit logs without notes, you can hold your own in a technical conversation about MCP infrastructure.</div>
+      </div>
+      <div>
+        <div class="modules">
+          <details class="module" open>
+            <summary>
+              <span class="module-num">01</span>
+              <span class="module-title"><strong>The 60-second mental model</strong><span>Host, client, server, tool, and gateway</span></span>
+              <span class="module-time">3 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p>A <strong>host</strong> is the app you use, such as Claude Code or Cursor. Inside it, an MCP <strong>client</strong> speaks the protocol. An MCP <strong>server</strong> exposes capabilities: <strong>tools</strong> it can run, <strong>resources</strong> it can read, and <strong>prompts</strong> it can offer.</p>
+              <ul>
+                <li>Without a gateway, the host talks directly to each server.</li>
+                <li>With MCPort, the host talks to one gateway. MCPort talks to every server.</li>
+                <li>Every tool gets a namespaced name like <code>github__search_repositories</code>, so names never collide.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="module">
+            <summary>
+              <span class="module-num">02</span>
+              <span class="module-title"><strong>STDIO versus Streamable HTTP</strong><span>How upstream servers are started and reached</span></span>
+              <span class="module-time">3 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p><strong>STDIO</strong> servers are local commands. MCPort spawns the process and talks over stdin/stdout. Use absolute paths, and treat the command with the same trust as any script you run yourself. Environment variables are encrypted at rest.</p>
+              <p><strong>Streamable HTTP</strong> servers are remote endpoints. You provide the URL and optional headers. For OAuth-protected servers, MCPort can register a client dynamically, run the authorization flow, and store tokens encrypted.</p>
+              <ul>
+                <li>Local machine tools are usually STDIO.</li>
+                <li>Hosted services are usually HTTP.</li>
+                <li>Both appear identically in the gateway tool list.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="module">
+            <summary>
+              <span class="module-num">03</span>
+              <span class="module-title"><strong>Discovery and drift</strong><span>Why MCPort caches tools and hashes schemas</span></span>
+              <span class="module-time">3 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p>When you add a server, MCPort asks it for its tools, resources, and prompts. Each tool's input schema and description are hashed. Later, if the upstream changes, the tool is flagged until you review and acknowledge the change.</p>
+              <ul>
+                <li>Discovery is cached, so clients start fast even if an upstream is slow.</li>
+                <li>A flagged tool is visible in the dashboard and in logs.</li>
+                <li>You can disable a tool without deleting its configuration.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="module">
+            <summary>
+              <span class="module-num">04</span>
+              <span class="module-title"><strong>Keys, scopes, and least privilege</strong><span>Who can call which tool</span></span>
+              <span class="module-time">3 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p>An API key identifies a client to MCPort. The secret is shown once and stored only as a SHA-256 hash. Revoking a key takes effect immediately.</p>
+              <p>A scope narrows what a key or connection is allowed to reach: one hub, one server, or a subset of tools. Share links are separate: they are read-only pages for humans, not gateway credentials.</p>
+              <ul>
+                <li>One key per client or environment, never one shared key for everything.</li>
+                <li>Start read-only and add tools only when needed.</li>
+                <li>Use hub boundaries to separate teams or projects.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="module">
+            <summary>
+              <span class="module-num">05</span>
+              <span class="module-title"><strong>Hubs, teams, and audit logs</strong><span>Multi-user organization without a cloud dependency</span></span>
+              <span class="module-time">4 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p>A hub is a workspace boundary: its own servers, keys, provider keys, team, shares, and logs. Owners and admins manage members and settings. Members use the hub. Analysts have read-only visibility where configured.</p>
+              <p>Logs record gateway calls, playground calls, discovery runs, key events, and server changes. Each entry carries a level, source, event name, duration, and message.</p>
+              <ul>
+                <li>Invite teammates by link and assign a role.</li>
+                <li>Share a hub or a single server with a revocable read-only URL.</li>
+                <li>Check the log before guessing why a client call failed.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="module">
+            <summary>
+              <span class="module-num">06</span>
+              <span class="module-title"><strong>Self-hosting without surprises</strong><span>Data, secrets, backups, and network exposure</span></span>
+              <span class="module-time">4 MIN</span>
+              <span class="module-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="module-body">
+              <p>MCPort stores everything in <code>MCPORT_DATA_DIR</code>: a SQLite database plus generated auth and encryption secrets unless you supply your own. There is no telemetry and no external database.</p>
+              <ul>
+                <li>Back up the whole data directory, not just the database file.</li>
+                <li>Keep <code>data/</code> private; it holds encrypted secrets and local keys.</li>
+                <li>MCPort is designed for localhost. If you expose it, put it behind HTTPS and network access controls.</li>
+                <li>Set <code>BETTER_AUTH_SECRET</code> and <code>MCPORT_SECRET</code> before first production start.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <details class="glossary">
+          <summary>Quick glossary for interviews</summary>
+          <dl>
+            <dt>MCP</dt><dd>Model Context Protocol: an open standard for exposing tools, resources, and prompts to AI hosts.</dd>
+            <dt>Transport</dt><dd>How messages move: local stdin/stdout (STDIO) or remote Streamable HTTP.</dd>
+            <dt>Gateway</dt><dd>A single server that fronts many MCP servers and enforces policy between clients and tools.</dd>
+            <dt>Discovery</dt><dd>Asking an upstream server which tools, resources, and prompts it exposes.</dd>
+            <dt>Drift</dt><dd>An upstream tool's schema or description changed after discovery and needs review.</dd>
+            <dt>Hub</dt><dd>A workspace boundary grouping servers, keys, members, shares, and logs.</dd>
+            <dt>Share link</dt><dd>A revocable read-only page for a person; it is not a gateway credential.</dd>
+            <dt>Scope</dt><dd>A restriction on what a credential or connection can reach.</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Architecture</p>
+        <h2>One request path. <span class="accent">Total visibility.</span></h2>
+        <p>Every client call takes the same route. That is what makes policy, caching, and audit logs possible in one place.</p>
+      </div>
+      <div class="arch reveal">
+        <div class="arch-row">
+          <div class="arch-col">
+            <div class="arch-box"><b>MCP client</b><span>Claude Code · Cursor · SDK</span></div>
+            <div class="arch-box"><b>Bearer API key</b><span>hashed at rest</span></div>
+            <div class="arch-box"><b>Playground</b><span>browser session</span></div>
+          </div>
+          <div>
+            <div class="arch-arrow">Streamable HTTP → /api/mcp</div>
+            <div class="arch-box gateway">
+              <b>MCPort gateway</b>
+              <span>auth · policy · namespace · cache</span>
+              <div class="arch-policies">
+                <span>tool allow list</span><span>server switches</span><span>drift review</span><span>audit trail</span><span>AES-256-GCM</span><span>timeouts</span>
+              </div>
+            </div>
+            <div class="arch-arrow">MCP over STDIO or HTTP</div>
+          </div>
+          <div class="arch-col">
+            <div class="arch-box"><b>GitHub</b><span>Streamable HTTP</span></div>
+            <div class="arch-box"><b>Playwright</b><span>local STDIO process</span></div>
+            <div class="arch-box"><b>Slack</b><span>Streamable HTTP</span></div>
+            <div class="arch-box"><b>Files · Postgres · Linear</b><span>mixed transports</span></div>
+          </div>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>connect any Streamable HTTP client</span><button class="copy-btn" type="button" data-copy="#snippet">Copy</button></div>
+          <pre id="snippet"><span class="tok-muted"># endpoint</span>
+http://localhost:3000/api/mcp
+
+<span class="tok-muted"># header</span>
+Authorization: <span class="tok-key">Bearer</span> <span class="tok-str">mcport_YOUR_KEY</span></pre>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span>
+          <h3>Local and remote servers</h3>
+          <p>Spawn a local command with arguments and env vars, or connect to a remote endpoint with headers and OAuth. Both are managed the same way.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></span>
+          <h3>Tool discovery and drift</h3>
+          <p>Schemas and descriptions are hashed on discovery. When an upstream tool changes, MCPort flags it for review instead of silently changing behavior.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 3 14 9-14 9V3Z"/></svg></span>
+          <h3>Playground with real models</h3>
+          <p>Connect Anthropic, OpenAI, or Google keys per hub, then test tools and chat with models without wiring a client. Provider keys are encrypted at rest.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg></span>
+          <h3>Hashed, revocable keys</h3>
+          <p>Secrets are shown once and stored as SHA-256 hashes. Revocation is immediate. Keys are scoped to a hub, never global by accident.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4m-6.8 6 6.8 3.4"/></svg></span>
+          <h3>Teams and safe sharing</h3>
+          <p>Invite people by role. Share a whole hub or one server through a revocable read-only link that needs no account to view.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="f-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <h3>Audit logs and catalog</h3>
+          <p>Filter gateway calls, playground runs, discovery events, and errors by level and source. Browse the MCP catalog with ratings and activity counts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Security by default</p>
+        <h2>Your secrets stay <span class="accent">on your machine.</span></h2>
+        <p>MCPort is local-first infrastructure. The defaults are built for a single trusted operator on localhost, with clear boundaries when you add a team.</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div><h3>AES-256-GCM for credentials</h3><p>Server env vars, headers, OAuth tokens, and model provider keys are encrypted before storage. The API returns only key names, never values.</p></div>
+        </article>
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3"/></svg></span>
+          <div><h3>API keys stored as hashes</h3><p>Keys are shown once at creation and stored as SHA-256 hashes. Revoking a key takes effect immediately for the gateway.</p></div>
+        </article>
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.3 7 9 4.1-1.7 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><h3>Hub isolation and route checks</h3><p>Session checks guard app routes, hub-scoped records, share links, and team operations. Roles gate owner and admin actions.</p></div>
+        </article>
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <div><h3>Revocable read-only sharing</h3><p>Share links expose only the hub or server you choose, never credentials or keys. Revoke a link and it stops working.</p></div>
+        </article>
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
+          <div><h3>No telemetry, no external database</h3><p>SQLite lives in your data directory. MCPort does not phone home. Back up the whole directory to preserve accounts, secrets, and settings.</p></div>
+        </article>
+        <article class="security-card reveal">
+          <span class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></span>
+          <div><h3>Built for localhost</h3><p>If you expose MCPort on a network, put it behind HTTPS and network access controls. STDIO servers run with your user's permissions; only add commands you trust.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow">Questions, answered</p>
+        <h2>Everything you might ask <span class="accent">before you connect.</span></h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>Is MCPort a hosted service?</summary>
+          <p>No. MCPort is software you run yourself. It stores data in SQLite under <code>MCPORT_DATA_DIR</code>. There is no hosted account, no external database, and no telemetry.</p>
+        </details>
+        <details>
+          <summary>What is the difference between MCPort and an MCP server?</summary>
+          <p>An MCP server exposes tools, resources, or prompts. MCPort is a gateway that sits in front of many servers. Clients connect to MCPort once; MCPort handles authentication, policy, tool discovery, namespacing, and logging for every upstream.</p>
+        </details>
+        <details>
+          <summary>Which clients work with the gateway?</summary>
+          <p>Any client that supports Streamable HTTP MCP servers with custom headers. That includes Claude Code, Cursor, VS Code MCP support, and clients built with the MCP TypeScript SDK. Use the endpoint <code>/api/mcp</code> and an <code>Authorization: Bearer</code> header.</p>
+        </details>
+        <details>
+          <summary>How does the professional demo work on GitHub Pages?</summary>
+          <p>GitHub Pages only serves static files, so it cannot run the Next.js and SQLite backend. The buttons in this page embed any running MCPort instance in an iframe. On a self-hosted preview, the page signs in to the seeded demo workspace for you. On GitHub Pages, run MCPort locally or on your network, enter its address in the instance field above, and use the demo credentials shown in the demo section.</p>
+        </details>
+        <details>
+          <summary>Can I use MCPort with a team?</summary>
+          <p>Yes. Create a hub, invite teammates by email link, and assign owner, admin, member, or analyst roles. Owners and admins manage members, keys, and sharing. You can also send a revocable read-only link to a hub or a single server.</p>
+        </details>
+        <details>
+          <summary>Where are my secrets stored?</summary>
+          <p>Server environment variables, HTTP headers, OAuth tokens, and model provider keys are encrypted with AES-256-GCM before they reach SQLite. Set <code>MCPORT_SECRET</code> in production so the master key is not generated on disk. Back up the data directory and keep it private.</p>
+        </details>
+        <details>
+          <summary>Can I run it with Docker?</summary>
+          <p>Yes. <code>docker compose up --build</code> starts MCPort on port 3000 with a named volume for <code>/app/data</code>. Or pull a published image from <code>ghcr.io/m0-ar/mcport</code>. The same environment variables apply; set <code>APP_URL</code> to the address users will open.</p>
+        </details>
+        <details>
+          <summary>Is it really MIT licensed?</summary>
+          <p>Yes. The source is available under the MIT License. You can inspect it, modify it, self-host it, and use it commercially. Contributions are welcome.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="cta reveal">
+        <p class="eyebrow" style="justify-content:center;">Ready when you are</p>
+        <h2>Bring every MCP server <span class="accent">under one roof.</span></h2>
+        <p>Start locally in under two minutes. No account, no credit card, no telemetry. Just a gateway you control.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/M0-AR/mcport" target="_blank" rel="noopener noreferrer">Star and self-host
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/M0-AR/mcport#quick-start">Read the quickstart</a>
+        </div>
+        <p class="cta-note">MIT licensed · self-hosted · SQLite · no telemetry</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9V6h3m9 0h-3m3 3v3M6 15v3h3m9-3v3h-3M9 12h6"/></svg>
+          </span>
+          MCPort
+        </a>
+        <p>The local-first control plane for Model Context Protocol servers. Connect, control, and monitor every tool from one private gateway.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="#demo">Live demo</a>
+          <a href="#lab">3D learning lab</a>
+          <a href="#quiz">Knowledge quiz</a>
+          <a href="#learn">Beginner path</a>
+        </div>
+        <div class="footer-col">
+          <h3>Developers</h3>
+          <a href="https://github.com/M0-AR/mcport" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://github.com/M0-AR/mcport#readme" target="_blank" rel="noopener noreferrer">Documentation</a>
+          <a href="https://github.com/M0-AR/mcport/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="#architecture">Architecture</a>
+        </div>
+        <div class="footer-col">
+          <h3>Trust</h3>
+          <a href="#security">Security model</a>
+          <a href="https://github.com/M0-AR/mcport/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Report a vulnerability</a>
+          <a href="https://github.com/M0-AR/mcport/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> MCPort contributors. MIT licensed.</span>
+      <span>This page is static and works without a backend. The interactive demo needs a running MCPort instance.</span>
+    </div>
+  </div>
+</footer>
+<script>
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+  get(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch {} }
+};
+function validOrigin(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.origin;
+  } catch { return null; }
+}
+const isHttp = location.protocol === "http:" || location.protocol === "https:";
+const isPages = location.hostname.endsWith("github.io");
+const params = new URLSearchParams(location.search);
+let savedOrigin = validOrigin(store.get("mcport.demoOrigin", ""));
+let appOrigin = validOrigin(params.get("app") || "") || savedOrigin || (isHttp && !isPages ? location.origin : "http://localhost:3000");
+let sameOrigin = appOrigin === location.origin;
+const tabs = Array.from(document.querySelectorAll(".demo-tab"));
+const iframe = document.getElementById("demo-frame");
+const poster = document.getElementById("demo-poster");
+const overlay = document.getElementById("demo-overlay");
+const statusEl = document.getElementById("demo-status");
+const statusText = document.getElementById("demo-status-text");
+const urlEl = document.getElementById("demo-url");
+const originInput = document.getElementById("origin-input");
+const originNote = document.getElementById("origin-note");
+const originNoteText = document.getElementById("origin-note-text");
+const demoCaption = document.getElementById("demo-caption-text");
+const startButton = document.getElementById("demo-start");
+const launchAlt = document.getElementById("demo-launch-alt");
+const samplePaths = {
+  dashboard: { path: "/dashboard", caption: "The dashboard shows enabled servers, exposed tools, active API keys, flagged tools, and recent gateway activity." },
+  servers: { path: "/servers", caption: "Every server in the hub, whether STDIO or Streamable HTTP, with tool counts, drift status, and enable switches." },
+  playground: { path: "/playground", caption: "Call any discovered tool with editable JSON arguments and inspect the raw result, or chat with a connected model." },
+  keys: { path: "/keys", caption: "Create hub-scoped API keys. The secret is shown once, then stored as a hash; revoke at any time." },
+  sharing: { path: "/sharing", caption: "Create revocable read-only links for a hub or a single server, and manage per-server access." },
+  teams: { path: "/teams", caption: "Invite teammates to a hub as owner, admin, member, or analyst and manage pending invites." },
+  catalog: { path: "/catalog", caption: "Browse the MCP catalog, compare ratings, and add a server to a hub." },
+  logs: { path: "/logs", caption: "Filter gateway calls, playground runs, discovery events, and errors by level and source." }
+};
+let activeTab = "dashboard";
+let demoLive = false;
+let signingIn = false;
+let frameLoadId = 0;
+
+function setStatus(text, live) {
+  statusText.textContent = text;
+  statusEl.classList.toggle("live", Boolean(live));
+}
+function updateOriginUi(skipProbe) {
+  sameOrigin = appOrigin === location.origin;
+  originInput.value = appOrigin;
+  originNote.classList.toggle("ok", sameOrigin || Boolean(savedOrigin));
+  if (sameOrigin) originNoteText.textContent = "Connected to this MCPort instance";
+  else if (isPages) originNoteText.textContent = "GitHub Pages is static; demo needs a running instance";
+  else originNoteText.textContent = "Using instance " + appOrigin;
+  updateUrl();
+  if (!skipProbe && isHttp && !isPages && !savedOrigin && !params.get("app") && sameOrigin) {
+    fetch("/api/auth/get-session", { credentials: "same-origin" }).then((response) => {
+      if (response.ok && (response.headers.get("content-type") || "").includes("json")) return;
+      appOrigin = "http://localhost:3000";
+      savedOrigin = null;
+      updateOriginUi(true);
+    }).catch(() => {
+      appOrigin = "http://localhost:3000";
+      savedOrigin = null;
+      updateOriginUi(true);
+    });
+  }
+}
+function updateUrl() {
+  const path = samplePaths[activeTab].path;
+  urlEl.textContent = appOrigin + path;
+  document.getElementById("open-app-link").href = appOrigin + path;
+  demoCaption.textContent = samplePaths[activeTab].caption;
+  if (!demoLive) {
+    poster.src = "docs/assets/screens/" + activeTab + ".png";
+    poster.alt = "MCPort " + activeTab + " screen preview";
+  }
+}
+function selectTab(tabName, focus) {
+  if (!samplePaths[tabName]) return;
+  activeTab = tabName;
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.tab === tabName;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && focus) tab.focus();
+  });
+  document.getElementById("demo-panel").setAttribute("aria-labelledby", "tab-" + tabName);
+  updateUrl();
+  if (demoLive) navigateFrame(samplePaths[tabName].path);
+}
+function navigateFrame(path) {
+  const target = appOrigin + path;
+  const loadId = ++frameLoadId;
+  iframe.addEventListener("load", () => {
+    if (loadId === frameLoadId) setStatus("Live demo loaded from " + target, true);
+  }, { once: true });
+  setStatus("Loading " + target + "…", false);
+  iframe.src = target;
+}
+function openFrame(path) {
+  demoLive = true;
+  iframe.classList.add("is-live");
+  poster.classList.add("is-hidden");
+  overlay.classList.add("is-hidden");
+  navigateFrame(path);
+  document.getElementById("demo-panel").focus({ preventScroll: true });
+}
+async function startDemo() {
+  if (signingIn) return;
+  const targetPath = samplePaths[activeTab].path;
+  if (!sameOrigin) {
+    openFrame(targetPath);
+    return;
+  }
+  signingIn = true;
+  startButton.disabled = true;
+  startButton.textContent = "Signing in…";
+  setStatus("Signing in to the seeded demo workspace…", false);
+  try {
+    const response = await fetch("/api/auth/sign-in/email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ email: "owner@demo.mcport.dev", password: "DemoPass!2026" })
+    });
+    if (!response.ok) {
+      let detail = "Demo sign-in failed.";
+      try {
+        const data = await response.json();
+        if (data && data.message) detail = data.message;
+      } catch {}
+      throw new Error(detail);
+    }
+    openFrame(targetPath);
+  } catch (error) {
+    startButton.disabled = false;
+    startButton.textContent = "Start interactive demo";
+    setStatus("This instance has no seeded demo owner. Run npm run seed, or use the demo credentials in the app.", false);
+    launchAlt.textContent = (error.message || "Seeded demo workspace not found.") + " Run npm run seed, then try again.";
+  } finally {
+    signingIn = false;
+  }
+}
+function applyOrigin(value) {
+  const next = validOrigin(value);
+  if (!next) {
+    originNoteText.textContent = "Enter a full http:// or https:// address";
+    originNote.classList.remove("ok");
+    return;
+  }
+  appOrigin = next;
+  savedOrigin = next;
+  store.set("mcport.demoOrigin", next);
+  demoLive = false;
+  iframe.classList.remove("is-live");
+  iframe.removeAttribute("src");
+  poster.classList.remove("is-hidden");
+  overlay.classList.remove("is-hidden");
+  startButton.disabled = false;
+  startButton.textContent = "Start interactive demo";
+  setStatus("Preview mode. Start the demo to load the live app.", false);
+  updateOriginUi(true);
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => {
+    selectTab(tab.dataset.tab, false);
+    if (!demoLive) startDemo();
+  });
+  tab.addEventListener("keydown", (event) => {
+    let next = index;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next].dataset.tab, false);
+  });
+});
+document.getElementById("origin-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  applyOrigin(originInput.value);
+});
+document.getElementById("fullscreen-btn").addEventListener("click", () => {
+  const target = document.getElementById("demo-panel");
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (target.requestFullscreen) target.requestFullscreen().catch(() => window.open(appOrigin + samplePaths[activeTab].path, "_blank", "noopener"));
+  else window.open(appOrigin + samplePaths[activeTab].path, "_blank", "noopener");
+});
+startButton.addEventListener("click", startDemo);
+document.addEventListener("fullscreenchange", () => {
+  document.getElementById("fullscreen-btn").setAttribute("aria-label", document.fullscreenElement ? "Exit full screen demo" : "Toggle full screen demo");
+});
+window.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "mcport:navigate" && samplePaths[event.data.tab]) selectTab(event.data.tab, false);
+});
+
+const playStates = {
+  client: ["Browser or host", "The app that wants to use tools, such as Claude Code, Cursor, or your own agent."],
+  gateway: ["MCPort gateway", "The single entry point. It authenticates the key, checks policy, namespaces tools, and logs the call."],
+  server: ["MCP server", "An upstream process or endpoint that exposes capabilities, for example GitHub, Slack, or a filesystem."],
+  tool: ["Tool", "One callable action inside a server, with a JSON schema describing its arguments."],
+  key: ["API key", "A revocable credential for a client. Shown once, stored as a hash, scoped to one hub."],
+  hub: ["Hub", "A workspace boundary for servers, keys, members, sharing, and logs."],
+  log: ["Audit log", "The local history of gateway calls, discovery runs, key events, and errors."],
+  share: ["Share link", "A read-only web page for a person. It is not a gateway credential and can be revoked."],
+  oauth: ["OAuth", "How MCPort obtains and stores access tokens for protected upstream servers."],
+  scope: ["Scope", "A limit on what a key, share, or connection is allowed to reach."]
+};
+const supportNodes = new Set(["client", "server"]);
+const missions = [
+  {
+    title: "Where does a request enter?",
+    prompt: "A client wants to list repositories. It has one URL and one API key. Which node receives the request first and enforces policy?",
+    answer: "gateway",
+    hint: "Choose the node that sits in front of every server.",
+    explain: "The gateway is the single entry point. It authenticates the API key, checks which server and tool are enabled, then forwards the call to the right upstream.",
+    support: ["client", "server"],
+    options: [["server", "The MCP server", "GitHub or another upstream"], ["gateway", "The MCPort gateway", "One URL in front of every server"], ["tool", "The tool", "A single callable action"], ["log", "The audit log", "A record written after the call"]]
+  },
+  {
+    title: "How do you revoke one integration?",
+    prompt: "A contractor's automation should stop working immediately, without touching anyone else's access. Which node do you change?",
+    answer: "key",
+    hint: "Think about the credential each client sends.",
+    explain: "API keys are per client and stored as hashes. Revoking the contractor's key takes effect immediately; other keys in the hub keep working.",
+    support: ["scope"],
+    options: [["server", "Disable every server", "Shut down upstream access"], ["hub", "Delete the hub", "Remove the whole workspace"], ["key", "Revoke the API key", "One client loses access"], ["share", "Delete a share link", "Stops a read-only page"]]
+  },
+  {
+    title: "Where do teams stay separated?",
+    prompt: "Two teams need different servers, API keys, logs, and provider credentials. What keeps them apart?",
+    answer: "hub",
+    hint: "It is the workspace boundary.",
+    explain: "A hub scopes servers, keys, members, shares, provider keys, and logs. Each team gets its own hub, with role-based access inside it.",
+    support: [],
+    options: [["scope", "A scope", "A limit on a credential"], ["hub", "A hub", "A workspace boundary"], ["log", "A log filter", "Changes the visible history"], ["server", "A server name", "Only labels an upstream"]]
+  },
+  {
+    title: "A call fails at 2 a.m. Where do you look?",
+    prompt: "A client reports that a tool call failed. You want the level, source, event, duration, and message. Which node is that?",
+    answer: "log",
+    hint: "MCPort records every gateway call and error locally.",
+    explain: "The audit log stores gateway calls, playground calls, discovery runs, key events, and server changes. Filter by level or source to find the failure.",
+    support: ["server"],
+    options: [["share", "Share links", "Read-only pages"], ["oauth", "OAuth settings", "Upstream tokens"], ["log", "Audit logs", "Local call history"], ["gateway", "The gateway source", "Routing configuration"]]
+  },
+  {
+    title: "How can a contractor view without calling tools?",
+    prompt: "An external reviewer needs to see one server's configuration and tool list, but must not be able to call anything. What do you use?",
+    answer: "share",
+    hint: "It is a page, not a credential.",
+    explain: "A share link is a revocable read-only web page for a hub or a single server. It is not an API key and cannot invoke tools.",
+    support: ["scope"],
+    options: [["key", "An API key", "Would allow gateway calls"], ["share", "A read-only share link", "A page they can view"], ["tool", "Export a tool", "Only copies a schema"], ["hub", "Invite them as owner", "Too much access"]]
+  },
+  {
+    title: "What does the client actually call?",
+    prompt: "A client wants to list GitHub issues. After it connects to the gateway, what capability does it see and invoke?",
+    answer: "tool",
+    hint: "The gateway exposes these individually, namespaced by server.",
+    explain: "A tool is one callable action exposed by a server, with a JSON schema. MCPort namespaces it, for example github__list_issues, and returns it from tools/list only when both server and tool are enabled.",
+    support: ["server", "oauth"],
+    options: [["hub", "A hub", "The workspace boundary"], ["scope", "A scope", "The permission limit"], ["tool", "A tool", "A callable action with a schema"], ["log", "A log entry", "The record of the call"]]
+  }
+];
+const learned = new Set();
+const support = new Set(["client", "server"]);
+let missionIndex = 0;
+let voiceOn = false;
+const missionTitle = document.getElementById("mission-title");
+const missionPrompt = document.getElementById("mission-prompt");
+const missionOptions = document.getElementById("mission-options");
+const missionFeedback = document.getElementById("mission-feedback");
+const missionNext = document.getElementById("mission-next");
+const missionProgress = document.getElementById("mission-progress");
+const missionScore = document.getElementById("mission-score");
+const missionLabel = document.getElementById("mission-label");
+const missionHint = document.getElementById("mission-hint");
+const missionComplete = document.getElementById("mission-complete");
+const missionChip = document.getElementById("lab-chip");
+const labStatus = document.getElementById("lab-status");
+const nodeReadout = document.getElementById("node-readout");
+const voiceToggle = document.getElementById("voice-toggle");
+const voiceLabel = document.getElementById("voice-label");
+function speak(text) {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 1.02;
+  utterance.pitch = 1;
+  window.speechSynthesis.speak(utterance);
+}
+function syncLab() {
+  window.__mcportLab = { learned: Array.from(learned), support: Array.from(support) };
+  if (window.mcportLabSync) window.mcportLabSync(window.__mcportLab);
+  document.querySelectorAll("[data-node]").forEach((el) => {
+    el.classList.toggle("on", learned.has(el.dataset.node) || support.has(el.dataset.node));
+  });
+}
+function setReadout(id, prefix) {
+  const info = playStates[id];
+  if (!info) return;
+  nodeReadout.replaceChildren();
+  const strong = document.createElement("strong");
+  strong.textContent = (prefix ? prefix + ": " : "") + info[0];
+  nodeReadout.append(strong, document.createTextNode(info[1]));
+}
+function renderMission() {
+  const mission = missions[missionIndex];
+  missionTitle.textContent = mission.title;
+  missionPrompt.textContent = mission.prompt;
+  missionHint.textContent = mission.hint;
+  missionFeedback.textContent = "";
+  missionFeedback.className = "feedback";
+  missionNext.disabled = true;
+  missionNext.textContent = learned.size === missions.length ? "Go to quiz" : missionIndex === missions.length - 1 ? "Finish lab" : "Next mission";
+  missionLabel.textContent = "Mission " + (missionIndex + 1) + " of " + missions.length;
+  missionChip.textContent = "Mission " + (missionIndex + 1) + " of " + missions.length;
+  missionScore.textContent = learned.size + " / 6 learned";
+  missionProgress.style.width = (learned.size / missions.length * 100) + "%";
+  missionComplete.classList.toggle("show", learned.size === missions.length);
+  missionOptions.replaceChildren();
+  mission.options.forEach(([id, label, desc], index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "option";
+    button.dataset.option = id;
+    const key = document.createElement("span");
+    key.className = "key";
+    key.textContent = String.fromCharCode(65 + index);
+    const text = document.createElement("span");
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+    const small = document.createElement("small");
+    small.textContent = desc;
+    text.append(strong, small);
+    button.append(key, text);
+    button.addEventListener("click", () => answerMission(button, id));
+    missionOptions.append(button);
+  });
+  setReadout(mission.answer === "gateway" ? "gateway" : mission.answer, "Focus");
+}
+function answerMission(button, id) {
+  const mission = missions[missionIndex];
+  if (missionNext.disabled === false) return;
+  if (id === mission.answer) {
+    learned.add(id);
+    mission.support.forEach((item) => support.add(item));
+    button.classList.add("is-correct");
+    Array.from(missionOptions.children).forEach((child) => { child.disabled = true; });
+    missionFeedback.className = "feedback";
+    missionFeedback.replaceChildren();
+    const strong = document.createElement("strong");
+    strong.textContent = "Correct. ";
+    missionFeedback.append(strong, document.createTextNode(mission.explain));
+    missionNext.disabled = false;
+    missionNext.textContent = learned.size === missions.length ? "Go to quiz" : missionIndex === missions.length - 1 ? "Finish lab" : "Next mission";
+    missionScore.textContent = learned.size + " / 6 learned";
+    missionProgress.style.width = (learned.size / missions.length * 100) + "%";
+    missionComplete.classList.toggle("show", learned.size === missions.length);
+    labStatus.textContent = "Correct. " + mission.explain;
+    setReadout(id, "Learned");
+    speak(learned.size === missions.length ? "Network complete. " + mission.explain : mission.explain);
+    syncLab();
+  } else {
+    button.classList.add("is-wrong");
+    missionFeedback.className = "feedback is-wrong";
+    missionFeedback.textContent = "Not this node. " + mission.hint;
+    labStatus.textContent = "Not this node. " + mission.hint;
+  }
+}
+missionNext.addEventListener("click", () => {
+  if (learned.size === missions.length) {
+    document.getElementById("quiz").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    return;
+  }
+  missionIndex = Math.min(missionIndex + 1, missions.length - 1);
+  renderMission();
+});
+document.getElementById("mission-reset").addEventListener("click", () => {
+  learned.clear();
+  support.clear();
+  support.add("client");
+  support.add("server");
+  missionIndex = 0;
+  window.speechSynthesis?.cancel();
+  renderMission();
+  syncLab();
+  labStatus.textContent = "Lab reset. Mission one is ready.";
+});
+voiceToggle.addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) {
+    voiceLabel.textContent = "Voice unavailable";
+    voiceToggle.disabled = true;
+    return;
+  }
+  voiceOn = !voiceOn;
+  voiceToggle.setAttribute("aria-pressed", String(voiceOn));
+  voiceLabel.textContent = voiceOn ? "Voice on" : "Voice off";
+  if (voiceOn) speak("Voice narration on. " + missions[missionIndex].hint);
+  else window.speechSynthesis.cancel();
+});
+window.addEventListener("lab:node", (event) => {
+  if (event.detail && playStates[event.detail.id]) setReadout(event.detail.id, learned.has(event.detail.id) ? "Learned" : "Explore");
+});
+
+const quizQuestions = [
+  { q: "What problem does MCP solve?", options: ["Connects AI hosts to tools and data through one open protocol", "Replaces SQLite with a cloud database", "Encrypts every file on your laptop", "Hosts public websites"], answer: 0, explain: "MCP is an open standard for exposing tools, resources, and prompts to AI hosts. It removes one-off integrations between each host and each capability." },
+  { q: "In the MCP call path, what is the host?", options: ["A remote GitHub server", "The app the user runs, such as Claude Code or Cursor", "A database table", "The network cable"], answer: 1, explain: "The host is the application the user interacts with. It contains an MCP client that connects to servers through the protocol." },
+  { q: "What does MCPort's gateway do?", options: ["Stores model weights", "Gives every client one endpoint with auth, policy, discovery, and logs", "Replaces TLS certificates", "Runs only local STDIO servers"], answer:1, explain: "The gateway sits in front of many MCP servers. Clients connect once; MCPort enforces rules and records calls." },
+  { q: "Why are exposed tools namespaced as server__tool?", options: ["To make names longer", "So tools with the same name from different servers never collide", "To hide tools from logs", "To bypass API keys"], answer: 1, explain: "Namespacing keeps every upstream tool unambiguous, such as github__list_issues and linear__list_issues." },
+  { q: "Which transport runs a local command as a child process?", options: ["Streamable HTTP", "STDIO", "WebSocket", "gRPC"], answer: 1, explain: "STDIO servers are spawned locally and talk over stdin and stdout. Remote endpoints use Streamable HTTP." },
+  { q: "What happens when upstream discovery detects drift?", options: ["The tool is silently changed", "The tool is flagged for review until acknowledged", "The entire hub is deleted", "The API key is rotated"], answer: 1, explain: "MCPort hashes each tool's schema and description. A change flags the tool so a human can review it rather than letting behavior shift silently." },
+  { q: "How is an MCPort API key stored?", options: ["As plain text in SQLite", "As AES-256-GCM ciphertext only", "As a SHA-256 hash, shown once at creation", "In a browser cookie"], answer: 2, explain: "The secret is shown once to the creator and only a hash is stored. Revoking the key takes effect immediately." },
+  { q: "What is a hub?", options: ["A workspace boundary for servers, keys, members, shares, and logs", "A type of OAuth token", "A model provider", "A network switch"], answer: 0, explain: "Hubs keep projects and teams separate. Each hub owns its servers, API keys, provider keys, members, sharing, and logs." },
+  { q: "What can a read-only share link do?", options: ["Call every enabled tool", "Create new API keys", "Let someone view a hub or server page without invoking tools", "Change team roles"], answer: 2, explain: "A share link is a revocable read-only web page, not a gateway credential. It cannot call tools." },
+  { q: "Which is the safest default for a new client integration?", options: ["Use one shared owner key for every client", "Give each client its own scoped key and enable only tools it needs", "Disable all logs to reduce noise", "Store the master secret in the browser"], answer: 1, explain: "Least privilege means one revocable key per client or environment and only the tools that client genuinely needs." }
+];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+const quizQuestion = document.getElementById("quiz-question");
+const quizOptionsEl = document.getElementById("quiz-options");
+const quizExplain = document.getElementById("quiz-explain");
+const quizNext = document.getElementById("quiz-next");
+const quizCounter = document.getElementById("quiz-counter");
+const quizScoreEl = document.getElementById("quiz-score");
+const quizProgress = document.getElementById("quiz-progress");
+const quizBody = document.getElementById("quiz-body");
+const quizResult = document.getElementById("quiz-result");
+function renderQuiz() {
+  const item = quizQuestions[quizIndex];
+  quizAnswered = false;
+  quizBody.hidden = false;
+  quizResult.hidden = true;
+  quizCounter.textContent = "Question " + (quizIndex + 1) + " of " + quizQuestions.length;
+  quizScoreEl.textContent = "Score " + quizScore;
+  quizProgress.style.width = (quizIndex / quizQuestions.length * 100) + "%";
+  quizQuestion.textContent = item.q;
+  quizExplain.className = "quiz-explain";
+  quizExplain.textContent = "";
+  quizNext.disabled = true;
+  quizNext.textContent = quizIndex === quizQuestions.length - 1 ? "See results" : "Next question";
+  document.getElementById("quiz-hint").textContent = "Pick the best answer.";
+  quizOptionsEl.replaceChildren();
+  item.options.forEach((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = String.fromCharCode(65 + index) + ". " + label;
+    button.addEventListener("click", () => answerQuiz(index));
+    quizOptionsEl.append(button);
+  });
+}
+function answerQuiz(index) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const item = quizQuestions[quizIndex];
+  const buttons = Array.from(quizOptionsEl.children);
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if (i === item.answer) button.classList.add("is-correct");
+    if (i === index && i !== item.answer) button.classList.add("is-wrong");
+  });
+  if (index === item.answer) {
+    quizScore += 1;
+    quizScoreEl.textContent = "Score " + quizScore;
+    quizExplain.innerHTML = "<strong>Correct.</strong> " + item.explain;
+  } else {
+    quizExplain.innerHTML = "<strong>Not quite.</strong> " + item.explain;
+  }
+  quizExplain.classList.add("show");
+  quizNext.disabled = false;
+  quizProgress.style.width = ((quizIndex + 1) / quizQuestions.length * 100) + "%";
+}
+function showQuizResult() {
+  quizBody.hidden = true;
+  quizResult.hidden = false;
+  document.getElementById("quiz-final-score").textContent = quizScore + "/" + quizQuestions.length;
+  const percent = Math.round(quizScore / quizQuestions.length * 100);
+  const title = document.getElementById("quiz-final-title");
+  const copy = document.getElementById("quiz-final-copy");
+  if (percent >= 90) {
+    title.textContent = "Gateway architect.";
+    copy.textContent = "You can explain the full request path, access model, and security boundaries without notes. Revisit the lab any time to keep the map fresh.";
+  } else if (percent >= 70) {
+    title.textContent = "Production ready.";
+    copy.textContent = "Strong understanding. Skim modules four and five again if you want the access-control and hub boundaries to feel automatic.";
+  } else {
+    title.textContent = "Solid start.";
+    copy.textContent = "The explanations above are the lesson. Read the beginner path, run the 3D lab again, then retake this quiz.";
+  }
+  quizScoreEl.textContent = "Final " + quizScore;
+}
+quizNext.addEventListener("click", () => {
+  if (quizIndex === quizQuestions.length - 1) showQuizResult();
+  else { quizIndex += 1; renderQuiz(); }
+});
+document.getElementById("quiz-restart").addEventListener("click", () => {
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+});
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const target = document.querySelector(button.dataset.copy);
+    if (!target) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(target.innerText);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Select text";
+    }
+    setTimeout(() => { button.textContent = original; }, 1600);
+  });
+});
+const revealItems = document.querySelectorAll(".reveal");
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealItems.forEach((item) => item.classList.add("in"));
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  revealItems.forEach((item) => observer.observe(item));
+}
+document.getElementById("year").textContent = String(new Date().getFullYear());
+updateOriginUi(false);
+renderMission();
+syncLab();
+renderQuiz();
+</script>
+<script type="module">
+const heroCanvas = document.getElementById("hero-canvas");
+const labCanvas = document.getElementById("lab-canvas");
+const labVisual = document.getElementById("lab-visual");
+const heroVisual = document.querySelector(".hero-visual");
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let THREE = await import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js").catch(() => {
+  labVisual.classList.add("no-webgl");
+  return null;
+});
+if (THREE) {
+function makeGlow() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 128;
+  const context = canvas.getContext("2d");
+  const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gradient.addColorStop(0, "rgba(255,255,255,0.95)");
+  gradient.addColorStop(0.25, "rgba(110,231,183,0.55)");
+  gradient.addColorStop(1, "rgba(52,211,153,0)");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(canvas);
+}
+function makeLabel(text, color) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 128;
+  const context = canvas.getContext("2d");
+  context.clearRect(0, 0, 512, 128);
+  context.font = "700 45px ui-sans-serif, system-ui, sans-serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillStyle = "rgba(5,8,8,0.72)";
+  const width = context.measureText(text).width + 42;
+  context.beginPath();
+  context.roundRect((512 - width) / 2, 28, width, 72, 24);
+  context.fill();
+  context.strokeStyle = color;
+  context.globalAlpha = 0.35;
+  context.lineWidth = 2;
+  context.stroke();
+  context.globalAlpha = 1;
+  context.fillStyle = color;
+  context.fillText(text, 256, 66);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false, depthWrite: false });
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(2.25, 0.56, 1);
+  sprite.renderOrder = 20;
+  return sprite;
+}
+function setupRenderer(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setClearColor(0x000000, 0);
+  return renderer;
+}
+function makeStars(count, radius) {
+  const positions = new Float32Array(count * 3);
+  for (let i = 0; i < count; i += 1) {
+    const r = radius * (0.35 + Math.random() * 0.65);
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+    positions[i * 3 + 2] = r * Math.cos(phi) * 0.55;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({ color: 0x6ee7b7, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false });
+  return new THREE.Points(geometry, material);
+}
+
+let heroRenderer;
+try {
+  heroRenderer = setupRenderer(heroCanvas);
+} catch {
+  heroVisual.classList.add("has-webgl");
+  heroCanvas.classList.remove("is-ready");
+}
+if (heroRenderer) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+  camera.position.set(0, 0.05, 8);
+  const group = new THREE.Group();
+  scene.add(group);
+  scene.add(new THREE.AmbientLight(0xd1fae5, 1.15));
+  const point = new THREE.PointLight(0x34d399, 35, 12);
+  point.position.set(1.5, 2.5, 4);
+  scene.add(point);
+  const cyanLight = new THREE.PointLight(0x22d3ee, 18, 12);
+  cyanLight.position.set(-3, -2, 3);
+  scene.add(cyanLight);
+  const glowTexture = makeGlow();
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.64, 2), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 1.4, roughness: 0.26, metalness: 0.45 }));
+  core.position.set(0, 0, 0);
+  group.add(core);
+  const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 1), new THREE.MeshBasicMaterial({ color: 0x6ee7b7, wireframe: true, transparent: true, opacity: 0.22 }));
+  group.add(wire);
+  const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, color: 0x34d399, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
+  coreGlow.scale.set(3.2, 3.2, 1);
+  group.add(coreGlow);
+  const coreLabel = makeLabel("MCPort Gateway", "#a7f3d0");
+  coreLabel.position.set(0, -1.05, 0.2);
+  group.add(coreLabel);
+  const nodeDefs = [
+    { label: "GitHub", color: 0xa7f3d0, angle: 90 },
+    { label: "Slack", color: 0x67e8f9, angle: 30 },
+    { label: "Postgres", color: 0x93c5fd, angle: -30 },
+    { label: "Linear", color: 0xa7f3d0, angle: -90 },
+    { label: "Filesystem", color: 0xfcd34d, angle: -150 },
+    { label: "Playwright", color: 0xf0abfc, angle: 150 }
+  ];
+  const satellites = [];
+  const particles = makeStars(120, 6);
+  group.add(particles);
+  nodeDefs.forEach((def, index) => {
+    const radians = def.angle * Math.PI / 180;
+    const x = Math.cos(radians) * 2.35;
+    const y = Math.sin(radians) * 1.62;
+    const z = index % 2 === 0 ? 0.25 : -0.25;
+    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: def.color, emissive: def.color, emissiveIntensity: 0.42, roughness: 0.3, metalness: 0.35 }));
+    mesh.position.set(x, y, z);
+    group.add(mesh);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, color: def.color, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.position.copy(mesh.position);
+    halo.scale.set(1.35, 1.35, 1);
+    group.add(halo);
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), mesh.position.clone()]), new THREE.LineBasicMaterial({ color: def.color, transparent: true, opacity: 0.26 }));
+    group.add(line);
+    const label = makeLabel(def.label, "#d1fae5");
+    label.scale.set(1.35, 0.34, 1);
+    label.position.copy(mesh.position).add(new THREE.Vector3(0, 0.43, 0));
+    group.add(label);
+    satellites.push({ mesh, halo, line, label, base: mesh.position.clone(), offset: index * 0.9 });
+  });
+  const resize = () => {
+    const rect = heroCanvas.getBoundingClientRect();
+    heroRenderer.setSize(rect.width, rect.height, false);
+    camera.aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(heroCanvas);
+  resize();
+  let visible = true;
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(heroVisual);
+  let pointerX = 0;
+  let pointerY = 0;
+  heroVisual.addEventListener("pointermove", (event) => {
+    const rect = heroVisual.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / rect.width - 0.5;
+    pointerY = (event.clientY - rect.top) / rect.height - 0.5;
+  });
+  const clock = new THREE.Clock();
+  heroRenderer.setAnimationLoop(() => {
+    if (!visible) return;
+    const t = clock.getElapsedTime();
+    if (!motion) {
+      group.rotation.y = Math.sin(t * 0.22) * 0.16;
+      group.rotation.x = Math.sin(t * 0.17) * 0.07;
+      core.rotation.y = t * 0.25;
+      wire.rotation.y = -t * 0.18;
+      wire.rotation.x = t * 0.12;
+      satellites.forEach((sat) => {
+        sat.mesh.position.y = sat.base.y + Math.sin(t * 0.9 + sat.offset) * 0.08;
+        sat.mesh.rotation.y = t * 0.45 + sat.offset;
+        sat.mesh.rotation.x = t * 0.3;
+        sat.halo.position.y = sat.mesh.position.y;
+        sat.halo.material.opacity = 0.32 + Math.sin(t * 1.3 + sat.offset) * 0.1;
+        sat.line.geometry.setFromPoints([new THREE.Vector3(0, 0, 0), sat.mesh.position]);
+        sat.label.position.y = sat.mesh.position.y + 0.43;
+      });
+      coreGlow.material.opacity = 0.68 + Math.sin(t * 1.4) * 0.08;
+    }
+    camera.position.x = pointerX * 0.3;
+    camera.position.y = 0.05 - pointerY * 0.18;
+    camera.lookAt(0, 0, 0);
+    heroRenderer.render(scene, camera);
+  });
+  requestAnimationFrame(() => heroCanvas.classList.add("is-ready"));
+  heroVisual.classList.add("has-webgl");
+}
+
+let labRenderer;
+try {
+  labRenderer = setupRenderer(labCanvas);
+} catch {
+  labVisual.classList.add("no-webgl");
+}
+if (labRenderer) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
+  camera.position.set(0, 0.05, 9);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.AmbientLight(0xd1fae5, 1.3));
+  const lightA = new THREE.PointLight(0x34d399, 28, 14);
+  lightA.position.set(-2, 3, 4);
+  scene.add(lightA);
+  const lightB = new THREE.PointLight(0x22d3ee, 16, 14);
+  lightB.position.set(2, -3, 3);
+  scene.add(lightB);
+  const group = new THREE.Group();
+  scene.add(group);
+  group.add(makeStars(140, 5.5));
+  const glowTexture = makeGlow();
+  const nodeDefs = [
+    { id: "gateway", label: "Gateway", pos: [0, 0.25, 0.1], radius: 0.4 },
+    { id: "client", label: "Client", pos: [-2.3, 1.35, 0.25], radius: 0.23 },
+    { id: "server", label: "Server", pos: [2.25, 1.35, 0.1], radius: 0.23 },
+    { id: "tool", label: "Tool", pos: [2.4, -0.65, 0.35], radius: 0.23 },
+    { id: "key", label: "API Key", pos: [-2.45, -0.55, 0.35], radius: 0.23 },
+    { id: "hub", label: "Hub", pos: [-0.15, -1.58, 0.2], radius: 0.23 },
+    { id: "log", label: "Log", pos: [0.05, 2.12, 0.1], radius: 0.23 },
+    { id: "share", label: "Share", pos: [-2.4, 0.5, -0.2], radius: 0.2 },
+    { id: "oauth", label: "OAuth", pos: [-1.2, 2.1, -0.25], radius: 0.2 },
+    { id: "scope", label: "Scope", pos: [1.12, -1.58, -0.2], radius: 0.2 }
+  ];
+  const edges = [
+    ["client", "gateway"], ["gateway", "server"], ["server", "tool"], ["gateway", "key"],
+    ["key", "hub"], ["gateway", "log"], ["gateway", "share"], ["share", "hub"],
+    ["gateway", "oauth"], ["oauth", "server"], ["gateway", "scope"], ["scope", "tool"],
+    ["hub", "log"], ["key", "scope"]
+  ];
+  const nodes = new Map();
+  nodeDefs.forEach((def) => {
+    const material = new THREE.MeshStandardMaterial({ color: 0x33413c, emissive: 0x0b1512, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.4 });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(def.radius, 28, 20), material);
+    mesh.position.set(def.pos[0], def.pos[1], def.pos[2]);
+    mesh.userData.id = def.id;
+    group.add(mesh);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, color: 0x33413c, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.position.copy(mesh.position);
+    const size = def.radius * 6.2;
+    halo.scale.set(size, size, 1);
+    group.add(halo);
+    const label = makeLabel(def.label, "#9aa8a2");
+    label.scale.set(def.id === "gateway" ? 2.0 : 1.55, def.id === "gateway" ? 0.5 : 0.39, 1);
+    label.position.copy(mesh.position).add(new THREE.Vector3(0, -def.radius - 0.34, 0.1));
+    group.add(label);
+    nodes.set(def.id, { ...def, mesh, halo, label, state: def.id === "gateway" ? "idle" : def.id === "client" || def.id === "server" ? "support" : "idle", pulse: 0, basePos: mesh.position.clone() });
+  });
+  const edgeMeshes = edges.map(([from, to]) => {
+    const a = nodes.get(from).basePos;
+    const b = nodes.get(to).basePos;
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.14 }));
+    group.add(line);
+    return { from, to, line };
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.012, 8, 64), new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.24 }));
+  ring.position.copy(nodes.get("gateway").basePos);
+  ring.rotation.x = Math.PI / 2.5;
+  group.add(ring);
+  const ringTwo = ring.clone();
+  ringTwo.scale.set(1.28, 1.28, 1);
+  ringTwo.rotation.x = Math.PI / 2;
+  ringTwo.rotation.z = 0.5;
+  group.add(ringTwo);
+  const labels = { learned: "#6ee7b7", support: "#67e8f9", idle: "#7d8a85" };
+  function applyState(data) {
+    const learned = new Set(data.learned || []);
+    const support = new Set(data.support || ["client", "server"]);
+    nodes.forEach((node, id) => {
+      const next = learned.has(id) ? "learned" : support.has(id) ? "support" : "idle";
+      if (node.state !== next) node.pulse = 1;
+      node.state = next;
+      node.label.material.color.set(learned.has(id) ? "#a7f3d0" : support.has(id) ? "#a5f3fc" : "#737f7a");
+    });
+    edgeMeshes.forEach((edge) => {
+      const from = nodes.get(edge.from).state;
+      const to = nodes.get(edge.to).state;
+      const active = from !== "idle" && to !== "idle";
+      const learned = from === "learned" || to === "learned";
+      edge.line.material.opacity = active ? (learned ? 0.5 : 0.32) : 0.12;
+      edge.line.material.color.setHex(learned ? 0x34d399 : 0x22d3ee);
+    });
+    ring.material.opacity = learned.size > 0 ? 0.42 : 0.2;
+  }
+  window.mcportLabSync = applyState;
+  applyState(window.__mcportLab || { learned: [], support: ["client", "server"] });
+  const ray = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  function pick(event) {
+    const rect = labCanvas.getBoundingClientRect();
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    ray.setFromCamera(pointer, camera);
+    const hits = ray.intersectObjects(Array.from(nodes.values()).map((node) => node.mesh));
+    if (hits.length) window.dispatchEvent(new CustomEvent("lab:node", { detail: { id: hits[0].object.userData.id } }));
+  }
+  labCanvas.addEventListener("pointerdown", pick);
+  labCanvas.addEventListener("pointermove", (event) => {
+    const rect = labCanvas.getBoundingClientRect();
+    const nextX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    const nextY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    if (Math.abs(nextX - pointer.x) < 0.02 && Math.abs(nextY - pointer.y) < 0.02) return;
+    pointer.x = nextX;
+    pointer.y = nextY;
+    ray.setFromCamera(pointer, camera);
+    labCanvas.style.cursor = ray.intersectObjects(Array.from(nodes.values()).map((node) => node.mesh)).length ? "pointer" : "default";
+  });
+  const resize = () => {
+    const rect = labCanvas.getBoundingClientRect();
+    labRenderer.setSize(rect.width, rect.height, false);
+    const narrow = rect.width < 520;
+    camera.aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
+    camera.fov = narrow ? 52 : 42;
+    camera.position.z = Math.max(narrow ? 9.2 : 9, 3.55 / (Math.tan((camera.fov * Math.PI) / 360) * camera.aspect));
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(labCanvas);
+  resize();
+  let visible = true;
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(labVisual);
+  const colors = { learned: new THREE.Color(0x34d399), support: new THREE.Color(0x22d3ee), idle: new THREE.Color(0x33413c) };
+  const emissive = { learned: new THREE.Color(0x34d399), support: new THREE.Color(0x0e7490), idle: new THREE.Color(0x0b1512) };
+  const clock = new THREE.Clock();
+  labRenderer.setAnimationLoop(() => {
+    if (!visible) return;
+    const t = clock.getElapsedTime();
+    if (!motion) {
+      group.rotation.y = Math.sin(t * 0.2) * 0.055;
+      group.rotation.x = Math.sin(t * 0.16) * 0.03;
+      ring.rotation.z = t * 0.18;
+      ringTwo.rotation.z = -t * 0.12;
+    }
+    nodes.forEach((node, id) => {
+      node.mesh.material.color.lerp(colors[node.state], 0.08);
+      node.mesh.material.emissive.lerp(emissive[node.state], 0.08);
+      const intensity = node.state === "learned" ? 1.25 : node.state === "support" ? 0.55 : 0.25;
+      node.mesh.material.emissiveIntensity += (intensity - node.mesh.material.emissiveIntensity) * 0.08;
+      node.halo.material.color.copy(colors[node.state]);
+      node.halo.material.opacity += ((node.state === "learned" ? 0.72 : node.state === "support" ? 0.38 : 0.12) - node.halo.material.opacity) * 0.08;
+      if (node.pulse > 0.001) node.pulse *= 0.9;
+      const bob = node.state === "learned" && !motion ? Math.sin(t * 1.6 + node.basePos.x) * 0.045 : 0;
+      node.mesh.position.y = node.basePos.y + bob;
+      node.halo.position.y = node.mesh.position.y;
+      node.label.position.y = node.basePos.y + bob - node.radius - 0.34;
+      const scale = 1 + node.pulse * 0.22;
+      node.mesh.scale.setScalar(scale);
+      node.halo.scale.setScalar((node.radius * 6.2) * (1 + node.pulse * 0.18));
+    });
+    labRenderer.render(scene, camera);
+  });
+  requestAnimationFrame(() => labCanvas.classList.add("is-ready"));
+}
+}
+</script>
+</body>
+</html>

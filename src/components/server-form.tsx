@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { Loader2, X, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { apiFetch } from "@/lib/client";
@@ -49,6 +49,7 @@ export function ServerForm({
   const router = useRouter();
   const editing = Boolean(server);
   const [name, setName] = useState(server?.name ?? "");
+  const [description, setDescription] = useState(server?.description ?? "");
   const [transport, setTransport] = useState<TransportKind>(
     server?.transport ?? "stdio",
   );
@@ -60,16 +61,61 @@ export function ServerForm({
   const [clearSecrets, setClearSecrets] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<{
+    ok: boolean;
+    tools: number;
+    error?: string;
+  } | null>(null);
 
   const existingEnvKeys = server?.envKeys ?? [];
   const existingHeaderKeys = server?.headerKeys ?? [];
+
+  async function testConnection() {
+    setError(null);
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const payload: Record<string, unknown> = { transport };
+      if (transport === "stdio") {
+        payload.command = command.trim();
+        payload.args = parseArgs(argsText);
+        const env = parseKeyValues(envText, "Environment variables", "=");
+        if (Object.keys(env).length > 0) payload.env = env;
+      } else {
+        payload.url = url.trim();
+        const headers = parseKeyValues(headersText, "Headers", ":");
+        if (Object.keys(headers).length > 0) payload.headers = headers;
+      }
+      const result = await apiFetch<{
+        ok: boolean;
+        tools: number;
+        error?: string;
+      }>("/api/servers/test", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      setTestResult(result);
+    } catch (caught) {
+      setTestResult({
+        ok: false,
+        tools: 0,
+        error: caught instanceof Error ? caught.message : "Test failed",
+      });
+    } finally {
+      setTesting(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
     setSubmitting(true);
     try {
-      const payload: Record<string, unknown> = { name: name.trim() };
+      const payload: Record<string, unknown> = {
+        name: name.trim(),
+        description: description.trim(),
+      };
       if (transport === "stdio") {
         payload.command = command.trim();
         payload.args = parseArgs(argsText);
@@ -110,19 +156,45 @@ export function ServerForm({
   return (
     <form onSubmit={handleSubmit} className={`${surfaceClass} p-5`}>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-zinc-100">
-          {editing ? `Edit ${server?.name}` : "Add MCP server"}
-        </h2>
-        {editing ? (
-          <span className="font-mono text-xs text-zinc-500">
-            transport: {server?.transport}
-          </span>
+        <div className="flex items-center gap-3">
+          <h2 className="text-base font-semibold text-zinc-100">
+            {editing ? `Edit ${server?.name}` : "Add MCP server"}
+          </h2>
+          {editing ? (
+            <span className="font-mono text-xs text-zinc-500">
+              transport: {server?.transport}
+            </span>
+          ) : null}
+        </div>
+        {onCancel ? (
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Close"
+            className="rounded p-1 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200"
+          >
+            <X className="h-4 w-4" />
+          </button>
         ) : null}
       </div>
 
       {error ? (
         <div className="mb-4 rounded-lg border border-red-900/70 bg-red-950/40 px-3 py-2 text-sm text-red-200">
           {error}
+        </div>
+      ) : null}
+
+      {testResult ? (
+        <div
+          className={
+            testResult.ok
+              ? "mb-4 rounded-lg border border-emerald-900/70 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-200"
+              : "mb-4 rounded-lg border border-red-900/70 bg-red-950/40 px-3 py-2 text-sm text-red-200"
+          }
+        >
+          {testResult.ok
+            ? `Connection succeeded. Found ${testResult.tools} ${testResult.tools === 1 ? "tool" : "tools"}.`
+            : `Connection failed: ${testResult.error ?? "unknown error"}`}
         </div>
       ) : null}
 
@@ -139,6 +211,21 @@ export function ServerForm({
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="filesystem"
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="server-description" className={labelClass}>
+            Description
+          </label>
+          <input
+            id="server-description"
+            type="text"
+            maxLength={500}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            placeholder="(Optional) Brief description of the server's purpose"
             className={inputClass}
           />
         </div>
@@ -292,6 +379,21 @@ export function ServerForm({
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {editing ? "Save changes" : "Add server"}
         </button>
+        {!editing ? (
+          <button
+            type="button"
+            onClick={testConnection}
+            disabled={testing || submitting}
+            className={btn.secondary}
+          >
+            {testing ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Zap className="h-4 w-4" />
+            )}
+            Test connection
+          </button>
+        ) : null}
         {onCancel ? (
           <button
             type="button"

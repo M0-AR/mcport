@@ -25,7 +25,13 @@ function exampleText(tool: PlaygroundTool | null): string {
   return JSON.stringify(buildExampleArgs(tool?.inputSchema), null, 2);
 }
 
-export function PlaygroundClient({ tools }: { tools: PlaygroundTool[] }) {
+export function PlaygroundClient({
+  tools,
+  embedded = false,
+}: {
+  tools: PlaygroundTool[];
+  embedded?: boolean;
+}) {
   const firstTool = tools[0] ?? null;
   const [selectedId, setSelectedId] = useState<string | null>(
     firstTool?.id ?? null,
@@ -102,10 +108,12 @@ export function PlaygroundClient({ tools }: { tools: PlaygroundTool[] }) {
 
   return (
     <div>
-      <PageHeader
-        title="Playground"
-        description="Call any discovered tool with JSON arguments and inspect the raw result. Calls are logged with source playground."
-      />
+      {embedded ? null : (
+        <PageHeader
+          title="Playground"
+          description="Call any discovered tool with JSON arguments and inspect the raw result. Calls are logged with source playground."
+        />
+      )}
 
       {tools.length === 0 ? (
         <EmptyState

@@ -14,6 +14,14 @@ export class UnauthorizedError extends Error {
   }
 }
 
+export class ForbiddenError extends Error {
+  status = 403;
+  constructor(message = "You do not have permission to do that") {
+    super(message);
+    this.name = "ForbiddenError";
+  }
+}
+
 export class NotFoundError extends Error {
   status = 404;
   constructor(message = "Not found") {

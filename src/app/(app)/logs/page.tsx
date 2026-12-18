@@ -1,5 +1,6 @@
 import { LogsClient } from "@/components/logs-client";
-import { getOrCreateHub } from "@/lib/hubs";
+import { accessibleServerIds } from "@/lib/access";
+import { getActiveHub } from "@/lib/hubs";
 import { listLogs } from "@/lib/logs";
 import { requireUser } from "@/lib/session";
 
@@ -19,7 +20,7 @@ export default async function LogsPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const user = await requireUser();
-  const hub = getOrCreateHub(user.id);
+  const hub = await getActiveHub(user.id);
   const params = await searchParams;
   const rawLevel = single(params.level);
   const rawSource = single(params.source);
@@ -29,6 +30,7 @@ export default async function LogsPage({
     level: level || undefined,
     source: source || undefined,
     limit: 200,
+    serverIds: accessibleServerIds(user.id, hub),
   });
   return <LogsClient logs={logs} level={level} source={source} />;
 }

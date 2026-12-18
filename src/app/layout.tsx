@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MCPort — Local MCP gateway",
+  title: "MCPort — MCP Gateway",
   description:
-    "Run all your MCP servers behind one local endpoint with API keys, tool controls, logs, and a playground.",
+    "Connect, configure, and monitor the MCP servers your AI clients depend on.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

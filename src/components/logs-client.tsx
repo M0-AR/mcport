@@ -151,6 +151,11 @@ export function LogsClient({
         <div className={`${surfaceClass} divide-y divide-zinc-800/70`}>
           {logs.map((log) => {
             const hasMeta = log.meta !== null && log.meta !== undefined;
+            const meta = log.meta as Record<string, unknown> | null;
+            const apiKeyLabel =
+              meta && typeof meta.apiKeyLabel === "string"
+                ? meta.apiKeyLabel
+                : null;
             return (
               <div key={log.id} className="px-5 py-3.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -163,6 +168,9 @@ export function LogsClient({
                     <span className="font-mono text-xs text-emerald-300">
                       {log.toolName}
                     </span>
+                  ) : null}
+                  {apiKeyLabel ? (
+                    <Badge tone="sky">via {apiKeyLabel}</Badge>
                   ) : null}
                   {log.durationMs !== null ? (
                     <span className="font-mono text-[11px] text-zinc-500">

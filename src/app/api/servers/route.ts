@@ -1,3 +1,7 @@
+import {
+  accessibleServerIds,
+  requireHubManager,
+} from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { discoverServer } from "@/lib/discovery";
 import { jsonError, readJson } from "@/lib/http";
@@ -14,9 +18,13 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    const allowed = accessibleServerIds(user.id, hub);
+    const servers = listServersWithCounts(hub.id).filter(
+      (server) => allowed === null || allowed.has(server.id),
+    );
     return Response.json({
-      servers: listServersWithCounts(hub.id).map(serializeServer),
+      servers: servers.map(serializeServer),
     });
   } catch (error) {
     return jsonError(error);
@@ -25,7 +33,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    requireHubManager(user.id, hub);
     const body = await readJson(request);
     const created = await createServer(hub.id, body);
     const discovery = await discoverServer(created);

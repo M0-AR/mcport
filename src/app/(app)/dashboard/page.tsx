@@ -14,7 +14,8 @@ import {
   surfaceClass,
 } from "@/components/ui";
 import { listToolBindings } from "@/lib/gateway";
-import { getOrCreateHub } from "@/lib/hubs";
+import { accessibleServerIds, isHubManager } from "@/lib/access";
+import { getActiveHub, getHubRole } from "@/lib/hubs";
 import { listApiKeys } from "@/lib/keys";
 import { listLogs } from "@/lib/logs";
 import { requireUser } from "@/lib/session";
@@ -35,12 +36,18 @@ function levelTone(level: string): "red" | "amber" | "zinc" {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const hub = getOrCreateHub(user.id);
+  const hub = await getActiveHub(user.id);
 
-  const servers = listServersWithCounts(hub.id);
-  const bindings = listToolBindings(hub.id);
-  const keys = listApiKeys(hub.id);
-  const logs = listLogs(hub.id, { limit: 8 });
+  const allowed = accessibleServerIds(user.id, hub);
+  const manager = isHubManager(getHubRole(user.id, hub));
+  const servers = listServersWithCounts(hub.id).filter(
+    (server) => allowed === null || allowed.has(server.id),
+  );
+  const bindings = listToolBindings(hub.id).filter(
+    ({ server }) => allowed === null || allowed.has(server.id),
+  );
+  const keys = listApiKeys(hub.id, manager ? undefined : user.id);
+  const logs = listLogs(hub.id, { limit: 8, serverIds: allowed });
 
   const enabledServers = servers.filter((server) => server.enabled).length;
   const enabledTools = bindings.filter(

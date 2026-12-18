@@ -113,7 +113,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         {isRegister ? (
           <>
             Already have an account?{" "}
-            <Link href="/login" className="text-emerald-400 hover:text-emerald-300">
+            <Link href="/login" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
               Sign in
             </Link>
           </>
@@ -122,7 +122,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             New here?{" "}
             <Link
               href="/register"
-              className="text-emerald-400 hover:text-emerald-300"
+              className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
             >
               Create an account
             </Link>

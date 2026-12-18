@@ -1,0 +1,16 @@
+services:
+  mcport:
+    build: .
+    image: ghcr.io/m0-ar/mcport:latest
+    ports:
+      - "3000:3000"
+    environment:
+      APP_URL: http://localhost:3000
+      BETTER_AUTH_URL: http://localhost:3000
+      MCPORT_DATA_DIR: /data
+    volumes:
+      - mcport-data:/data
+    restart: unless-stopped
+
+volumes:
+  mcport-data:

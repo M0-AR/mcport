@@ -1,3 +1,4 @@
+import { requireHubManager } from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { discoverServer } from "@/lib/discovery";
 import { jsonError } from "@/lib/http";
@@ -15,7 +16,8 @@ type Context = { params: Promise<{ id: string }> };
 
 export async function POST(_request: Request, { params }: Context) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    requireHubManager(user.id, hub);
     const { id } = await params;
     const server = getServerRow(hub.id, id);
     const discovery = await discoverServer(server);

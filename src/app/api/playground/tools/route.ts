@@ -1,3 +1,4 @@
+import { accessibleServerIds } from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import {
   exposedToolName,
@@ -10,8 +11,11 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const { hub } = await requireApiSession();
-    const tools = listToolBindings(hub.id).map(({ tool, server }) => ({
+    const { user, hub } = await requireApiSession();
+    const tools = listToolBindings(
+      hub.id,
+      accessibleServerIds(user.id, hub),
+    ).map(({ tool, server }) => ({
       id: tool.id,
       name: tool.name,
       exposedName: exposedToolName(server.slug, tool.name),

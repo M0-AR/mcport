@@ -12,6 +12,11 @@
 
 # testing
 /coverage
+/test-results
+/playwright-report
+/.e2e-data
+/tests/.tmp
+/_site
 
 # next.js
 /.next/

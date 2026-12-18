@@ -1,3 +1,7 @@
+import {
+  requireHubManager,
+  requireServerAccess,
+} from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { NotFoundError } from "@/lib/errors";
 import { jsonError, readJson } from "@/lib/http";
@@ -16,8 +20,9 @@ type Context = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, { params }: Context) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
     const { id } = await params;
+    requireServerAccess(user.id, hub, id);
     const row = getServerWithCounts(hub.id, id);
     if (!row) throw new NotFoundError("Server not found");
     return Response.json({
@@ -31,7 +36,8 @@ export async function GET(_request: Request, { params }: Context) {
 
 export async function PATCH(request: Request, { params }: Context) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    requireHubManager(user.id, hub);
     const { id } = await params;
     const body = await readJson(request);
     const updated = await updateServer(hub.id, id, body);
@@ -43,7 +49,8 @@ export async function PATCH(request: Request, { params }: Context) {
 
 export async function DELETE(_request: Request, { params }: Context) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
+    requireHubManager(user.id, hub);
     const { id } = await params;
     await deleteServer(hub.id, id);
     return Response.json({ ok: true });

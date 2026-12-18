@@ -1,3 +1,4 @@
+import { requireServerAccess } from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { InputError } from "@/lib/errors";
 import { executeToolCall } from "@/lib/gateway";
@@ -8,7 +9,7 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
     const body = await readJson(request);
 
     if (typeof body.toolId !== "string" || !body.toolId) {
@@ -27,6 +28,7 @@ export async function POST(request: Request) {
     }
 
     const { tool, server } = getToolForHub(hub.id, body.toolId);
+    requireServerAccess(user.id, hub, server.id);
     const startedAt = Date.now();
     const result = await executeToolCall({
       hubId: hub.id,

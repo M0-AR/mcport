@@ -1,3 +1,4 @@
+import { accessibleServerIds } from "@/lib/access";
 import { requireApiSession } from "@/lib/api-auth";
 import { jsonError } from "@/lib/http";
 import { listLogs } from "@/lib/logs";
@@ -9,7 +10,7 @@ const SOURCES = new Set(["gateway", "playground", "server", "auth"]);
 
 export async function GET(request: Request) {
   try {
-    const { hub } = await requireApiSession();
+    const { user, hub } = await requireApiSession();
     const url = new URL(request.url);
     const level = url.searchParams.get("level") ?? undefined;
     const source = url.searchParams.get("source") ?? undefined;
@@ -19,6 +20,7 @@ export async function GET(request: Request) {
       level: level && LEVELS.has(level) ? level : undefined,
       source: source && SOURCES.has(source) ? source : undefined,
       limit,
+      serverIds: accessibleServerIds(user.id, hub),
     });
     return Response.json({ logs });
   } catch (error) {

@@ -1,8 +1,14 @@
-import { InputError, NotFoundError, UnauthorizedError } from "./errors";
+import {
+  ForbiddenError,
+  InputError,
+  NotFoundError,
+  UnauthorizedError,
+} from "./errors";
 
 export function jsonError(error: unknown): Response {
   if (
     error instanceof InputError ||
+    error instanceof ForbiddenError ||
     error instanceof NotFoundError ||
     error instanceof UnauthorizedError
   ) {
